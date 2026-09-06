@@ -89,7 +89,8 @@ $hero_button_2_link = get_field('hero_button_2_link');
 
       <section class="flagship-grid">
         <!-- 200-Hour -->
-        <article
+        <a
+          href="<?php echo esc_url(home_url('/200-hour/')); ?>"
           class="flagship-card fc-200"
           data-tags="studio specialist asana"
           style="--fc-tint-color: rgba(212, 0, 98, 1)"
@@ -125,15 +126,16 @@ $hero_button_2_link = get_field('hero_button_2_link');
             </div>
             <div class="fc-right">
               <div class="fc-price">£3,250</div>
-                <a href="<?php echo esc_url(home_url('/300-hour/')); ?>" class="fc-cta">
+                <span class="fc-cta">
                   Find Out More →
-              </a>
+                </span>
             </div>
           </div>
-        </article>
+        </a>
 
         <!-- 300-Hour -->
-        <article
+        <a
+          href="<?php echo esc_url(home_url('/300-hour/')); ?>"
           class="flagship-card fc-300"
           data-tags="studio live specialist asana"
           style="--fc-tint-color: rgba(59, 19, 46, 1)"
@@ -169,12 +171,12 @@ $hero_button_2_link = get_field('hero_button_2_link');
             </div>
             <div class="fc-right">
               <div class="fc-price">£3,900+</div>
-              <a href="<?php echo esc_url(home_url('/300-hour/')); ?>" class="fc-cta">
+              <span class="fc-cta">
                   Find Out More →
-              </a>
+              </span>
             </div>
           </div>
-        </article>
+        </a>
       </section>
 
       <!-- Upcoming COURSES -->
@@ -240,7 +242,13 @@ $hero_button_2_link = get_field('hero_button_2_link');
               $course_dates = get_field('course_card_dates', $course_id);
               $course_price = get_field('course_price', $course_id);
               $course_format = get_field('course_format', $course_id);
+              $course_delivery_type = get_field('course_card_delivery_type', $course_id);
               $course_instructors = get_field('course_instructors', $course_id);
+
+              // On Demand courses are displayed in their own section below.
+              if ($course_delivery_type === 'On Demand') {
+                  continue;
+              }
 
               $teacher_names = '';
 
@@ -256,12 +264,12 @@ $hero_button_2_link = get_field('hero_button_2_link');
                   $teacher_names = implode(', ', $names);
               }
 
-              $format_label = $course_format;
+              $format_label = $course_delivery_type ?: $course_format;
 
               /* Filter tags */
               $filter_tags = ['all'];
 
-              $format_string = strtolower($course_format);
+              $format_string = strtolower($format_label);
 
               if (strpos($format_string, 'studio') !== false) {
                   $filter_tags[] = 'studio';
@@ -416,89 +424,104 @@ $hero_button_2_link = get_field('hero_button_2_link');
           </header>
 
           <div class="od-grid">
-            
-            <article class="od-card" style="--tint: rgba(75, 58, 67, 1)">
-              <div class="od-bg">
-                <img
-                 src="https://staging.theshalalondon.com/wp-content/uploads/2026/06/advanced-300-hour-yoga-teacher-training.jpg"
-                  alt="Yoga Anatomy"
-                />
-              </div>
-              <div class="od-tint"></div>
-              <div class="od-fade"></div>
-              <div class="od-content">
-                <div class="od-tag-row">
-                  <span class="od-tag">On Demand</span>
-                </div>
-                <div class="od-card-title">Yoga Anatomy | Embodied Wisdom</div>
-                <div class="od-card-teacher">Melanie Cooper</div>
-                <div class="od-card-desc">
-                  A foundational course exploring the anatomy of yoga in a way
-                  that is relevant, practical and accessible — designed for
-                  those with limited or no anatomical knowledge.
-                </div>
-                <div class="od-card-foot">
-                  <div class="od-price">£195</div>
-                  <a href="#" class="od-enrol">Enrol →</a>
-                </div>
-              </div>
-            </article>
+            <?php
+            $on_demand_tints = [
+                'rgba(75, 58, 67, 1)',
+                'rgba(97, 64, 81, 1)',
+                'rgba(243, 153, 0, 1)',
+                'rgba(212, 0, 98, 1)',
+            ];
 
-            <article class="od-card" style="--tint: rgba(97, 64, 81, 1)">
-              <div class="od-bg">
-                <img
-                  src="https://staging.theshalalondon.com/wp-content/uploads/2026/06/300-hour-teacher-training-shala-london.jpg"
-                  alt="Yoga Philosophy"
-                  style="object-position: center 25%"
-                />
-              </div>
-              <div class="od-tint"></div>
-              <div class="od-fade"></div>
-              <div class="od-content">
-                <div class="od-tag-row">
-                  <span class="od-tag">On Demand</span>
-                </div>
-                <div class="od-card-title">Yoga Philosophy Foundations</div>
-                <div class="od-card-teacher">Matthew Clark</div>
-                <div class="od-card-desc">
-                  An ideal introduction to yogic philosophy — the history,
-                  origins, key texts and theories behind yoga, led by Dr Matthew
-                  Clark through his extraordinary gift for storytelling.
-                </div>
-                <div class="od-card-foot">
-                  <div class="od-price">£195</div>
-                  <a href="#" class="od-enrol">Enrol →</a>
-                </div>
-              </div>
-            </article>
+            $on_demand_courses = new WP_Query([
+                'post_type'      => 'course',
+                'post_status'    => 'publish',
+                'posts_per_page' => -1,
+                'orderby'        => [
+                    'menu_order' => 'ASC',
+                    'title'      => 'ASC',
+                ],
+                'meta_query'     => [
+                    [
+                        'key'     => 'course_card_delivery_type',
+                        'value'   => 'On Demand',
+                        'compare' => '=',
+                    ],
+                ],
+            ]);
 
-            
-            <article class="od-card" style="--tint: rgba(243, 153, 0, 1)">
-              <div class="od-bg">
-                <img
-                  src="https://staging.theshalalondon.com/wp-content/uploads/2026/06/300-hour-beyond-the-postures-module.jpg"
-                  alt="Business of Yoga"
-                />
-              </div>
-              <div class="od-tint"></div>
-              <div class="od-fade"></div>
-              <div class="od-content">
-                <div class="od-tag-row">
-                  <span class="od-tag">On Demand</span>
-                </div>
-                <div class="od-card-title">Business of Yoga</div>
-                <div class="od-card-teacher">Lynda Phoenix</div>
-                <div class="od-card-desc">
-                  A four-part course for teachers who want to market themselves
-                  effectively — covering website, SEO, email marketing, social
-                  media and paid campaigns to grow your audience.
-                </div>
-                <div class="od-card-foot">
-                  <div class="od-price">£195</div>
-                  <a href="#" class="od-enrol">Enrol →</a>
-                </div>
-              </div>
-            </article>
+            if ($on_demand_courses->have_posts()) :
+                while ($on_demand_courses->have_posts()) :
+                    $on_demand_courses->the_post();
+
+                    $course_id = get_the_ID();
+                    $course_title = get_field('short_title', $course_id) ?: get_the_title($course_id);
+                    $course_image = get_field('course_card_image', $course_id);
+                    $course_intro = get_field('course_intro', $course_id) ?: get_field('card_subtitle', $course_id);
+                    $course_price = get_field('course_price', $course_id);
+                    $course_instructors = get_field('course_instructors', $course_id);
+                    $teacher_names = [];
+
+                    if ($course_instructors) {
+                        foreach ($course_instructors as $instructor) {
+                            $teacher_names[] = is_object($instructor)
+                                ? get_the_title($instructor->ID)
+                                : get_the_title($instructor);
+                        }
+                    }
+
+                    $card_tint = $on_demand_tints[$on_demand_courses->current_post % count($on_demand_tints)];
+                    ?>
+
+                    <article class="od-card" style="--tint: <?php echo esc_attr($card_tint); ?>">
+                      <a
+                        href="<?php the_permalink(); ?>"
+                        class="card-full-link"
+                        aria-label="<?php echo esc_attr('View ' . wp_strip_all_tags($course_title)); ?>"
+                      ></a>
+
+                      <div class="od-bg">
+                        <?php if ($course_image) : ?>
+                          <img
+                            src="<?php echo esc_url($course_image['url']); ?>"
+                            alt="<?php echo esc_attr($course_image['alt']); ?>"
+                          >
+                        <?php endif; ?>
+                      </div>
+
+                      <div class="od-tint"></div>
+                      <div class="od-fade"></div>
+
+                      <div class="od-content">
+                        <div class="od-tag-row">
+                          <span class="od-tag">On Demand</span>
+                        </div>
+
+                        <div class="od-card-title"><?php echo esc_html($course_title); ?></div>
+
+                        <?php if ($teacher_names) : ?>
+                          <div class="od-card-teacher"><?php echo esc_html(implode(', ', $teacher_names)); ?></div>
+                        <?php endif; ?>
+
+                        <?php if ($course_intro) : ?>
+                          <div class="od-card-desc"><?php echo esc_html($course_intro); ?></div>
+                        <?php endif; ?>
+
+                        <div class="od-card-foot">
+                          <?php if ($course_price) : ?>
+                            <div class="od-price"><?php echo esc_html($course_price); ?></div>
+                          <?php endif; ?>
+                          <span class="od-enrol">Find Out More →</span>
+                        </div>
+                      </div>
+                    </article>
+
+                <?php
+                endwhile;
+                wp_reset_postdata();
+            else :
+                ?>
+                <p class="od-empty">New On Demand courses are coming soon.</p>
+            <?php endif; ?>
           </div>
         </div>
       </section>

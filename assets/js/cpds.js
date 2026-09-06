@@ -6,6 +6,7 @@
   const countEl = document.getElementById("count");
   const emptyEl = document.getElementById("empty-state");
   const odSection = document.getElementById("od-section");
+  const odCards = document.querySelectorAll(".od-card");
   const flagshipItems = document.querySelectorAll(".flagship-card");
 
   const sections = [
@@ -31,7 +32,7 @@
       setTimeout(() => {
         odSection.style.outline = "none";
       }, 1200);
-      countEl.textContent = "3";
+      countEl.textContent = String(odCards.length);
       allCards.forEach((c) => c.classList.remove("hidden"));
       flagshipItems.forEach((f) => (f.style.display = ""));
       sections.forEach(({ label }) => {

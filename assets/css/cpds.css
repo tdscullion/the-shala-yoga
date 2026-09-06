@@ -686,6 +686,8 @@
 }
 .flagship-card {
   position: relative;
+  color: inherit;
+  text-decoration: none;
   height: var(--card-h);
   border-radius: 2px;
   overflow: hidden;

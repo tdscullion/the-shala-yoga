@@ -1960,8 +1960,6 @@ body {
 }
 
 /* Form */
-.interest-form {
-}
 .interest-form-card {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -2225,7 +2223,7 @@ body {
 /* ── TOPICS GRID ── */
 .topics-band {
   background: #f5e6ea;
-  margin: 0 -48px;
+  margin: 0;
   padding: 56px 48px 64px;
 }
 .topics-band .s-div h2 em {
@@ -2604,7 +2602,7 @@ body {
     grid-template-columns: 1fr;
   }
   .topics-band {
-    margin: 0 -24px;
+    margin: 0;
     padding: 40px 24px 48px;
   }
 

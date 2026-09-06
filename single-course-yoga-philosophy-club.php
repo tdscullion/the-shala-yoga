@@ -21,7 +21,7 @@ $instructor_names = [];
 if ($instructors) {
     foreach ($instructors as $instructor) {
         $display_name = get_field('display_name', $instructor->ID) ?: get_the_title($instructor->ID);
-        $instructor_names[] = wp_strip_all_tags(str_replace(['{{', '}}'], '', $display_name));
+        $instructor_names[] = 'wp_strip_all_tags'(str_replace(['{{', '}}'], '', $display_name));
     }
 }
 
@@ -187,131 +187,176 @@ $instructor_list = implode(', ', $instructor_names);
     <!-- END MAIN COL -->
     <!-- SIDEBAR -->
     <div class="side-col">
-      <div class="booking-card">
+    <div class="booking-card">
+
         <div class="booking-card-header">
-          <div class="bc-price">
+        <div class="bc-price">
             &pound;135
-          </div>
-          <span class="bc-deposit">
+        </div>
+
+        <span class="bc-deposit">
             for 5 sessions &middot; &pound;30 single drop-in
-          </span>
-          <div class="bc-badges">
-            <img alt="RYS 300" src="https://www.theshalalondon.com/wp-content/uploads/2025/10/RYS300-LOGO-150x150.png" />
-            <img alt="YACEP" src="https://www.theshalalondon.com/wp-content/uploads/2025/10/YACEP-LOGO-150x150.png" />
-          </div>
+        </span>
+
+        <div class="bc-badges">
+            <img
+            alt="RYS 300"
+            src="https://www.theshalalondon.com/wp-content/uploads/2025/10/RYS300-LOGO-150x150.png"
+            />
+
+            <img
+            alt="YACEP"
+            src="https://www.theshalalondon.com/wp-content/uploads/2025/10/YACEP-LOGO-150x150.png"
+            />
         </div>
+        </div>
+
         <div class="booking-card-body">
-          <!-- Course meta strip -->
-          <div class="bc-meta-strip">
+
+        <!-- Course meta strip -->
+        <div class="bc-meta-strip">
+
             <div class="bc-meta-item">
-              <span class="bc-meta-label">
+            <span class="bc-meta-label">
                 Hours
-              </span>
-              <span class="bc-meta-value">
+            </span>
+
+            <span class="bc-meta-value">
                 2 hrs
-              </span>
-              <span class="bc-meta-sub">
+            </span>
+
+            <span class="bc-meta-sub">
                 per session
-              </span>
+            </span>
             </div>
+
             <div class="bc-meta-item">
-              <span class="bc-meta-label">
+            <span class="bc-meta-label">
                 Format
-              </span>
-              <span class="bc-meta-value">
+            </span>
+
+            <span class="bc-meta-value">
                 Livestream
-              </span>
-              <span class="bc-meta-sub">
+            </span>
+
+            <span class="bc-meta-sub">
                 recording available 4 weeks
-              </span>
-            </div>
-          </div>
-          <hr class="bc-sep--tight bc-sep" />
-          <span class="bc-dates-label">
-            Next Sessions &middot; 7&ndash;9pm
-          </span>
-          <div class="bc-date-row">
-            <div>
-              <div class="bc-date-name">
-                24 March 2026
-              </div>
-              <span class="bc-date-time">
-                What Makes Life Meaningful
-              </span>
-            </div>
-            <span class="bc-date-type pill-live">
-              Livestream
             </span>
-          </div>
-          <div class="bc-date-row">
-            <div>
-              <div class="bc-date-name">
-                6 May 2026
-              </div>
-              <span class="bc-date-time">
-                Is Yoga Political?
-              </span>
             </div>
-            <span class="bc-date-type pill-live">
-              Livestream
-            </span>
-          </div>
-          <div class="bc-date-row">
-            <div>
-              <div class="bc-date-name">
-                8 June 2026
-              </div>
-              <span class="bc-date-time">
-                Rethinking Authenticity
-              </span>
-            </div>
-            <span class="bc-date-type pill-live">
-              Livestream
-            </span>
-          </div>
-          <hr class="bc-sep" />
-          <span class="bc-dates-label">
-            Good to know
-          </span>
-          <ul class="bc-notes">
-            <li>
-              Attend any session as a standalone, or build a pathway through the year.
-            </li>
-            <li>
-              Five sessions over 12 months = discounted rate + a certificate of attendance.
-            </li>
-            <li>
-              Hours count towards 300-hour certification or CPD hours.
-            </li>
-            <li>
-              Take the 5-session pass for five discounted sessions (valid 12 months), or book sessions individually at &pound;30 each.
-            </li>
-            <li>
-              Sessions are recorded &mdash; catch up on demand for up to four weeks after.
-            </li>
-            <li>
-              Select
-              <strong>
-                bank transfer (BACS)
-              </strong>
-              at checkout &mdash; it helps us keep course fees down by lowering card processing charges.
-            </li>
-            <li>
-              300-hour students: 10% discount if you've booked 3 trainings (&pound;395+) including one core module. Email us for the discount code.
-            </li>
-          </ul>
-          <hr class="bc-sep" />
-          <a class="bc-btn bc-btn-primary" href="https://momence.com/m/445230">
-            Book 5-Session Pass
-          </a>
-          <a class="bc-btn bc-btn-ghost" href="#section-topics">
-            See All Topics
-          </a>
-          <a class="bc-interest" href="#express-interest">
-            Register Interest Only &rarr;
-          </a>
+
         </div>
-      </div>
+
+        <hr class="bc-sep--tight bc-sep" />
+
+        <span class="bc-dates-label">
+            Next Sessions &middot; 7&ndash;9pm
+        </span>
+
+        <?php if (have_rows('course_dates')) : ?>
+
+            <?php while (have_rows('course_dates')) : the_row(); ?>
+
+            <?php
+            $date          = get_sub_field('date');
+            $label         = get_sub_field('label');
+            $delivery_type = get_sub_field('delivery_type');
+            ?>
+
+            <div class="bc-date-row">
+
+                <div>
+
+                <?php if ($date) : ?>
+                    <div class="bc-date-name">
+                    <?php echo esc_html($date); ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($label) : ?>
+                    <span class="bc-date-time">
+                    <?php echo esc_html($label); ?>
+                    </span>
+                <?php endif; ?>
+
+                </div>
+
+                <?php if ($delivery_type) : ?>
+                <span class="bc-date-type pill-live">
+                    <?php echo esc_html($delivery_type); ?>
+                </span>
+                <?php endif; ?>
+
+            </div>
+
+            <?php endwhile; ?>
+
+        <?php endif; ?>
+
+        <hr class="bc-sep" />
+
+        <span class="bc-dates-label">
+            Good to know
+        </span>
+
+        <ul class="bc-notes">
+            <li>
+            Attend any session as a standalone, or build a pathway through the year.
+            </li>
+
+            <li>
+            Five sessions over 12 months = discounted rate + a certificate of attendance.
+            </li>
+
+            <li>
+            Hours count towards 300-hour certification or CPD hours.
+            </li>
+
+            <li>
+            Take the 5-session pass for five discounted sessions (valid 12 months), or book sessions individually at &pound;30 each.
+            </li>
+
+            <li>
+            Sessions are recorded &mdash; catch up on demand for up to four weeks after.
+            </li>
+
+            <li>
+            Select
+            <strong>
+                bank transfer (BACS)
+            </strong>
+            at checkout &mdash; it helps us keep course fees down by lowering card processing charges.
+            </li>
+
+            <li>
+            300-hour students: 10% discount if you've booked 3 trainings (&pound;395+) including one core module. Email us for the discount code.
+            </li>
+        </ul>
+
+        <hr class="bc-sep" />
+
+        <a
+            class="bc-btn bc-btn-primary"
+            href="https://momence.com/m/445230"
+        >
+            Book 5-Session Pass
+        </a>
+
+        <a
+            class="bc-btn bc-btn-ghost"
+            href="#section-topics"
+        >
+            See All Topics
+        </a>
+
+        <a
+            class="bc-interest"
+            href="#express-interest"
+        >
+            Register Interest Only &rarr;
+        </a>
+
+        </div>
+    </div>
     </div>
     <!-- END SIDEBAR -->
   </div>

@@ -19,6 +19,44 @@ $gallery_images = get_field('200_hour_gallery');
 
 $suggested_courses = get_field('suggested_courses');
 
+$testimonial_videos = get_field('testimonial_videos');
+$written_testimonials = get_field('written_testimonials');
+
+// Safe defaults keep the approved content visible while ACF fields are synced.
+if (!$testimonial_videos) {
+    $testimonial_videos = [
+        ['vimeo_url' => 'https://vimeo.com/837951971', 'video_heading' => "A graduate's *story*", 'video_meta' => 'Course Graduate · 2024'],
+        ['vimeo_url' => 'https://vimeo.com/970546281', 'video_heading' => 'Finding my *voice*', 'video_meta' => 'Course Graduate · 2023'],
+    ];
+}
+
+if (!$written_testimonials) {
+    $written_testimonials = [
+        ['testimonial_quote' => 'Gingi and Charli recognise your individual strengths and style and help foster this so that you end up teaching what YOU love and with integrity and confidence.', 'testimonial_attribution' => 'Evelyn D'],
+        ['testimonial_quote' => 'From asana and anatomy to philosophy and practice teaching, every aspect of the course was thoughtfully delivered.', 'testimonial_attribution' => 'Chathumini W'],
+        ['testimonial_quote' => 'I came away from each weekend feeling like I could do anything because I felt such a genuine sense of inner peace and purpose. The guidance and teachings from Gingi Charli and Ella inspired me beyond words, their kindness and grace created a safe space for us all to be our most authentic self with no judgement', 'testimonial_attribution' => 'Ellie F'],
+        ['testimonial_quote' => 'Completing my 200hr Yoga Teacher Training with The Shala School of Yoga has been a truly transformative and life-enriching experience. The training was delivered with immense knowledge, authenticity, compassion, and heart.', 'testimonial_attribution' => 'Graduate'],
+        ['testimonial_quote' => 'The focus on finding my own voice as a teacher is a gift that I will forever be grateful for as it has opened up a world of possibilities and aspirations for me.', 'testimonial_attribution' => 'LC'],
+        ['testimonial_quote' => 'The direction of teaching us to teach our own practice rather than learning a set sequence.', 'testimonial_attribution' => 'Graduate'],
+        ['testimonial_quote' => 'The sense of community that was created throughout the course was incredible and has given me a feeling of huge support and confidence to go out into the world and spread the wonders of yoga to others.', 'testimonial_attribution' => 'Bianca B'],
+        ['testimonial_quote' => "You'll emerge as a 'teacher' confident with the material behind you to lead a class, share your knowledge and keep the flame of yoga alive.", 'testimonial_attribution' => 'Jane W'],
+        ['testimonial_quote' => 'I had the privilege to learn from the most knowledgeable, kind, and compassionate experts in the yoga universe.', 'testimonial_attribution' => 'Vaho V'],
+        ['testimonial_quote' => 'With a base of ashtanga yoga, the course expands to offer students the clearest view of where the evolution of yoga has taken us – from its very origins to the philosophy, anatomy, spirituality and evidence-based benefits of yoga practice.', 'testimonial_attribution' => 'José G'],
+        ['testimonial_quote' => 'It allows you to find out who you are on your own terms and gives space for you to become the best teacher YOU can be without imposing any restrictions or external values on you.', 'testimonial_attribution' => 'Shelley G'],
+    ];
+}
+
+$get_vimeo_embed_url = static function ($url) {
+    if (preg_match('/(?:video\/|videos\/|vimeo\.com\/)(\d+)/', (string) $url, $matches)) {
+        return 'https://player.vimeo.com/video/' . $matches[1] . '?byline=0&title=0&portrait=0';
+    }
+    return '';
+};
+
+$format_video_heading = static function ($heading) {
+    return theshala_highlight_text(preg_replace('/\*([^*]+)\*/', '{{$1}}', (string) $heading));
+};
+
 ?>
 
     <main id="main-content">
@@ -34,7 +72,7 @@ $suggested_courses = get_field('suggested_courses');
         </div>
         <div class="bar-btns">
           <a
-            href="https://forms.office.com/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUMzQxRTEzSktSTFNKV0IwWFBVR1VURloyNy4u"
+            href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u"
             target="_blank"
             class="bar-btn bar-btn-primary"
             >Apply</a
@@ -329,7 +367,7 @@ $suggested_courses = get_field('suggested_courses');
                 >See full schedule →</a
               >
               <a
-                href="https://forms.office.com/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUMzQxRTEzSktSTFNKV0IwWFBVR1VURloyNy4u"
+                href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u"
                 target="_blank"
                 class="bc-btn bc-btn-primary"
                 style="margin-top: 14px"
@@ -480,31 +518,27 @@ $suggested_courses = get_field('suggested_courses');
           </div>
           <div class="grad-videos">
             <div class="grad-videos-grid">
-              <div class="grad-video-card">
-                <div class="grad-video-frame">
-                  <iframe
-                    src="https://player.vimeo.com/video/837951971?byline=0&title=0&portrait=0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowfullscreen
-                    title="Graduate testimonial 1"
-                  ></iframe>
-                </div>
-                <h4 class="grad-video-name">A graduate's <em>story</em></h4>
-                <span class="grad-video-meta">Course Graduate · 2024</span>
-              </div>
-              <div class="grad-video-card">
-                <div class="grad-video-frame">
-                  <!-- TODO: update with correct Vimeo ID -->
-                  <iframe
-                    src="https://player.vimeo.com/video/970546281?byline=0&title=0&portrait=0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowfullscreen
-                    title="Graduate testimonial 2"
-                  ></iframe>
-                </div>
-                <h4 class="grad-video-name">Finding my <em>voice</em></h4>
-                <span class="grad-video-meta">Course Graduate · 2023</span>
-              </div>
+              <?php foreach ($testimonial_videos as $index => $video) : ?>
+                <?php $embed_url = $get_vimeo_embed_url($video['vimeo_url'] ?? ''); ?>
+                <?php if ($embed_url) : ?>
+                  <div class="grad-video-card">
+                    <div class="grad-video-frame">
+                      <iframe
+                        src="<?php echo esc_url($embed_url); ?>"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowfullscreen
+                        title="<?php echo esc_attr(wp_strip_all_tags($video['video_heading'] ?? 'Graduate testimonial ' . ($index + 1))); ?>"
+                      ></iframe>
+                    </div>
+                    <?php if (!empty($video['video_heading'])) : ?>
+                      <h4 class="grad-video-name"><?php echo wp_kses_post($format_video_heading($video['video_heading'])); ?></h4>
+                    <?php endif; ?>
+                    <?php if (!empty($video['video_meta'])) : ?>
+                      <span class="grad-video-meta"><?php echo esc_html($video['video_meta']); ?></span>
+                    <?php endif; ?>
+                  </div>
+                <?php endif; ?>
+              <?php endforeach; ?>
             </div>
           </div>
           <div class="testi-featured">
@@ -527,41 +561,16 @@ $suggested_courses = get_field('suggested_courses');
           </div>
           <div class="testi-track-wrap">
             <div class="testi-track" id="testiTrack">
-              <div class="testi-card">
-                <p class="testi-quote">
-                  Life-changing doesn't capture it. Gingi's teaching is
-                  extraordinary — the precision of the asana work combined with
-                  the depth of philosophy gave me a foundation I never expected.
-                  I came out a different practitioner, and a different person.
-                </p>
-                <span class="testi-name">J.H. · Course Graduate</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  Seven months flew by. The structure was manageable alongside
-                  full-time work, the community was genuine, and the teaching
-                  was exceptional. Highly recommend to anyone considering a
-                  serious, grounded teacher training.
-                </p>
-                <span class="testi-name">Course Graduate 2024</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  The depth surprised me — asana, anatomy, philosophy, hands-on
-                  adjustments, breath, meditation, ethics. A serious, thorough
-                  qualification I'm incredibly proud to hold.
-                </p>
-                <span class="testi-name">Course Graduate 2023</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  I walked in thinking I wanted to teach. I walked out a
-                  different person — with a practice that has stayed with me
-                  every day since, and the confidence to actually hold a room.
-                  The honesty and depth of this training is rare.
-                </p>
-                <span class="testi-name">Course Graduate 2024</span>
-              </div>
+              <?php foreach ($written_testimonials as $testimonial) : ?>
+                <?php if (!empty($testimonial['testimonial_quote'])) : ?>
+                  <div class="testi-card">
+                    <p class="testi-quote"><?php echo esc_html($testimonial['testimonial_quote']); ?></p>
+                    <?php if (!empty($testimonial['testimonial_attribution'])) : ?>
+                      <span class="testi-name"><?php echo esc_html($testimonial['testimonial_attribution']); ?></span>
+                    <?php endif; ?>
+                  </div>
+                <?php endif; ?>
+              <?php endforeach; ?>
             </div>
           </div>
           <div style="text-align: center; margin-top: 32px">
@@ -1438,7 +1447,7 @@ $suggested_courses = get_field('suggested_courses');
               Open Days are also open to anyone simply curious about deepening
               their practice — no commitment to apply required.
             </p>
-            <a href="#" class="openday-cta">Book an Open Day place →</a>
+            <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u" class="openday-cta">Book an Open Day place →</a>
             <span class="openday-dates"
               >Next dates: Thursday 12 March 2027 · Friday 18 June 2027</span
             >
@@ -1509,7 +1518,7 @@ $suggested_courses = get_field('suggested_courses');
           </div>
         </div>
         <a
-          href="https://forms.office.com/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUMzQxRTEzSktSTFNKV0IwWFBVR1VURloyNy4u"
+          href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u"
           target="_blank"
           class="apply-btn"
           >Apply →</a
