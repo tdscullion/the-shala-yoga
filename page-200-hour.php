@@ -72,7 +72,7 @@ $format_video_heading = static function ($heading) {
         </div>
         <div class="bar-btns">
           <a
-            href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u"
+            href="https://momence.com/dashboard/intake-form/0V7L53P98l"
             target="_blank"
             class="bar-btn bar-btn-primary"
             >Apply</a
@@ -367,7 +367,7 @@ $format_video_heading = static function ($heading) {
                 >See full schedule →</a
               >
               <a
-                href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u"
+                href="https://momence.com/dashboard/intake-form/0V7L53P98l"
                 target="_blank"
                 class="bc-btn bc-btn-primary"
                 style="margin-top: 14px"
@@ -1518,7 +1518,7 @@ $format_video_heading = static function ($heading) {
           </div>
         </div>
         <a
-          href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u"
+          href="https://momence.com/dashboard/intake-form/0V7L53P98l"
           target="_blank"
           class="apply-btn"
           >Apply →</a
