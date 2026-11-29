@@ -83,8 +83,8 @@ get_header(); ?>
             <div class="sticky-info-item">Gingi Lee</div>
             <div class="sticky-info-item">14 – 28 March 2027</div>
             <div class="sticky-info-item">
-              From <span class="price-amt">$1575</span>
-              <span class="price-qual">(7 nights, Early Bird)</span>
+              From <span class="price-amt">$1890</span>
+              <span class="price-qual">(7 nights, Early bird)</span>
             </div>
           </div>
           <div class="sticky-ctas">
@@ -367,18 +367,18 @@ get_header(); ?>
             <h2 class="section-heading">Held by <em>Gingi</em></h2>
             <p class="teacher-lead">
               Gingi Lee is co-founder of The Shala and one of the most
-              experienced and beloved yoga teachers in London. She has been
+              experienced and beloved yoga teachers in London. He has been
               leading retreats internationally for over two decades.
             </p>
             <p class="teacher-body">
               Gingi's teaching is characterised by warmth, precision and an
-              extraordinary ability to hold space. She weaves together a deep
+              extraordinary ability to hold space. He weaves together a deep
               knowledge of asana, pranayama and yoga philosophy with a genuine
               care for each student's individual journey.<br /><br />Having led
               retreats from the Scottish Highlands to Morocco, India and Sri
-              Lanka, Gingi knows Ulpotha intimately — she has returned there
-              many times and describes it as unlike anywhere else she has taken
-              students. Her presence makes this retreat not just a beautiful
+              Lanka, Gingi knows Ulpotha intimately — he has returned there
+              many times and describes it as unlike anywhere else he has taken
+              students. His presence makes this retreat not just a beautiful
               travel experience, but a genuinely transformative one.<br /><br />Gingi's
               approach to teaching on retreat is intuitive and responsive —
               reading the group each morning and evening, offering practices
@@ -556,7 +556,7 @@ get_header(); ?>
                             >7 nights, Early Bird</span
                           >
                         </div>
-                        <span class="price-row-val">$1,575</span>
+                        <span class="price-row-val">$1,890</span>
                       </div>
                       <div class="price-row">
                         <div>
@@ -565,7 +565,7 @@ get_header(); ?>
                             >7 nights, Full price</span
                           >
                         </div>
-                        <span class="price-row-val">$1,750</span>
+                        <span class="price-row-val">$2,100</span>
                       </div>
                       <div class="price-row">
                         <div>
@@ -728,54 +728,40 @@ get_header(); ?>
       </section>
 
       <!-- TESTIMONIALS -->
-      <section class="testi-section">
-        <div class="testi-inner">
-          <h2 class="testi-feat-h2">What our <em>students</em> say</h2>
-          <p class="testi-feat-quote">
-            &ldquo;Going to Ulpotha with Gingi was genuinely one of the most
-            profound experiences of my life. Not just a yoga holiday — a real
-            transformation. I've been practising for fifteen years and I have
-            never felt so held, so rested, or so alive.&rdquo;
-          </p>
-          <span class="testi-feat-name">Sarah M. · Sri Lanka retreat</span>
+      <?php
+      $retreat_testimonials = [];
+      foreach ((array) get_field('retreat_testimonials') as $row) {
+          $quote = trim($row['quote'] ?? '');
+          $author_name = trim($row['author_name'] ?? '');
+          if ($quote !== '' && $author_name !== '') {
+              $retreat_testimonials[] = ['quote' => $quote, 'author_name' => $author_name];
+          }
+      }
+      ?>
+      <?php if ($retreat_testimonials) : ?>
+        <?php $featured_testimonial = array_shift($retreat_testimonials); ?>
+        <section class="testi-section">
+          <div class="testi-inner">
+            <h2 class="testi-feat-h2">What our <em>students</em> say</h2>
+            <p class="testi-feat-quote">
+              &ldquo;<?php echo esc_html($featured_testimonial['quote']); ?>&rdquo;
+            </p>
+            <span class="testi-feat-name"><?php echo esc_html($featured_testimonial['author_name']); ?></span>
 
-          <div class="testi-divider"></div>
-
-          <!-- <div class="testi-car-head">
-            <span class="testi-car-label">More testimonials</span>
-            <div class="testi-car-arrows">
-              <span class="testi-arrow">←</span>
-              <span class="testi-arrow">→</span>
-            </div>
-          </div> -->
-          <div class="testi-track">
-            <div class="testi-card">
-              <p class="testi-card-quote">
-                The combination of Gingi's teaching and the magic of Ulpotha is
-                impossible to overstate. I went not knowing what to expect and
-                came back a different person. Already thinking about 2027.
-              </p>
-              <span class="testi-card-name">Rachel T. · Shala student</span>
-            </div>
-            <div class="testi-card">
-              <p class="testi-card-quote">
-                I have been on many retreats but nothing has come close to this.
-                The food, the lake, the jungle, Gingi's morning classes as the
-                sun rose — I still think about it every day.
-              </p>
-              <span class="testi-card-name">Philippa W. · Shala student</span>
-            </div>
-            <div class="testi-card">
-              <p class="testi-card-quote">
-                Ulpotha is the real deal. No pretension, no Wi-Fi, no noise —
-                just nature, yoga, community and extraordinary food. Gingi
-                creates an atmosphere of complete safety and joy. Unforgettable.
-              </p>
-              <span class="testi-card-name">James K. · Shala student</span>
-            </div>
+            <?php if ($retreat_testimonials) : ?>
+              <div class="testi-divider"></div>
+              <div class="testi-track">
+                <?php foreach ($retreat_testimonials as $testimonial) : ?>
+                  <div class="testi-card">
+                    <p class="testi-card-quote"><?php echo esc_html($testimonial['quote']); ?></p>
+                    <span class="testi-card-name"><?php echo esc_html($testimonial['author_name']); ?></span>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
           </div>
-        </div>
-      </section>
+        </section>
+      <?php endif; ?>
 
       <!-- CTA BAND -->
       <section class="cta-section">
