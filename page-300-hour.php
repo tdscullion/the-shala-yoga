@@ -1391,8 +1391,8 @@ $suggested_courses = get_field('suggested_courses');
                 >find out more here</a
               >.
             </p>
-            <a href="mailto:teachertraining@theshala.co.uk" class="openday-cta"
-              >Book a Call →</a
+            <a href="#express-interest" class="openday-cta"
+              >Register Interest →</a
             >
           </div>
         </div>
@@ -1568,6 +1568,40 @@ $suggested_courses = get_field('suggested_courses');
     <?php endif; ?>
 
 </div>
+        </div>
+      </div>
+
+      <!-- EXPRESS INTEREST -->
+      <div class="interest-section" id="express-interest">
+        <div class="interest-inner">
+          <div class="interest-copy">
+            <h2 class="interest-heading">Interested in the <em>300-hour?</em></h2>
+            <p class="interest-body">
+              Not ready to apply yet – or want to find out more about our modular training programme?
+              Register your interest and we'll be in touch with everything you need to know about the
+              training, upcoming modules and how to get started.
+            </p>
+            <p class="interest-reassure">
+              No commitment required · No spam, ever · Priority notification of upcoming modules
+            </p>
+          </div>
+          <div class="interest-form">
+            <div class="interest-form-card">
+              <div id="momence-plugin-lead-form"></div>
+              <script
+                async
+                type="module"
+                id="momence-plugin-lead-form-src"
+                host_id="9055"
+                fields="firstName,lastName,email,phoneNumber"
+                token="Ra7GErbXD5"
+                country_code="gb"
+                source_id="657"
+                data-field-def='{"firstName":{"type":"text","label":"First name","required":true},"lastName":{"type":"text","label":"Last name","required":true},"email":{"type":"email","label":"Email","required":true},"phoneNumber":{"type":"phone-number","label":"Phone number","required":false,"hidden":false}}'
+                src="https://momence.com/plugin/lead-form/lead-form.js"
+              ></script>
+            </div>
+          </div>
         </div>
       </div>
     </main>
