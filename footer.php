@@ -66,7 +66,7 @@
             <div class="footer-col">
                 <h4>Legal</h4>
                 <a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>">Terms &amp; Conditions</a>
-                <a href="#">Policy</a>
+                <?php the_privacy_policy_link(); ?>
 
                 <h4>Support</h4>
                 <a href="<?php echo esc_url(home_url('/faq/')); ?>">FAQs</a>

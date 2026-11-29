@@ -410,14 +410,16 @@ function theshala_enqueue_assets() {
             true
         );
     }
-    if (is_page_template('page-terms-and-conditions.php')) {
+    if (is_page_template(['page-terms-and-conditions.php', 'page-privacy-policy.php'])) {
         wp_enqueue_style(
             'theshala-terms-and-conditions',
             get_template_directory_uri() . '/assets/css/terms-and-conditions.css',
             ['theshala-main', 'theshala-nav', 'theshala-footer', 'theshala-heroes'],
             filemtime(get_template_directory() . '/assets/css/terms-and-conditions.css')
         );
+    }
 
+    if (is_page_template('page-terms-and-conditions.php')) {
         wp_enqueue_script(
             'theshala-terms-and-conditions',
             get_template_directory_uri() . '/assets/js/terms-and-conditions.js',

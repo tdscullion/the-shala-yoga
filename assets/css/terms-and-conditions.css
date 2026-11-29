@@ -74,7 +74,8 @@
   display: block;
   margin-bottom: 14px;
 }
-.section-h2 {
+.section-h2,
+.privacy-policy-content h2 {
   font-family: "Exquise", serif;
   font-size: clamp(22px, 2.8vw, 32px);
   font-weight: 400;
@@ -86,7 +87,9 @@
   font-style: italic;
   color: var(--pink);
 }
-.section-intro {
+.section-intro,
+.privacy-policy-content p,
+.privacy-policy-content ul {
   font-family: "Cormorant Garamond", serif;
   font-size: 18px;
   line-height: 1.8;
@@ -95,6 +98,29 @@
 }
 .section-pink-rule {
   display: none;
+}
+
+.privacy-policy-content {
+  overflow-wrap: anywhere;
+}
+.privacy-policy-content h2:not(:first-child) {
+  margin-top: 36px;
+}
+.privacy-policy-content p,
+.privacy-policy-content ul {
+  margin-bottom: 16px;
+}
+.privacy-policy-content ul {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+}
+.privacy-policy-content a {
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.privacy-policy-content > :last-child {
+  margin-bottom: 0;
 }
 
 /* ══ ACCORDION ══ */
