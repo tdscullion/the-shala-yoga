@@ -2175,11 +2175,18 @@ blockquote.inline-quote {
   color: rgba(255, 255, 255, 0.4) !important;
 }
 
-.interest-form-card .react-tel-input {
+#express-interest .interest-form-card .react-tel-input {
   background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
 }
 
-.interest-form-card .react-tel-input .flag-dropdown {
+#express-interest .interest-form-card .react-tel-input > .form-control {
+  padding-left: 48px !important;
+}
+
+#express-interest .interest-form-card .react-tel-input > .flag-dropdown {
+  left: 8px;
   background: transparent !important;
   border: 0 !important;
 }
