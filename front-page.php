@@ -325,7 +325,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                   those seeking personal development.
                 </p>
                 <div class="path-meta">
-                  200 hours · In Studio · Sep 2026–May 2027 · £3,250
+                  200 hours · In Studio · Sep 2027–March 2028 · £3,250
                 </div>
                 <a href="/200-hour" class="path-link">Explore the 200-Hour →</a>
               </div>
@@ -457,7 +457,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                   </div>
                   <div>
                     <span class="fcs-label">Next cohort</span
-                    ><span class="fcs-val">Sep 2026</span>
+                    ><span class="fcs-val">Sep 2027</span>
                   </div>
                   <div>
                     <span class="fcs-label">Price</span
