@@ -993,7 +993,8 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "enable_acf_abilities": 1,
+    "enable_acf_abilities": true,
+    "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796736117
+    "modified": 1796746121
 }
