@@ -782,113 +782,56 @@ $gallery_image_5 = get_field('gallery_image_5');
       </div>
 
       <!-- TESTIMONIALS -->
-      <section class="testi-section" id="section-testimonials">
-        <h2 class="sr-only">Testimonials</h2>
-        <div class="testi-inner">
-          <div class="section-header-row">
-            <div>
-              <h3 class="section-heading">What our <em>students</em> say</h3>
-            </div>
-          </div>
-          <div class="testi-featured">
-            <p class="testi-featured-quote">
-              This course has truly been life-changing. It was a journey to the depth of my soul, opening my mind and my heart... I feel incredibly fortunate to have had this opportunity of community, connection and personal transformation.
-            </p>
-            <span class="testi-featured-name">Zaynah S</span>
-          </div>
-          <div class="testi-carousel-head">
-            <div class="testi-arrows">
-              <button class="testi-arrow" onclick="shiftTesti(-1)">←</button>
-              <button class="testi-arrow" onclick="shiftTesti(1)">→</button>
-            </div>
-          </div>
-          <div class="testi-track-wrap">
-            <div class="testi-track" id="testiTrack">
-              <div class="testi-card">
-                <p class="testi-quote">
-                 "A creative modern yoga teacher training programme put together by the most talented, authentic, and experienced yoga teachers... this is a yoga course for a lifetime!"
-                </p>
-                <span class="testi-name">José G</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  "The sense of community that was created throughout the course was incredible and has given me a feeling of huge support and confidence to go out into the world and spread the wonders of yoga to others."
-                </p>
-                <span class="testi-name"
-                  >Bianca B</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  ""The space itself is a sanctuary, the teachers are down-to-earth and warm as well as being experts in their fields, and the course content is exceptional."
-                </p>
-                <span class="testi-name">Izzy H</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  "I had the privilege to learn from the most knowledgeable, kind, and compassionate experts in the yoga universe."
-                </p>
-                <span class="testi-name"
-                  >Vaho V</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                 "The focus on finding my own voice as a teacher is a gift that I will forever be grateful for as it has opened up a world of possibilities and aspirations for me."
-                </p>
-                <span class="testi-name"
-                  >LC</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                 "10/10, you won't find another school like The Shala!"
-                </p>
-                <span class="testi-name"
-                  >Graduate</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                 "It allows you to find out who you are on your own terms and gives space for you to become the best teacher YOU can be without imposing any restrictions or external values on you."
-                </p>
-                <span class="testi-name"
-                  >Shelley G</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                 "The centre "genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation. I always come away feeling fuller, more equipped for life and for teaching"
-                </p>
-                <span class="testi-name"
-                  >300 hour graduate</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                "Everyone at the Shala has been super supportive, kind but essentially great at giving teachers extra tools to go out and offer more. They literally try to give you as much of their knowledge and experience."
-                </p>
-                <span class="testi-name"
-                  >AG</span
-                >
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                "It has been such a momentous journey and I have relished every second. I could never have foreseen how it has changed me both inside and out."
-                </p>
-                <span class="testi-name"
-                  >KT</span
-                >
+      <?php
+      $home_testimonials = [];
+      foreach ((array) get_field('home_testimonials') as $testimonial) {
+          $quote = preg_replace('/^\s+|\s+$/u', '', $testimonial['quote'] ?? '');
+          $author = preg_replace('/^\s+|\s+$/u', '', $testimonial['author_name'] ?? '');
+          if ($quote !== '' && $quote !== null && $author !== '' && $author !== null) {
+              $home_testimonials[] = ['quote' => $quote, 'author' => $author];
+          }
+      }
+      ?>
+      <?php if ($home_testimonials) : ?>
+        <?php $featured_testimonial = array_shift($home_testimonials); ?>
+        <section class="testi-section" id="section-testimonials">
+          <h2 class="sr-only">Testimonials</h2>
+          <div class="testi-inner">
+            <div class="section-header-row">
+              <div>
+                <h3 class="section-heading">What our <em>students</em> say</h3>
               </div>
             </div>
+            <div class="testi-featured">
+              <p class="testi-featured-quote"><?php echo esc_html($featured_testimonial['quote']); ?></p>
+              <span class="testi-featured-name"><?php echo esc_html($featured_testimonial['author']); ?></span>
+            </div>
+            <?php if ($home_testimonials) : ?>
+              <div class="testi-carousel-head" id="testiCarouselControls" hidden>
+                <div class="testi-arrows">
+                  <button class="testi-arrow" onclick="shiftTesti(-1)">←</button>
+                  <button class="testi-arrow" onclick="shiftTesti(1)">→</button>
+                </div>
+              </div>
+              <div class="testi-track-wrap">
+                <div class="testi-track" id="testiTrack">
+                  <?php foreach ($home_testimonials as $testimonial) : ?>
+                    <div class="testi-card">
+                      <p class="testi-quote">"<?php echo esc_html($testimonial['quote']); ?>"</p>
+                      <span class="testi-name"><?php echo esc_html($testimonial['author']); ?></span>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            <?php endif; ?>
+            <div class="testi-footer-link">
+              <a href="/testimonials" class="testi-see-all"
+                >Read more graduate testimonials →</a
+              >
+            </div>
           </div>
-          <div class="testi-footer-link">
-            <a href="/testimonials" class="testi-see-all"
-              >Read more graduate testimonials →</a
-            >
-          </div>
-        </div>
-      </section>
+        </section>
+      <?php endif; ?>
 
       <!-- SHALA LIFE GALLERY -->
       <section class="gallery-band" id="section-life">

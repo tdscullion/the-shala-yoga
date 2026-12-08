@@ -7,14 +7,17 @@
   "use strict";
 
   /* Generic slider factory */
-  function makeSlider(trackId, { swipe = false } = {}) {
+  function makeSlider(trackId, { swipe = false, controls = null } = {}) {
     var pos = 0;
     var track = document.getElementById(trackId);
     if (!track) return function () {};
     var cards = Array.from(track.children);
 
     function shift(dir) {
-      if (cards.length < 2) return;
+      if (cards.length < 2) {
+        if (controls) controls.hidden = true;
+        return;
+      }
       var first = cards[0].getBoundingClientRect();
       var last = cards[cards.length - 1].getBoundingClientRect();
       var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -25,6 +28,7 @@
         cards.length - 1,
         Math.ceil(Math.max(0, overflow - 0.5) / step),
       );
+      if (controls) controls.hidden = maxPos === 0;
       pos = Math.max(0, Math.min(pos + dir, maxPos));
       var offset = pos > 0 && pos === maxPos ? overflow : pos * step;
       track.style.transform = "translateX(-" + offset + "px)";
@@ -33,6 +37,8 @@
     window.addEventListener("resize", function () {
       shift(0);
     });
+
+    if (controls) shift(0);
 
     if (swipe) {
       var gesture = null;
@@ -73,7 +79,10 @@
 
   /* Expose sliders to inline onclick handlers */
   window.shiftCar = makeSlider("carTrack", { swipe: true });
-  window.shiftTesti = makeSlider("testiTrack", { swipe: true });
+  window.shiftTesti = makeSlider("testiTrack", {
+    swipe: true,
+    controls: document.getElementById("testiCarouselControls"),
+  });
   window.shiftBlog = makeSlider("blogTrack", { swipe: true });
 
   /* Newsletter form */

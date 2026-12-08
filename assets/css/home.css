@@ -1167,6 +1167,9 @@
   justify-content: flex-end;
   margin-bottom: 22px;
 }
+.testi-carousel-head[hidden] {
+  display: none;
+}
 .testi-arrows {
   display: flex;
   gap: 8px;
