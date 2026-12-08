@@ -227,18 +227,14 @@
   color: white;
 }
 .carousel-track-wrap {
+  --course-carousel-padding: 48px;
   overflow: hidden;
-  padding: 0 48px;
+  padding: 0 var(--course-carousel-padding);
 }
 .carousel-track {
   display: flex;
   gap: 18px;
   transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.carousel-track-wrap,
-.testi-track-wrap,
-.blog-track-wrap {
-  touch-action: pan-y pinch-zoom;
 }
 .cc {
   flex: 0 0 292px;
@@ -1779,6 +1775,37 @@
   transition-delay: 0;
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .carousel-track-wrap,
+  .testi-track-wrap,
+  .blog-track-wrap {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel-track-wrap::-webkit-scrollbar,
+  .testi-track-wrap::-webkit-scrollbar,
+  .blog-track-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel-track-wrap {
+    scroll-padding-inline-start: var(--course-carousel-padding);
+  }
+  #carTrack,
+  #testiTrack,
+  #blogTrack {
+    transform: none !important;
+    transition: none;
+  }
+  #carTrack > .cc,
+  #testiTrack > .testi-card,
+  #blogTrack > .blog-card {
+    scroll-snap-align: start;
+  }
+}
+
 /* ══ RESPONSIVE ══ */
 /* Canonical breakpoints per Style Guide v5: 1100px / 900px / 600px */
 
@@ -1826,8 +1853,10 @@
   .vahni-banner {
     padding: 72px 32px;
   }
+  .carousel-track-wrap {
+    --course-carousel-padding: 32px;
+  }
   .carousel-header,
-  .carousel-track-wrap,
   .carousel-footer,
   .gallery-band-header {
     padding-left: 32px;
@@ -1940,8 +1969,10 @@
   .carousel-section {
     padding: 64px 0 72px;
   }
+  .carousel-track-wrap {
+    --course-carousel-padding: 20px;
+  }
   .carousel-header,
-  .carousel-track-wrap,
   .carousel-footer,
   .gallery-band-header {
     padding-left: 20px;

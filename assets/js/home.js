@@ -6,16 +6,56 @@
 (function () {
   "use strict";
 
+  var touchCarousel = window.matchMedia("(hover: none) and (pointer: coarse)");
+
   /* Generic slider factory */
-  function makeSlider(trackId, { swipe = false, controls = null } = {}) {
-    var pos = 0;
+  function makeSlider(trackId, controls = null) {
     var track = document.getElementById(trackId);
     if (!track) return function () {};
+    var viewport = track.parentElement;
     var cards = Array.from(track.children);
+    var pos = 0;
+    var nativeScroll = touchCarousel.matches;
+    var offsets = [0];
+
+    function updateControls(maxPos) {
+      if (controls) controls.hidden = maxPos === 0;
+    }
+
+    function snapOffsets() {
+      if (cards.length < 2) return [0];
+      var firstLeft = cards[0].getBoundingClientRect().left;
+      var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      var offsets = [0];
+
+      cards.slice(1).forEach(function (card) {
+        var offset = Math.min(card.getBoundingClientRect().left - firstLeft, maxScroll);
+        if (offset - offsets[offsets.length - 1] > 0.5) offsets.push(offset);
+      });
+
+      return offsets;
+    }
+
+    function nearestSnap() {
+      var scrollLeft = viewport.scrollLeft;
+      return offsets.reduce(function (closest, offset, index) {
+        return Math.abs(offset - scrollLeft) < Math.abs(offsets[closest] - scrollLeft)
+          ? index
+          : closest;
+      }, 0);
+    }
 
     function shift(dir) {
+      if (nativeScroll) {
+        var maxSnap = offsets.length - 1;
+        updateControls(maxSnap);
+        pos = Math.max(0, Math.min(nearestSnap() + dir, maxSnap));
+        if (dir) viewport.scrollTo({ left: offsets[pos], behavior: "smooth" });
+        return;
+      }
+
       if (cards.length < 2) {
-        if (controls) controls.hidden = true;
+        updateControls(0);
         return;
       }
       var first = cards[0].getBoundingClientRect();
@@ -28,87 +68,42 @@
         cards.length - 1,
         Math.ceil(Math.max(0, overflow - 0.5) / step),
       );
-      if (controls) controls.hidden = maxPos === 0;
+      updateControls(maxPos);
       pos = Math.max(0, Math.min(pos + dir, maxPos));
       var offset = pos > 0 && pos === maxPos ? overflow : pos * step;
       track.style.transform = "translateX(-" + offset + "px)";
     }
 
-    window.addEventListener("resize", function () {
-      shift(0);
-    });
-
-    if (controls) shift(0);
-
-    if (swipe) {
-      var viewport = track.parentElement;
-      var gesture = null;
-      var suppressClickUntil = 0;
-
-      viewport.addEventListener("pointerdown", function (event) {
-        suppressClickUntil = 0;
-        if (event.pointerType !== "touch") return;
-        gesture = event.isPrimary
-          ? { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false }
-          : null;
-      });
-
-      viewport.addEventListener("pointermove", function (event) {
-        if (!gesture || gesture.id !== event.pointerId || gesture.horizontal) return;
-        var dx = Math.abs(event.clientX - gesture.x);
-        var dy = Math.abs(event.clientY - gesture.y);
-        if (dy >= 12 && dy >= dx) {
-          gesture = null;
-          return;
+    function updateLayout() {
+      var modeChanged = nativeScroll !== touchCarousel.matches;
+      nativeScroll = touchCarousel.matches;
+      if (nativeScroll) {
+        offsets = snapOffsets();
+        if (modeChanged) {
+          track.style.removeProperty("transform");
+          viewport.scrollLeft = offsets[Math.min(pos, offsets.length - 1)];
         }
-        if (dx >= 12 && dx > dy * 1.25) {
-          gesture.horizontal = true;
-          try {
-            viewport.setPointerCapture(event.pointerId);
-          } catch (error) {
-            if (error.name !== "NotFoundError") throw error;
-          }
-        }
-      });
-
-      viewport.addEventListener("pointerup", function (event) {
-        if (!gesture || event.pointerId !== gesture.id) return;
-        var dx = event.clientX - gesture.x;
-        var dy = event.clientY - gesture.y;
-        var horizontal = gesture.horizontal;
-        gesture = null;
-        if (Math.abs(dx) < 28 || (!horizontal && Math.abs(dx) <= Math.abs(dy) * 1.25)) return;
-        suppressClickUntil = performance.now() + 400;
-        shift(dx < 0 ? 1 : -1);
-      });
-
-      function cancelGesture(event) {
-        if (gesture && event.pointerId === gesture.id) gesture = null;
+      } else if (modeChanged) {
+        viewport.scrollLeft = 0;
       }
-
-      viewport.addEventListener("pointercancel", cancelGesture);
-      viewport.addEventListener("lostpointercapture", function (event) {
-        if (event.target === viewport) cancelGesture(event);
-      });
-
-      viewport.addEventListener("click", function (event) {
-        if (event.detail === 0 || performance.now() >= suppressClickUntil) return;
-        suppressClickUntil = 0;
-        event.preventDefault();
-        event.stopPropagation();
-      }, true);
+      shift(0);
     }
+
+    viewport.addEventListener("scroll", function () {
+      if (nativeScroll && touchCarousel.matches) pos = nearestSnap();
+    }, { passive: true });
+    window.addEventListener("resize", updateLayout);
+    touchCarousel.addEventListener("change", updateLayout);
+
+    if (nativeScroll || controls) updateLayout();
 
     return shift;
   }
 
   /* Expose sliders to inline onclick handlers */
-  window.shiftCar = makeSlider("carTrack", { swipe: true });
-  window.shiftTesti = makeSlider("testiTrack", {
-    swipe: true,
-    controls: document.getElementById("testiCarouselControls"),
-  });
-  window.shiftBlog = makeSlider("blogTrack", { swipe: true });
+  window.shiftCar = makeSlider("carTrack");
+  window.shiftTesti = makeSlider("testiTrack", document.getElementById("testiCarouselControls"));
+  window.shiftBlog = makeSlider("blogTrack");
 
   /* Newsletter form */
   window.handleNL = function (btn) {
