@@ -106,7 +106,7 @@ $gallery_image_5 = get_field('gallery_image_5');
             ><span class="stat-desc">Years in South London</span>
           </div>
           <div class="stat-box">
-            <span class="stat-num">2,000</span
+            <span class="stat-num">2000+</span
             ><span class="stat-desc">Students trained worldwide</span>
           </div>
           <div class="stat-box">
