@@ -322,7 +322,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                 <div class="path-logo-wrap">
                   <!-- TODO: add RYS200 logo once available -->
                     <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys200-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys200.png'); ?>"
                   alt="Yoga Alliance RYS 200 Accredited"
                   class="prog-logo"
               >
@@ -345,7 +345,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                 <div class="path-logo-wrap">
                   <!-- TODO: add RYS300 logo once available -->
                    <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys300-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>"
                   alt="Yoga Alliance RYS 300 Accredited"
                   class="prog-logo"
               >
@@ -369,7 +369,7 @@ $gallery_image_5 = get_field('gallery_image_5');
               <div class="path-card-body">
                 <div class="path-logo-wrap">
                   <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/yacep-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-yacep.png'); ?>"
                   alt="Yoga Alliance YACEP Accredited"
                   class="prog-logo"
               >

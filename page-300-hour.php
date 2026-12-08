@@ -271,7 +271,7 @@ $suggested_courses = get_field('suggested_courses');
               <!-- TODO: add RYS300 logo once available -->
               <div class="bc-badges">
                 <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys300-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>"
                   alt="Yoga Alliance RYS 300 Accredited"
                   class="prog-logo"
               >

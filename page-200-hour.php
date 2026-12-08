@@ -310,7 +310,7 @@ $format_video_heading = static function ($heading) {
               <div class="bc-price">£3,250</div>
               <div class="bc-badges">
                 <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys200-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys200.png'); ?>"
                   alt="Yoga Alliance RYS 200 Accredited"
                   class="prog-logo"
               >

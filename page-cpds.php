@@ -105,7 +105,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
           <div class="fc-fade"></div>
           <div class="fc-watermark">
             <img
-              src="<?php echo get_template_directory_uri(); ?>/assets/images/RYS200_LOGO_transparent.png"
+              src="<?php echo get_template_directory_uri(); ?>/assets/logos/ya-rys200.png"
               alt="Yoga Alliance RYS 200"
             />
           </div>
@@ -150,7 +150,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
           <div class="fc-fade"></div>
           <div class="fc-watermark">
             <img
-              src="<?php echo get_template_directory_uri(); ?>/assets/images/RYS300_LOGO_transparent.png"
+              src="<?php echo get_template_directory_uri(); ?>/assets/logos/ya-rys300.png"
               alt="Yoga Alliance RYS 300"
             />
           </div>

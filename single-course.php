@@ -353,7 +353,7 @@
                                     Prefer a different payment plan? Pay your deposit and email us to arrange. Full payment must be received before the course starts.
                                 </li>
                                 <li>
-                                    Select <strong>bank transfer (BACS)</strong> at checkout — it helps us keep
+                                    Select <strong>bank transfer (BACS)</strong> at checkout – it helps us keep
                                     course fees down by lowering card processing charges.
                                 </li>
 
@@ -1182,7 +1182,7 @@
                     </h2>
 
                     <p class="interest-body">
-                        Not ready to book yet — or want to hear about future dates?
+                        Not ready to book yet – or want to hear about future dates?
                         Register your interest and we'll be in touch with everything you
                         need to know, including when new dates are announced.
                     </p>

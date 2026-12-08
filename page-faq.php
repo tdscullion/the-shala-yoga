@@ -234,8 +234,8 @@ $hero_subtitle = get_field('hero_subtitle');
             <p class="section-h2">200-Hour <em>Questions</em></p>
             <!-- TODO: add Yoga Alliance RYS 200 logo once available -->
               <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys200-logo.png'); ?>"
-                  alt="Yoga Alliance RYS 300 Accredited"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys200.png'); ?>"
+                  alt="Yoga Alliance RYS 200 Accredited"
                   class="prog-logo section-h2-logo"
               >
           </div>
@@ -486,7 +486,7 @@ $hero_subtitle = get_field('hero_subtitle');
             <p class="section-h2">300-Hour <em>Questions</em></p>
             <!-- TODO: add Yoga Alliance RYS 300 logo once available -->
               <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys300-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>"
                   alt="Yoga Alliance RYS 300 Accredited"
                   class="section-h2-logo"
               >
@@ -649,8 +649,8 @@ $hero_subtitle = get_field('hero_subtitle');
             <p class="section-h2">Module <em>Questions</em></p>
             <!-- TODO: add Yoga Alliance YACEP logo once available -->
               <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/yacep-logo.png'); ?>"
-                  alt="Yoga Alliance RYS 300 Accredited"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-yacep.png'); ?>"
+                  alt="Yoga Alliance YACEP Accredited"
                   class="prog-logo section-h2-logo"
               >
           </div>

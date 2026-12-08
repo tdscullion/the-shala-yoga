@@ -613,7 +613,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
           <div class="prog-grid">
             <div class="prog-card">
               <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys200-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys200.png'); ?>"
                   alt="Yoga Alliance RYS 200 Accredited"
                   class="prog-logo"
               >
@@ -630,7 +630,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
             </div>
             <div class="prog-card">
                  <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/rys300-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>"
                   alt="Yoga Alliance RYS 300 Accredited"
                   class="prog-logo"
               >
@@ -645,7 +645,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
             </div>
             <div class="prog-card">
                <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/yacep-logo.png'); ?>"
+                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-yacep.png'); ?>"
                   alt="Yoga Alliance YACEP Accredited"
                   class="prog-logo"
               >

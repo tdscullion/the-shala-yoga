@@ -154,7 +154,7 @@ $instructor_list = implode(', ', $instructor_names);
           </em>
         </h2>
         <p class="intro-body">
-          Yoga philosophy offers an invaluable framework for living with greater clarity, connection and wisdom. This monthly online gathering is a supportive space to explore yogic insights in dialogue &mdash; a place for teachers and practitioners of yoga to reflect together on how ancient wisdom can support modern lives.
+          Yoga philosophy offers an invaluable framework for living with greater clarity, connection and wisdom. This monthly online gathering is a supportive space to explore yogic insights in dialogue &ndash; a place for teachers and practitioners of yoga to reflect together on how ancient wisdom can support modern lives.
         </p>
         <p class="intro-body">
           Sessions are facilitated by Daniel Simpson, whose blend of scholarly knowledge and light-hearted humour makes timeless teachings accessible and relevant. Each session is structured around a core theme, introduced by a presentation providing context, followed by reflection, questions and lively open discussion.
@@ -213,12 +213,12 @@ $instructor_list = implode(', ', $instructor_names);
         <div class="bc-badges">
             <img
             alt="RYS 300"
-            src="https://www.theshalalondon.com/wp-content/uploads/2025/10/RYS300-LOGO-150x150.png"
+            src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>"
             />
 
             <img
             alt="YACEP"
-            src="https://www.theshalalondon.com/wp-content/uploads/2025/10/YACEP-LOGO-150x150.png"
+            src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-yacep.png'); ?>"
             />
         </div>
         </div>
@@ -328,7 +328,7 @@ $instructor_list = implode(', ', $instructor_names);
             </li>
 
             <li>
-            Sessions are recorded &mdash; catch up on demand for up to four weeks after.
+            Sessions are recorded &ndash; catch up on demand for up to four weeks after.
             </li>
 
             <li>
@@ -336,7 +336,7 @@ $instructor_list = implode(', ', $instructor_names);
             <strong>
                 bank transfer (BACS)
             </strong>
-            at checkout &mdash; it helps us keep course fees down by lowering card processing charges.
+            at checkout &ndash; it helps us keep course fees down by lowering card processing charges.
             </li>
 
             <li>
@@ -680,7 +680,7 @@ $instructor_count = is_array($instructors) ? count($instructors) : 0;
         </div>
 
         <p class="topics-intro">
-            Each session stands alone &mdash;
+            Each session stands alone &ndash;
             <strong>book individually at &pound;30</strong>,
             or take the 5-session pass and let the themes build on each other.
             Sessions run roughly monthly; dates below are confirmed as they approach.
@@ -860,7 +860,7 @@ $card_tints = [
             </h2>
 
             <p class="interest-body">
-                Not ready to book yet — or want to hear about future dates?
+                Not ready to book yet – or want to hear about future dates?
                 Register your interest and we'll be in touch with everything you
                 need to know, including when new dates are announced.
             </p>
@@ -973,7 +973,7 @@ $card_tints = [
         }, 2500);
         return;
       }
-      btn.textContent = "Thank you — we'll be in touch soon ✓";
+      btn.textContent = "Thank you – we'll be in touch soon ✓";
       btn.style.background = '#2d7a47';
       btn.disabled = true;
     }

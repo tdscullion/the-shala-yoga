@@ -122,7 +122,7 @@
       return;
     }
 
-    btn.textContent = "Thank you \u2014 we\u2019ll be in touch soon \u2713";
+    btn.textContent = "Thank you \u2013 we\u2019ll be in touch soon \u2713";
     btn.style.background = "#2d7a47";
     btn.disabled = true;
   }
