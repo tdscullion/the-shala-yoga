@@ -41,32 +41,57 @@
     if (controls) shift(0);
 
     if (swipe) {
+      var viewport = track.parentElement;
       var gesture = null;
       var suppressClickUntil = 0;
 
-      track.addEventListener("pointerdown", function (event) {
+      viewport.addEventListener("pointerdown", function (event) {
         suppressClickUntil = 0;
         if (event.pointerType !== "touch") return;
         gesture = event.isPrimary
-          ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false }
           : null;
       });
 
-      track.addEventListener("pointerup", function (event) {
+      viewport.addEventListener("pointermove", function (event) {
+        if (!gesture || gesture.id !== event.pointerId || gesture.horizontal) return;
+        var dx = Math.abs(event.clientX - gesture.x);
+        var dy = Math.abs(event.clientY - gesture.y);
+        if (dy >= 12 && dy >= dx) {
+          gesture = null;
+          return;
+        }
+        if (dx >= 12 && dx > dy * 1.25) {
+          gesture.horizontal = true;
+          try {
+            viewport.setPointerCapture(event.pointerId);
+          } catch (error) {
+            if (error.name !== "NotFoundError") throw error;
+          }
+        }
+      });
+
+      viewport.addEventListener("pointerup", function (event) {
         if (!gesture || event.pointerId !== gesture.id) return;
         var dx = event.clientX - gesture.x;
         var dy = event.clientY - gesture.y;
+        var horizontal = gesture.horizontal;
         gesture = null;
-        if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+        if (Math.abs(dx) < 28 || (!horizontal && Math.abs(dx) <= Math.abs(dy) * 1.25)) return;
         suppressClickUntil = performance.now() + 400;
         shift(dx < 0 ? 1 : -1);
       });
 
-      track.addEventListener("pointercancel", function (event) {
+      function cancelGesture(event) {
         if (gesture && event.pointerId === gesture.id) gesture = null;
+      }
+
+      viewport.addEventListener("pointercancel", cancelGesture);
+      viewport.addEventListener("lostpointercapture", function (event) {
+        if (event.target === viewport) cancelGesture(event);
       });
 
-      track.addEventListener("click", function (event) {
+      viewport.addEventListener("click", function (event) {
         if (event.detail === 0 || performance.now() >= suppressClickUntil) return;
         suppressClickUntil = 0;
         event.preventDefault();
