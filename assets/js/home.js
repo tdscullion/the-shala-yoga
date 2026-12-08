@@ -7,25 +7,74 @@
   "use strict";
 
   /* Generic slider factory */
-  function makeSlider(trackId, gap) {
-    gap = gap || 20;
+  function makeSlider(trackId, { swipe = false } = {}) {
     var pos = 0;
     var track = document.getElementById(trackId);
     if (!track) return function () {};
     var cards = Array.from(track.children);
-    return function shift(dir) {
-      var trackW = track.parentElement.offsetWidth;
-      var cardW = cards[0] ? cards[0].offsetWidth + gap : 310;
-      var vis = Math.max(1, Math.floor(trackW / cardW));
-      pos = Math.max(0, Math.min(pos + dir, cards.length - vis));
-      track.style.transform = "translateX(-" + pos * cardW + "px)";
-    };
+
+    function shift(dir) {
+      if (cards.length < 2) return;
+      var first = cards[0].getBoundingClientRect();
+      var last = cards[cards.length - 1].getBoundingClientRect();
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var step = first.width + gap;
+      if (!step) return;
+      var overflow = Math.max(0, last.right - first.left - track.clientWidth);
+      var maxPos = Math.min(
+        cards.length - 1,
+        Math.ceil(Math.max(0, overflow - 0.5) / step),
+      );
+      pos = Math.max(0, Math.min(pos + dir, maxPos));
+      var offset = pos > 0 && pos === maxPos ? overflow : pos * step;
+      track.style.transform = "translateX(-" + offset + "px)";
+    }
+
+    window.addEventListener("resize", function () {
+      shift(0);
+    });
+
+    if (swipe) {
+      var gesture = null;
+      var suppressClickUntil = 0;
+
+      track.addEventListener("pointerdown", function (event) {
+        suppressClickUntil = 0;
+        if (event.pointerType !== "touch") return;
+        gesture = event.isPrimary
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+          : null;
+      });
+
+      track.addEventListener("pointerup", function (event) {
+        if (!gesture || event.pointerId !== gesture.id) return;
+        var dx = event.clientX - gesture.x;
+        var dy = event.clientY - gesture.y;
+        gesture = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+        suppressClickUntil = performance.now() + 400;
+        shift(dx < 0 ? 1 : -1);
+      });
+
+      track.addEventListener("pointercancel", function (event) {
+        if (gesture && event.pointerId === gesture.id) gesture = null;
+      });
+
+      track.addEventListener("click", function (event) {
+        if (event.detail === 0 || performance.now() >= suppressClickUntil) return;
+        suppressClickUntil = 0;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+    }
+
+    return shift;
   }
 
   /* Expose sliders to inline onclick handlers */
-  window.shiftCar = makeSlider("carTrack");
-  window.shiftTesti = makeSlider("testiTrack", 14);
-  window.shiftBlog = makeSlider("blogTrack");
+  window.shiftCar = makeSlider("carTrack", { swipe: true });
+  window.shiftTesti = makeSlider("testiTrack", { swipe: true });
+  window.shiftBlog = makeSlider("blogTrack", { swipe: true });
 
   /* Newsletter form */
   window.handleNL = function (btn) {
