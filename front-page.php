@@ -320,7 +320,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                 <span class="path-icon">200</span>
                 <div class="path-title"><em>200-Hour</em> Teacher Training</div>
                 <p class="path-desc">
-                  Our flagship Level 1 programme — a comprehensive, Yoga
+                  Our flagship Level 1 programme – a comprehensive, Yoga
                   Alliance accredited foundation for both aspiring teachers and
                   those seeking personal development.
                 </p>
@@ -507,7 +507,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                   </div>
                   <div>
                     <span class="fcs-label">Format</span
-                    ><span class="fcs-val">In Studio + Online</span>
+                    ><span class="fcs-val">In Studio + Livestream</span>
                   </div>
                   <div>
                     <span class="fcs-label">From</span
@@ -535,7 +535,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                 What makes us <em>different</em>
               </h3>
               <p class="intro-text">
-                A lineage spanning three decades — from one of London's
+                A lineage spanning three decades – from one of London's
                 pioneering yoga centres to a thriving international school
                 rooted in lived practice, exceptional teaching, and authentic
                 community.
@@ -544,7 +544,7 @@ $gallery_image_5 = get_field('gallery_image_5');
             <div class="why-train-right">
               <p class="why-pull">
                 A school built on the belief that
-                <span>sharing yoga is a profound act of service</span> — and
+                <span>sharing yoga is a profound act of service</span> – and
                 that teachers need rigorous, authentic, deeply human training
                 that builds on their own individual life experience.
               </p>
@@ -557,7 +557,7 @@ $gallery_image_5 = get_field('gallery_image_5');
               <div class="reason-title">A Long <em>Lineage</em></div>
               <p class="reason-body">
                 From one of London's first yoga centres to an international
-                school of yoga — our roots run deep. A tradition of excellence
+                school of yoga – our roots run deep. A tradition of excellence
                 in teaching, practice, and human connection built over 29 years.
               </p>
             </div>
@@ -568,7 +568,7 @@ $gallery_image_5 = get_field('gallery_image_5');
               </div>
               <p class="reason-body">
                 Our faculty bring decades of expertise in their specialised
-                fields — people who don't just teach yoga, but who live it
+                fields – people who don't just teach yoga, but who live it
                 deeply and share it with genuine authority.
               </p>
             </div>
@@ -586,7 +586,7 @@ $gallery_image_5 = get_field('gallery_image_5');
               <p class="reason-body">
                 200-RYS, 300-RYS and YACEP accredited programmes and courses
                 with flexible, modular learning paths. Bursaries are available
-                to support accessibility — contact us to find out more.
+                to support accessibility – contact us to find out more.
               </p>
             </div>
             <div class="reason-strip">
@@ -596,7 +596,7 @@ $gallery_image_5 = get_field('gallery_image_5');
               </div>
               <p class="reason-body">
                 Comprehensive training at the crossroads of ancient wisdom and
-                modern life — honouring the depth of the tradition while
+                modern life – honouring the depth of the tradition while
                 speaking directly to the world we inhabit.
               </p>
             </div>
@@ -607,7 +607,7 @@ $gallery_image_5 = get_field('gallery_image_5');
               </div>
               <p class="reason-body">
                 A collaborative learning community where real change happens
-                through authentic human connection — through vulnerability,
+                through authentic human connection – through vulnerability,
                 co-regulation, laughter, tears, and everything in between.
               </p>
             </div>
@@ -630,12 +630,12 @@ $gallery_image_5 = get_field('gallery_image_5');
           <p class="why-body">
             The profound ripple effect of yoga travels far beyond our training
             centre. A yoga teacher can shape individual lives, communities, and
-            the way yoga itself continues into the future — meeting people of
+            the way yoga itself continues into the future – meeting people of
             all ages and walks of life, often at vulnerable or pivotal
             moments.<br /><br />Our mission is to nurture teachers who are
             skilled, confident, and rooted in lived practice. But equally
             important is cultivating thoughtful, grounded, emotionally
-            intelligent human beings — people who can truly hold space, ask
+            intelligent human beings – people who can truly hold space, ask
             meaningful questions, and meet others with sensitivity, compassion,
             and understanding.
           </p>
@@ -669,7 +669,6 @@ $gallery_image_5 = get_field('gallery_image_5');
 
                       $role_title = get_field('role_title', $faculty_id);
                       $short_bio = get_field('short_bio', $faculty_id);
-                      $highlighted_tags = get_field('highlighted_tags', $faculty_id);
 
                       $first_name = strtok($faculty_name, ' ');
                       $surname = trim(str_replace($first_name, '', $faculty_name));
@@ -700,12 +699,6 @@ $gallery_image_5 = get_field('gallery_image_5');
                                       <?php echo esc_html($surname); ?>
                                   </div>
 
-                                  <?php if ($highlighted_tags) : ?>
-                                      <span class="fac-role">
-                                          <?php echo esc_html(str_replace("\n", ' · ', trim($highlighted_tags))); ?>
-                                      </span>
-                                  <?php endif; ?>
-
                                   <?php if ($short_bio) : ?>
                                       <p class="fac-bio">
                                           <?php echo esc_html($short_bio); ?>
@@ -729,12 +722,6 @@ $gallery_image_5 = get_field('gallery_image_5');
                                   <em><?php echo esc_html($first_name); ?></em>
                                   <?php echo esc_html($surname); ?>
                               </div>
-
-                              <?php if ($highlighted_tags) : ?>
-                                  <span class="fac-role">
-                                      <?php echo esc_html(str_replace("\n", ' · ', trim($highlighted_tags))); ?>
-                                  </span>
-                              <?php endif; ?>
                           </div>
                       </div>
 
@@ -1030,14 +1017,14 @@ $gallery_image_5 = get_field('gallery_image_5');
         <div class="vahni-banner-inner">
           <div>
             <span class="vb-eyebrow"
-              >Formerly the Shala London — classes now at Vahni</span
+              >Formerly the Shala London – classes now at Vahni</span
             >
             <h3 class="vb-title">
               Classes &amp; workshops with <em>Vahni</em>
             </h3>
             <p class="vb-body">
               Classes and workshops in our West Norwood space are now run by
-              Vahni. Same teachers, same community, same space — a new name with
+              Vahni. Same teachers, same community, same space – a new name with
               a fresh focus on wellbeing.
             </p>
             <div class="vb-btns"
@@ -1062,7 +1049,7 @@ $gallery_image_5 = get_field('gallery_image_5');
             <!-- TODO: add Vahni logo to assets/logos/ -->
             <img
                 src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/vahni-logo.jpg'); ?>"
-                alt="Vahni — the alchemy of wellbeing"
+                alt="Vahni – the alchemy of wellbeing"
                 style="mix-blend-mode: multiply"
             />                
           </div>
@@ -1150,7 +1137,7 @@ $gallery_image_5 = get_field('gallery_image_5');
         <div class="newsletter-inner">
           <h3>Join our yoga <em>community</em></h3>
           <p>
-            New courses, retreat announcements and blog posts — delivered
+            New courses, retreat announcements and blog posts – delivered
             thoughtfully.
           </p>
           <div class="nl-form">

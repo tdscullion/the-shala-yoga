@@ -12,7 +12,7 @@
 
                 <p>
                     Transformative yoga education grounded in decades of experience,
-                    exceptional teachers and genuine human connection — where ancient
+                    exceptional teachers and genuine human connection – where ancient
                     wisdom meets modern insight to inspire personal and professional
                     growth.
                 </p>
