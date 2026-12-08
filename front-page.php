@@ -47,7 +47,17 @@ $gallery_image_5 = get_field('gallery_image_5');
       <section class="hero-home">
         <div class="hero-home-inner">
           <div class="hero-home-spiral" aria-hidden="true">
-            <img class="spiral-rotate" src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-1-cropped.png'); ?>" alt="Spiral pattern" />
+            <picture>
+              <source
+                type="image/webp"
+                srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-1-cropped-260.webp'); ?> 260w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-1-cropped-520.webp'); ?> 520w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-1-cropped-560.webp'); ?> 560w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-1-cropped-1120.webp'); ?> 1120w"
+                sizes="(max-width: 600px) 260px, 560px"
+              />
+              <img class="spiral-rotate" src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-1-cropped.png'); ?>" alt="Spiral pattern" />
+            </picture>
           </div>
 
           <div class="hero-home-titlewrap">
@@ -411,7 +421,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                 Flagship <em>programmes</em>
               </h3>
             </div>
-            <a href="/yoga-teacher-training-calendar" class="see-all"
+            <a href="/cpds/" class="see-all"
               >All training →</a
             >
           </div>
@@ -617,10 +627,6 @@ $gallery_image_5 = get_field('gallery_image_5');
 
       <!-- RIPPLE EFFECT -->
       <section class="why-teachers">
-        <div class="why-spiral" aria-hidden="true">
-          <!-- TODO: flag spiral rendering to Ella -->
-          <img src="assets/spirals/3. Spiral_Chalk_and_pink.svg" alt="" />
-        </div>
         <div class="why-teachers-inner">
           <h3 class="section-heading">The ripple <em>effect</em></h3>
           <p class="ripple-quote">
