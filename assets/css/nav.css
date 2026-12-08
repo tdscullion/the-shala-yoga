@@ -546,6 +546,7 @@ body.nav-open {
   }
   .nav-burger {
     display: inline-flex;
+    flex-shrink: 0;
   }
   .nav-mobile-panel {
     display: block;
@@ -574,5 +575,18 @@ body.nav-open {
   }
   #announcementBar p {
     font-size: 10px;
+  }
+}
+
+@media (width < 380px) {
+  .nav-logo-img {
+    height: 40px;
+  }
+}
+
+@media (380px <= width < 386px) {
+  .nav-inner {
+    padding-inline: 15px;
+    column-gap: 4px;
   }
 }

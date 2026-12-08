@@ -48,11 +48,17 @@
 <nav id="mainNav">
     <div class="nav-inner">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="nav-logo-link" aria-label="The Shala School of Yoga">
-            <img
-                class="nav-logo-img"
-                src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/logo-nav.svg'); ?>"
-                alt="The Shala School of Yoga"
-            />
+            <picture>
+                <source
+                    media="(width &lt; 380px)"
+                    srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/shala-logo-mobile.svg'); ?>"
+                />
+                <img
+                    class="nav-logo-img"
+                    src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/logo-nav.svg'); ?>"
+                    alt="The Shala School of Yoga"
+                />
+            </picture>
         </a>
 
         <div class="nav-links">
