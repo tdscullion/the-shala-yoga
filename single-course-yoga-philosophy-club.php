@@ -94,12 +94,24 @@ $instructor_list = implode(', ', $instructor_names);
   <!-- HERO -->
   <section class="hero-course" id="top">
     <div class="hero-course-inner">
-        <img
-            class="hero-standard-spiral"
-            src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped.png'); ?>"
-            alt=""
-            aria-hidden="true"
-        >
+        <picture class="course-hero-spiral">
+            <source
+                type="image/webp"
+                sizes="(max-width: 600px) 260px, (max-width: 860px) 300px, 440px"
+                srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-260.webp'); ?> 260w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-300.webp'); ?> 300w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-440.webp'); ?> 440w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-520.webp'); ?> 520w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-600.webp'); ?> 600w,
+                        <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-880.webp'); ?> 880w"
+            >
+            <img
+                class="hero-standard-spiral"
+                src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped.png'); ?>"
+                alt=""
+                aria-hidden="true"
+            >
+        </picture>
 
         <div class="hero-course-content">
             <h1 class="hero-course-title">
@@ -454,7 +466,7 @@ $review_count = $review_cards ? count($review_cards) : 0;
                     <div class="testi-carousel-control-row">
                         <span class="testi-carousel-label">More testimonials</span>
 
-                        <div class="testi-arrows">
+                        <div class="testi-arrows" id="courseTestimonialArrows">
                             <button class="testi-arrow" type="button" onclick="shiftTesti(-1)">←</button>
                             <button class="testi-arrow" type="button" onclick="shiftTesti(1)">→</button>
                         </div>
@@ -991,18 +1003,6 @@ $card_tints = [
     });
     observer.observe(hero);
 
-    // Nav scroll + announcement bar — handled inside snippet-nav.html / snippet-announcement.html// Testimonials carousel
-    function shiftTesti(dir) {
-      const track = document.getElementById('testiTrack');
-      if (!track) return;
-      const cards = [...track.children];
-      const cardW = cards[0] ? cards[0].offsetWidth + 18 : 340;
-      const vis = Math.max(1, Math.floor(track.parentElement.offsetWidth / cardW));
-      const maxPos = Math.max(0, cards.length - vis);
-      testiPos = Math.max(0, Math.min((testiPos || 0) + dir, maxPos));
-      track.style.transform = 'translateX(-' + (testiPos * cardW) + 'px)';
-    }
-    var testiPos = 0;
   </script>
 </main>
 

@@ -178,25 +178,102 @@
     window.addEventListener("resize", updateBar);
   }
 
-  /* ── TESTIMONIALS CAROUSEL ──────────────────────────────────
-     Gap between cards is 18px (matches CSS gap value).
-  ─────────────────────────────────────────────────────────── */
-  var testiPos = 0;
+  /* ── TESTIMONIALS CAROUSEL ────────────────────────────────── */
+  var touchCarousel = window.matchMedia("(hover: none) and (pointer: coarse)");
 
-  function shiftTesti(dir) {
+  function makeTestimonialSlider() {
     var track = document.getElementById("testiTrack");
-    if (!track) {
-      return;
+    if (!track) return function () {};
+    var viewport = track.parentElement;
+    var controls = document.getElementById("courseTestimonialArrows");
+    var cards = Array.from(track.children);
+    var pos = 0;
+    var nativeScroll = touchCarousel.matches;
+    var offsets = [0];
+
+    function updateControls(maxPos) {
+      if (controls) controls.hidden = maxPos === 0;
     }
-    var cards = Array.prototype.slice.call(track.children);
-    var cardW = cards[0] ? cards[0].offsetWidth + 14 : 340;
-    var vis = Math.max(1, Math.floor(track.parentElement.offsetWidth / cardW));
-    var maxPos = Math.max(0, cards.length - vis);
-    testiPos = Math.max(0, Math.min(testiPos + dir, maxPos));
-    track.style.transform = "translateX(-" + testiPos * cardW + "px)";
+
+    function snapOffsets() {
+      if (cards.length < 2) return [0];
+      var firstLeft = cards[0].getBoundingClientRect().left;
+      var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      var offsets = [0];
+
+      cards.slice(1).forEach(function (card) {
+        var offset = Math.min(card.getBoundingClientRect().left - firstLeft, maxScroll);
+        if (offset - offsets[offsets.length - 1] > 0.5) offsets.push(offset);
+      });
+
+      return offsets;
+    }
+
+    function nearestSnap() {
+      var scrollLeft = viewport.scrollLeft;
+      return offsets.reduce(function (closest, offset, index) {
+        return Math.abs(offset - scrollLeft) < Math.abs(offsets[closest] - scrollLeft)
+          ? index
+          : closest;
+      }, 0);
+    }
+
+    function shift(dir) {
+      if (nativeScroll) {
+        var maxSnap = offsets.length - 1;
+        updateControls(maxSnap);
+        pos = Math.max(0, Math.min(nearestSnap() + dir, maxSnap));
+        if (dir) viewport.scrollTo({ left: offsets[pos], behavior: "smooth" });
+        return;
+      }
+
+      if (cards.length < 2) {
+        updateControls(0);
+        return;
+      }
+      var first = cards[0].getBoundingClientRect();
+      var last = cards[cards.length - 1].getBoundingClientRect();
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var step = first.width + gap;
+      if (!step) return;
+      var overflow = Math.max(0, last.right - first.left - track.clientWidth);
+      var maxPos = Math.min(
+        cards.length - 1,
+        Math.ceil(Math.max(0, overflow - 0.5) / step),
+      );
+      updateControls(maxPos);
+      pos = Math.max(0, Math.min(pos + dir, maxPos));
+      var offset = pos > 0 && pos === maxPos ? overflow : pos * step;
+      track.style.transform = "translateX(-" + offset + "px)";
+    }
+
+    function updateLayout() {
+      var modeChanged = nativeScroll !== touchCarousel.matches;
+      nativeScroll = touchCarousel.matches;
+      if (nativeScroll) {
+        offsets = snapOffsets();
+        if (modeChanged) {
+          track.style.removeProperty("transform");
+          viewport.scrollLeft = offsets[Math.min(pos, offsets.length - 1)];
+        }
+      } else if (modeChanged) {
+        viewport.scrollLeft = 0;
+      }
+      shift(0);
+    }
+
+    viewport.addEventListener("scroll", function () {
+      if (nativeScroll && touchCarousel.matches) pos = nearestSnap();
+    }, { passive: true });
+    window.addEventListener("resize", updateLayout);
+    touchCarousel.addEventListener("change", updateLayout);
+
+    updateLayout();
+
+    return shift;
   }
 
-  window.shiftTesti = shiftTesti;
+  window.shiftTesti = makeTestimonialSlider();
 
   /* ── RELATED COURSES — arrow-driven scroll ───────────────── */
   function shiftRelated(dir) {

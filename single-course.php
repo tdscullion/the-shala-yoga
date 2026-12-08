@@ -92,12 +92,24 @@
 
         <section class="hero-course" id="top">
             <div class="hero-course-inner">
-                <img
-                    class="hero-standard-spiral"
-                    src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped.png'); ?>"
-                    alt=""
-                    aria-hidden="true"
-                >
+                <picture class="course-hero-spiral">
+                    <source
+                        type="image/webp"
+                        sizes="(max-width: 600px) 260px, (max-width: 860px) 300px, 440px"
+                        srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-260.webp'); ?> 260w,
+                                <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-300.webp'); ?> 300w,
+                                <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-440.webp'); ?> 440w,
+                                <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-520.webp'); ?> 520w,
+                                <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-600.webp'); ?> 600w,
+                                <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-880.webp'); ?> 880w"
+                    >
+                    <img
+                        class="hero-standard-spiral"
+                        src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped.png'); ?>"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                </picture>
 
                 <div class="hero-course-content">
                     <h1 class="hero-course-title">
@@ -370,7 +382,7 @@
                             <?php if ($studio_link) : ?>
                                 <a
                                     href="<?php echo esc_url($studio_link); ?>"
-                                    class="bc-btn bc-btn-primary"
+                                    class="bc-btn bc-btn-primary bc-btn-studio"
                                     target="_blank"
                                     rel="noopener"
                                 >
@@ -511,7 +523,7 @@
                                 <div class="testi-carousel-controls">
                                     <span class="testi-carousel-label">More testimonials</span>
 
-                                    <div class="testi-arrows">
+                                    <div class="testi-arrows" id="courseTestimonialArrows">
                                         <button class="testi-arrow" type="button" onclick="shiftTesti(-1)">←</button>
                                         <button class="testi-arrow" type="button" onclick="shiftTesti(1)">→</button>
                                     </div>

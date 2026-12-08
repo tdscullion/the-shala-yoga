@@ -93,6 +93,10 @@
 
 /* ── HERO ── */
 
+.course-hero-spiral {
+  display: contents;
+}
+
 /* Stats strip — orange band */
 
 .hero-stats {
@@ -792,6 +796,27 @@ blockquote.inline-quote {
 .testi-track-wrap {
   overflow: hidden;
 }
+.testi-arrows[hidden] {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .testi-track-wrap:has(> #testiTrack) {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .testi-track-wrap:has(> #testiTrack)::-webkit-scrollbar {
+    display: none;
+  }
+  #testiTrack {
+    transform: none;
+    transition: none;
+  }
+  #testiTrack > .testi-card {
+    scroll-snap-align: start;
+  }
+}
 .testi-track {
   display: flex;
   gap: 14px;
@@ -813,8 +838,10 @@ blockquote.inline-quote {
   flex-shrink: 0;
   transition: background 0.25s;
 }
-.testi-card:hover {
-  background: rgba(255, 255, 255, 0.14);
+@media (hover: hover) and (pointer: fine) {
+  .testi-card:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
 }
 .testi-mark {
   display: none;
@@ -1102,6 +1129,10 @@ blockquote.inline-quote {
 .bc-btn-primary:hover {
   background: var(--pink-deep);
   border-color: var(--pink-deep);
+}
+.bc-btn-studio:hover {
+  border-color: var(--pink);
+  color: var(--pink);
 }
 .bc-btn-ghost {
   background: transparent;
