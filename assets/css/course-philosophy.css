@@ -39,18 +39,14 @@ body {
 /* ── STICKY BOOKING BAR ── */
 .booking-bar {
   position: fixed;
-  top: 66px;
   left: 0;
   right: 0;
   z-index: 198;
   background: var(--orange);
   padding: 0 48px;
-  height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transform: translateY(-110px);
-  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .booking-bar-inner {

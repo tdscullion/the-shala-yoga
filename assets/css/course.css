@@ -1,18 +1,18 @@
 /* ── STICKY BOOKING BAR ── */
 .booking-bar {
   position: fixed;
-  top: 69px;
+  top: var(--nav-height);
   left: 0;
   right: 0;
   z-index: 199;
   background: var(--orange);
-  height: 52px;
-  transform: translateY(-130px);
+  visibility: hidden;
+  transform: translateY(calc(-100% - var(--nav-height)));
   transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 .booking-bar-inner {
   max-width: 1240px;
-  height: 100%;
+  min-height: 52px;
   margin: 0 auto;
   padding: 0 48px;
 
@@ -22,6 +22,7 @@
 }
 
 .booking-bar.visible {
+  visibility: visible;
   transform: translateY(0);
 }
 .bar-title {
@@ -55,10 +56,12 @@
 }
 .bar-btns {
   display: flex;
+  flex-shrink: 0;
   gap: 10px;
 }
 .bar-btn {
   padding: 8px 20px;
+  white-space: nowrap;
   font-family: "Jost", sans-serif;
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -2313,34 +2316,52 @@ blockquote.inline-quote {
     padding: 0 32px 64px;
   }
 
-  /* Sticky booking bar — allow wrap on mobile */
-  .booking-bar {
-    padding: 0 20px;
-    height: auto;
-    min-height: 52px;
+  /* Sticky booking bar — full-width details above the actions */
+  #bookingBar {
+    padding: 0;
+  }
+  .booking-bar .booking-bar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 16px;
+  }
+  .booking-bar .bar-left {
     flex-wrap: wrap;
-    gap: 8px 14px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    transform: translateY(-200px);
+    align-items: center;
+    gap: 4px 8px;
+    overflow-wrap: anywhere;
   }
-  .booking-bar.visible {
-    transform: translateY(0);
+  .booking-bar .bar-title {
+    flex-basis: 100%;
+    font-size: 14px;
+    line-height: 1.25;
   }
-  .bar-title {
-    font-size: 13px;
+  .booking-bar .bar-meta {
+    font-size: 11px;
+    line-height: 1.3;
+    margin-left: 0;
   }
-  .bar-meta {
-    font-size: 10px;
-    margin-left: 10px;
+  .booking-bar .bar-format {
+    margin-left: 0;
+    padding: 2px 6px;
+    line-height: 1.2;
   }
-  .bar-btns {
+  .booking-bar .bar-btns {
     gap: 8px;
   }
-  .bar-btn {
-    padding: 7px 14px;
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
+  .booking-bar .bar-btn {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-align: center;
   }
 
   /* Body wrap — stack sidebar below main */
@@ -2563,36 +2584,6 @@ blockquote.inline-quote {
   }
   .ch-sub {
     font-size: 17px;
-  }
-
-  /* Sticky booking bar — stack tightly */
-  .booking-bar {
-    padding: 10px 16px;
-  }
-  .bar-left {
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .bar-title {
-    font-size: 12.5px;
-    display: block;
-    width: 100%;
-  }
-  .bar-meta {
-    margin-left: 0;
-    font-size: 10px;
-    display: block;
-    width: 100%;
-    padding: 2px 0 0;
-  }
-  .bar-btns {
-    width: 100%;
-  }
-  .bar-btn {
-    flex: 1;
-    text-align: center;
-    padding: 8px 10px;
-    font-size: 9px;
   }
 
   /* Body wrap */

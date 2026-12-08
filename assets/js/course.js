@@ -155,7 +155,8 @@
   ─────────────────────────────────────────────────────────── */
   var hero = document.getElementById("top");
   var sideCol = document.querySelector(".side-col");
-  var bar = document.getElementById("bookingBar");
+  // The Yoga Philosophy Club template uses its own hero observer.
+  var bar = document.querySelector("#main-content #bookingBar");
 
   function isMobile() {
     return window.matchMedia("(max-width:900px)").matches;
