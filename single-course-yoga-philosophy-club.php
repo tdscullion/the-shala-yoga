@@ -15,6 +15,7 @@ $course_format    = get_field('course_format');
 $instructors      = get_field('course_instructors');
 $studio_link      = get_field('course_momence_link_studio');
 $livestream_link  = get_field('course_momence_link_livestream');
+$availability = theshala_get_course_availability();
 
 $instructor_names = [];
 
@@ -56,7 +57,11 @@ $instructor_list = implode(', ', $instructor_names);
 
           <div class="bar-btns">
 
-              <?php if ($studio_link || $livestream_link) : ?>
+              <?php if ($availability['fully_booked']) : ?>
+                  <?php if ($availability['waitlist_url']) : ?>
+                      <a href="<?php echo esc_url($availability['waitlist_url']); ?>" class="bar-btn bar-btn-primary waitlist-btn">Join Waitlist</a>
+                  <?php endif; ?>
+              <?php elseif ($studio_link || $livestream_link) : ?>
 
                   <?php if ($studio_link) : ?>
                       <a
@@ -224,6 +229,9 @@ $instructor_list = implode(', ', $instructor_names);
         </div>
 
         <div class="booking-card-body">
+            <?php if ($availability['label']) : ?>
+                <p class="bc-availability"><?php echo esc_html($availability['label']); ?></p>
+            <?php endif; ?>
 
         <!-- Course meta strip -->
         <div class="bc-meta-strip">
@@ -346,12 +354,18 @@ $instructor_list = implode(', ', $instructor_names);
 
         <hr class="bc-sep" />
 
-        <a
-            class="bc-btn bc-btn-primary"
-            href="https://momence.com/m/445230"
-        >
-            Book 5-Session Pass
-        </a>
+        <?php if ($availability['fully_booked']) : ?>
+            <?php if ($availability['waitlist_url']) : ?>
+                <a href="<?php echo esc_url($availability['waitlist_url']); ?>" class="bc-btn bc-btn-primary waitlist-btn">Join Waitlist</a>
+            <?php endif; ?>
+        <?php else : ?>
+            <a
+                class="bc-btn bc-btn-primary"
+                href="https://momence.com/m/445230"
+            >
+                Book 5-Session Pass
+            </a>
+        <?php endif; ?>
 
         <a
             class="bc-btn bc-btn-ghost"
@@ -736,7 +750,7 @@ $instructor_count = is_array($instructors) ? count($instructors) : 0;
                             </ul>
                         <?php endif; ?>
 
-                        <?php if ($button_link) : ?>
+                        <?php if ($button_link && !$availability['fully_booked']) : ?>
                             <a
                                 href="<?php echo esc_url($button_link); ?>"
                                 class="topic-book"

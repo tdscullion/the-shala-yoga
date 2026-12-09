@@ -23,6 +23,33 @@ function theshala_highlight_text($text) {
     );
 }
 
+function theshala_get_course_availability() {
+    $availability = ['label' => '', 'fully_booked' => false, 'waitlist_url' => ''];
+    if (!get_field('display_availability_status')) {
+        return $availability;
+    }
+
+    $labels = [
+        'available' => 'Available',
+        'limited_availability' => 'Limited Availability',
+        'two_spots_remaining' => '2 Spots Remaining',
+        'one_spot_remaining' => '1 Spot Remaining',
+        'fully_booked' => 'Fully Booked',
+    ];
+    $status = get_field('availability_status');
+    $availability['label'] = $labels[$status] ?? $labels['available'];
+    $availability['fully_booked'] = $status === 'fully_booked';
+
+    if ($availability['fully_booked']) {
+        $url = trim((string) get_field('waitlist_url'));
+        if (filter_var($url, FILTER_VALIDATE_URL) && in_array(strtolower(wp_parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)) {
+            $availability['waitlist_url'] = $url;
+        }
+    }
+
+    return $availability;
+}
+
 function theshala_theme_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');

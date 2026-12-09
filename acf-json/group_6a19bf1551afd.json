@@ -315,6 +315,98 @@
             "placeholder": ""
         },
         {
+            "key": "field_6a29c7e51c901",
+            "label": "Display Availability Status",
+            "name": "display_availability_status",
+            "type": "true_false",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "message": "",
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_6a29c7e51c902",
+            "label": "Availability Status",
+            "name": "availability_status",
+            "type": "select",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a29c7e51c901",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "available": "Available",
+                "limited_availability": "Limited Availability",
+                "two_spots_remaining": "2 Spots Remaining",
+                "one_spot_remaining": "1 Spot Remaining",
+                "fully_booked": "Fully Booked"
+            },
+            "default_value": "available",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_6a29c7e51c903",
+            "label": "Waitlist URL",
+            "name": "waitlist_url",
+            "type": "url",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a29c7e51c901",
+                        "operator": "==",
+                        "value": "1"
+                    },
+                    {
+                        "field": "field_6a29c7e51c902",
+                        "operator": "==",
+                        "value": "fully_booked"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_6a480f9e8edce",
             "label": "Interest Form Embed",
             "name": "interest_form_embed",
@@ -1908,5 +2000,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1785419680
+    "modified": 1796831110
 }

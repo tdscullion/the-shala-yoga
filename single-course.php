@@ -15,6 +15,7 @@
         $instructors = get_field('course_instructors');
         $studio_link = get_field('course_momence_link_studio');
         $livestream_link = get_field('course_momence_link_livestream');
+        $availability = theshala_get_course_availability();
 
         $instructor_names = [];
 
@@ -54,7 +55,11 @@
 
                 <div class="bar-btns">
 
-                    <?php if ($studio_link || $livestream_link) : ?>
+                    <?php if ($availability['fully_booked']) : ?>
+                        <?php if ($availability['waitlist_url']) : ?>
+                            <a href="<?php echo esc_url($availability['waitlist_url']); ?>" class="bar-btn bar-btn-primary waitlist-btn">Join Waitlist</a>
+                        <?php endif; ?>
+                    <?php elseif ($studio_link || $livestream_link) : ?>
 
                         <?php if ($studio_link) : ?>
                             <a
@@ -258,6 +263,9 @@
                     <?php endif; ?>
 
                     <div class="booking-card-body">
+                        <?php if ($availability['label']) : ?>
+                            <p class="bc-availability"><?php echo esc_html($availability['label']); ?></p>
+                        <?php endif; ?>
 
                         <?php if ($course_duration || $course_format) : ?>
                             <div class="bc-meta-strip">
@@ -377,7 +385,11 @@
                             <hr class="bc-sep">
                         <?php endif; ?>
 
-                        <?php if ($studio_link || $livestream_link) : ?>
+                        <?php if ($availability['fully_booked']) : ?>
+                            <?php if ($availability['waitlist_url']) : ?>
+                                <a href="<?php echo esc_url($availability['waitlist_url']); ?>" class="bc-btn bc-btn-primary waitlist-btn">Join Waitlist</a>
+                            <?php endif; ?>
+                        <?php elseif ($studio_link || $livestream_link) : ?>
 
                             <?php if ($studio_link) : ?>
                                 <a

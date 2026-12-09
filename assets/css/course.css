@@ -1020,6 +1020,28 @@ blockquote.inline-quote {
 .booking-card-body {
   padding: 24px 28px;
 }
+.bc-btn.waitlist-btn,
+.bar-btn.waitlist-btn {
+  background: var(--pink);
+  color: var(--white);
+  border-color: var(--pink);
+}
+.bc-btn.waitlist-btn:hover,
+.bar-btn.waitlist-btn:hover {
+  background: var(--white);
+  color: var(--pink);
+  border-color: var(--pink);
+}
+.bc-btn.waitlist-btn:focus-visible,
+.bar-btn.waitlist-btn:focus-visible {
+  outline: 2px solid var(--aubergine);
+  outline-offset: 3px;
+}
+.bc-availability {
+  color: var(--pink);
+  font-weight: 600;
+  margin: 0 0 16px;
+}
 .bc-dates-label {
   font-family: "Jost", sans-serif;
   font-size: 11px;
