@@ -53,16 +53,6 @@
   overflow-wrap: anywhere;
 }
 
-.shared-testimonials .testi-featured-quote--decorate::before {
-  content: "\201C";
-  margin-right: 0.04em;
-}
-
-.shared-testimonials .testi-featured-quote--decorate::after {
-  content: "\201D";
-  margin-left: 0.02em;
-}
-
 .shared-testimonials .testi-featured-name {
   font: 500 10px "Jost", sans-serif;
   letter-spacing: 0.18em;

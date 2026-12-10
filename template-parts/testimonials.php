@@ -10,6 +10,21 @@ $clean = static function ($entry) {
     }
     return $entry;
 };
+$format_quote = static function ($quote) {
+    // Inspect only double quotes, including encoded marks, so apostrophes and inner quotes are preserved.
+    preg_match_all('/["“”]|&(?:quot|ldquo|rdquo|#0*(?:34|8220|8221)|#x0*(?:22|201c|201d));/iu', $quote, $matches, PREG_OFFSET_CAPTURE);
+    $marks = $matches[0];
+    if ($marks && $marks[0][1] === 0) {
+        [$closing, $offset] = end($marks);
+        if (count($marks) > 1 && $offset + strlen($closing) === strlen($quote)) {
+            $quote = substr($quote, strlen($marks[0][0]), $offset - strlen($marks[0][0]));
+        } elseif (count($marks) === 1) {
+            // Some saved testimonials have a leading quote with no closing mark.
+            $quote = substr($quote, strlen($marks[0][0]));
+        }
+    }
+    return '“' . $quote . '”';
+};
 
 $featured = $clean($args['featured'] ?? []);
 $cards = array_filter(array_map($clean, $args['cards'] ?? []), static function ($entry) use ($args) {
@@ -32,7 +47,6 @@ $viewport_id = $carousel ? wp_unique_id('testimonial-viewport-') : '';
 $section_id = $args['id'] ?? '';
 $heading = $args['heading'] ?? '';
 $heading_class = $home || $faculty || $retreat ? 'testi-section' : 'testimonials-section';
-$quoted = preg_match('/^(?:"[\s\S]*"|“[\s\S]*”)$/u', $featured['quote']);
 ?>
 <section class="shared-testimonials shared-testimonials--<?php echo esc_attr($variant); ?><?php echo $standalone ? ' shared-testimonials--standalone' : ' ' . esc_attr($heading_class); ?>"<?php if ($section_id !== '') : ?> id="<?php echo esc_attr($section_id); ?>"<?php endif; ?><?php if ($carousel) : ?> data-testimonial-carousel<?php endif; ?>>
     <?php if ($home) : ?>
@@ -69,7 +83,7 @@ $quoted = preg_match('/^(?:"[\s\S]*"|“[\s\S]*”)$/u', $featured['quote']);
         <?php if ($featured['quote'] !== '') : ?>
             <div class="testi-featured<?php echo $cards ? ' testi-featured--with-cards' : ''; ?>">
                 <blockquote>
-                    <p class="testi-featured-quote<?php echo $quoted ? '' : ' testi-featured-quote--decorate'; ?>"><?php echo esc_html($featured['quote']); ?></p>
+                    <p class="testi-featured-quote"><?php echo esc_html($format_quote($featured['quote'])); ?></p>
                 </blockquote>
                 <?php if ($featured['author'] !== '' || $featured['detail'] !== '') : ?>
                     <p class="testi-featured-name">
@@ -93,7 +107,7 @@ $quoted = preg_match('/^(?:"[\s\S]*"|“[\s\S]*”)$/u', $featured['quote']);
                 <div<?php if ($carousel) : ?> data-testimonial-track<?php else : ?> class="testi-grid"<?php endif; ?>>
                     <?php foreach ($cards as $entry) : ?>
                         <div class="testi-card">
-                            <p class="testi-quote"><?php echo esc_html($home ? '"' . $entry['quote'] . '"' : $entry['quote']); ?></p>
+                            <p class="testi-quote"><?php echo esc_html($format_quote($entry['quote'])); ?></p>
                             <?php if ($entry['author'] !== '' || $entry['detail'] !== '') : ?>
                                 <span class="testi-name"><?php echo esc_html($entry['author']); ?><?php if ($entry['detail'] !== '') : ?><span class="testi-course"><?php echo esc_html($entry['detail']); ?></span><?php endif; ?></span>
                             <?php endif; ?>
