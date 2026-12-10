@@ -12,6 +12,8 @@
         $display_date = get_field('display_date');
         $course_price = get_field('course_price');
         $course_format = get_field('course_format');
+        $is_on_demand = strcasecmp(trim((string) $course_format), 'On Demand') === 0;
+        $livestream_booking_label = $is_on_demand ? 'Book On Demand' : 'Book Livestream';
         $instructors = get_field('course_instructors');
         $studio_link = get_field('course_momence_link_studio');
         $livestream_link = get_field('course_momence_link_livestream');
@@ -79,7 +81,7 @@
                                 target="_blank"
                                 rel="noopener"
                             >
-                                Book Livestream
+                                <?php echo esc_html($livestream_booking_label); ?>
                             </a>
                         <?php endif; ?>
 
@@ -351,24 +353,36 @@
                             <ul class="bc-notes">
 
                                 <?php while (have_rows('good_to_know')) : the_row(); ?>
-                                    <?php if (get_sub_field('list_item')) : ?>
+                                    <?php
+                                    $notice = get_sub_field('list_item');
+                                    if ($is_on_demand && $notice) {
+                                        $notice_text = html_entity_decode(wp_strip_all_tags($notice), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                                        $notice_text = trim(preg_replace('/\s+/u', ' ', $notice_text));
+                                        if (preg_match('/^(?:Select bank transfer \(BACS\) at checkout|Prefer a different payment plan\b|Bursary available\b)/i', $notice_text)) {
+                                            continue;
+                                        }
+                                    }
+                                    ?>
+                                    <?php if ($notice) : ?>
                                         <li>
-                                            <?php echo wp_kses_post(get_sub_field('list_item')); ?>
+                                            <?php echo wp_kses_post($notice); ?>
                                         </li>
                                     <?php endif; ?>
                                 <?php endwhile; ?>
-                                <li>
-                                    Prefer a different payment plan? Pay your deposit and email us to arrange. Full payment must be received before the course starts.
-                                </li>
-                                <li>
-                                    Select <strong>bank transfer (BACS)</strong> at checkout – it helps us keep
-                                    course fees down by lowering card processing charges.
-                                </li>
+                                <?php if (!$is_on_demand) : ?>
+                                    <li>
+                                        Prefer a different payment plan? Pay your deposit and email us to arrange. Full payment must be received before the course starts.
+                                    </li>
+                                    <li>
+                                        Select <strong>bank transfer (BACS)</strong> at checkout – it helps us keep
+                                        course fees down by lowering card processing charges.
+                                    </li>
 
-                                <li>
-                                    Bursary available: one 50% bursary place is offered each year.
-                                    <a href="/bursaries/">Learn more →</a>
-                                </li>
+                                    <li>
+                                        Bursary available: one 50% bursary place is offered each year.
+                                        <a href="/bursaries/">Learn more →</a>
+                                    </li>
+                                <?php endif; ?>
 
                                 <li>
                                     FAQs
@@ -409,7 +423,7 @@
                                     target="_blank"
                                     rel="noopener"
                                 >
-                                    Book Livestream
+                                    <?php echo esc_html($livestream_booking_label); ?>
                                 </a>
                             <?php endif; ?>
 
@@ -421,9 +435,11 @@
 
                         <?php endif; ?>
 
-                        <a href="#section-dates" class="bc-btn bc-btn-ghost">
-                            View Dates
-                        </a>
+                        <?php if (!$is_on_demand) : ?>
+                            <a href="#section-dates" class="bc-btn bc-btn-ghost">
+                                View Dates
+                            </a>
+                        <?php endif; ?>
 
                         <?php if ($future_cohort_date) : ?>
                             <p class="bc-next-run">

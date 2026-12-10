@@ -1599,13 +1599,11 @@ blockquote.inline-quote {
 /* ── MANTRA STRIP ── */
 .mantra-strip {
   background: var(--dusty-blush);
-  padding: 48px 48px;
+  padding: 48px 40px;
 }
 .mantra-strip-inner {
-  max-width: 1240px;
-  margin: 0 auto;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 0;
   row-gap: 14px;
@@ -1617,6 +1615,7 @@ blockquote.inline-quote {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+  text-align: center;
 }
 .mantra-strip-inner .ws-verb,
 .mantra-strip-inner .ws-verb em {
@@ -1638,6 +1637,7 @@ blockquote.inline-quote {
   font-style: normal;
 }
 .mantra-strip-inner .word-strip-sep {
+  flex: 0 0 auto;
   font-family: "Exquise", serif;
   font-size: 20px;
   color: var(--pink);

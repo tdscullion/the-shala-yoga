@@ -1686,7 +1686,8 @@
                 "Livestream": "Livestream",
                 "In Studio": "In Studio",
                 "Hybrid": "Hybrid",
-                "In Studio\/Livestream": "In Studio\/Livestream"
+                "In Studio\/Livestream": "In Studio\/Livestream",
+                "On Demand": "On Demand"
             },
             "default_value": "In Studio",
             "return_format": "value",
@@ -2024,5 +2025,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796895562
+    "modified": 1796906143
 }
