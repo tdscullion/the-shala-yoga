@@ -2175,7 +2175,15 @@ body {
 
 /* ══ FOOTER ══ see snippet-footer.html (master) — placeholder strip used here ══ */
 
+.philosophy-topics-cta {
+  margin-top: 20px;
+}
+
 /* ── TOPICS GRID ── */
+#section-topics {
+  /* Extra clearance for the booking bar, in addition to the global scroll padding. */
+  scroll-margin-top: 20px;
+}
 .topics-band {
   background: #f5e6ea;
   margin: 0;

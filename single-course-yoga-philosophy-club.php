@@ -16,6 +16,7 @@ $instructors      = get_field('course_instructors');
 $studio_link      = get_field('course_momence_link_studio');
 $livestream_link  = get_field('course_momence_link_livestream');
 $availability = theshala_get_course_availability();
+$today = current_time('Ymd');
 
 $instructor_names = [];
 
@@ -134,6 +135,7 @@ $instructor_list = implode(', ', $instructor_names);
                     <?php echo esc_html($course_intro); ?>
                 </p>
             <?php endif; ?>
+            <a class="btn btn-pink philosophy-topics-cta" href="#section-topics">Philosophy Topics</a>
         </div>
     </div>
   </section>
@@ -285,14 +287,19 @@ $instructor_list = implode(', ', $instructor_names);
             Next Sessions &middot; 7&ndash;9pm
         </span>
 
-        <?php if (have_rows('course_dates')) : ?>
-
-            <?php while (have_rows('course_dates')) : the_row(); ?>
-
+        <?php
+        $sidebar_dates = array_filter(get_field('course_dates') ?: [], static function ($row) use ($today) {
+            $date = trim($row['date'] ?? '');
+            $parsed = DateTimeImmutable::createFromFormat('!j F Y', $date, wp_timezone());
+            return !$parsed || !in_array($date, [$parsed->format('j F Y'), $parsed->format('d F Y')], true)
+                || $parsed->format('Ymd') >= $today;
+        });
+        ?>
+        <?php foreach ($sidebar_dates as $row) : ?>
             <?php
-            $date          = get_sub_field('date');
-            $label         = get_sub_field('label');
-            $delivery_type = get_sub_field('delivery_type');
+            $date          = $row['date'] ?? '';
+            $label         = $row['label'] ?? '';
+            $delivery_type = $row['delivery_type'] ?? '';
             ?>
 
             <div class="bc-date-row">
@@ -321,8 +328,9 @@ $instructor_list = implode(', ', $instructor_names);
 
             </div>
 
-            <?php endwhile; ?>
-
+        <?php endforeach; ?>
+        <?php if (!$sidebar_dates) : ?>
+            <p>No upcoming dates are currently listed.</p>
         <?php endif; ?>
 
         <hr class="bc-sep" />
@@ -358,10 +366,6 @@ $instructor_list = implode(', ', $instructor_names);
                 bank transfer (BACS)
             </strong>
             at checkout &ndash; it helps us keep course fees down by lowering card processing charges.
-            </li>
-
-            <li>
-            300-hour students: 10% discount if you've booked 3 trainings (&pound;395+) including one core module. Email us for the discount code.
             </li>
         </ul>
 
@@ -695,9 +699,9 @@ $instructor_count = is_array($instructors) ? count($instructors) : 0;
      TOPICS — 8 philosophy threads (replaces curriculum+dates band)
 ════════════════════════════════════════════════════════ -->
 <!-- TOPICS / SESSION CARDS -->
-<div class="topics-band">
+<div class="topics-band" id="section-topics">
     <div class="topics-inner">
-        <h2 class="jump-anchor" id="section-topics">Topics</h2>
+        <h2 class="jump-anchor">Topics</h2>
 
         <div class="s-div">
             <h2>
@@ -713,23 +717,42 @@ $instructor_count = is_array($instructors) ? count($instructors) : 0;
             Sessions run roughly monthly; dates below are confirmed as they approach.
         </p>
 
+        <?php $has_visible_sessions = false; ?>
         <?php if (have_rows('session_cards')) : ?>
-            <div class="topics-grid">
-
                 <?php while (have_rows('session_cards')) : the_row(); ?>
                     <?php
                     $date_display = get_sub_field('session_date_display');
-                    $date_sort = get_sub_field('session_date_sort');
+                    $date_sort = (string) get_sub_field('session_date_sort', false);
                     $title = get_sub_field('session_title');
                     $description = get_sub_field('session_description');
                     $button_link = get_sub_field('session_button_link');
 
-                    $current_date = current_time('Ymd');
+                    $has_sort_date = preg_match('/^([0-9]{4})([0-9]{2})([0-9]{2})$/D', $date_sort, $parts)
+                        && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]);
+                    $session_day = $has_sort_date ? $date_sort : '';
 
-                    if ($date_sort && $date_sort < $current_date) {
+                    if (!$session_day && preg_match(
+                        '/^(?:(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\s*)?([0-9]{1,2})\s+([A-Za-z]+)\s*([0-9]{4})(?=\s*(?:[·•]|$))/iu',
+                        trim((string) $date_display),
+                        $display_parts
+                    )) {
+                        $date_text = "$display_parts[1] $display_parts[2] $display_parts[3]";
+                        $parsed_day = DateTimeImmutable::createFromFormat('!j M Y', $date_text, wp_timezone());
+                        $date_errors = DateTimeImmutable::getLastErrors();
+                        if ($parsed_day && empty($date_errors['warning_count']) && empty($date_errors['error_count'])
+                            && (int) $display_parts[3] > 0) {
+                            $session_day = $parsed_day->format('Ymd');
+                        }
+                    }
+
+                    if ($session_day && $session_day < $today) {
                         continue;
                     }
                     ?>
+                    <?php if (!$has_visible_sessions) : ?>
+                        <div class="topics-grid">
+                        <?php $has_visible_sessions = true; ?>
+                    <?php endif; ?>
 
                     <div class="topic-card">
 
@@ -777,8 +800,11 @@ $instructor_count = is_array($instructors) ? count($instructors) : 0;
                     </div>
 
                 <?php endwhile; ?>
-
+        <?php endif; ?>
+        <?php if ($has_visible_sessions) : ?>
             </div>
+        <?php else : ?>
+            <p class="topics-intro">No upcoming sessions are currently listed.</p>
         <?php endif; ?>
     </div>
 </div>
