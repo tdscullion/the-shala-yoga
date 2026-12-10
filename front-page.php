@@ -180,7 +180,7 @@ $gallery_image_5 = get_field('gallery_image_5');
                               $course_title = get_the_title();
                           }
 
-                          $course_link = get_permalink();
+                          $course_link = theshala_get_course_listing_url($course_id);
                           
                           $course_card_image = get_field('course_card_image', $course_id);
                           $course_price = get_field('course_price', $course_id);

@@ -32,6 +32,27 @@ function theshala_format_course_overview($content, $preserve_plain_breaks = true
     return $preserve_plain_breaks ? '<p>' . nl2br($text) . '</p>' : wpautop($text);
 }
 
+function theshala_get_course_listing_url($course_id) {
+    $fallback = get_permalink($course_id);
+    if (!function_exists('get_field')) {
+        return $fallback;
+    }
+
+    // Page Link stores a post ID when archive destinations are disabled.
+    $selected = get_field('course_listing_link_override', $course_id, false);
+    if ((!is_string($selected) && !is_int($selected)) || !ctype_digit((string) $selected) || (int) $selected < 1) {
+        return $fallback;
+    }
+
+    $destination = get_post((int) $selected);
+    if (!$destination || !in_array($destination->post_type, ['page', 'course'], true)
+        || !is_post_publicly_viewable($destination) || $destination->post_password !== '') {
+        return $fallback;
+    }
+
+    return get_permalink($destination) ?: $fallback;
+}
+
 function theshala_get_course_availability() {
     $availability = ['label' => '', 'fully_booked' => false, 'waitlist_url' => ''];
     if (!get_field('display_availability_status')) {

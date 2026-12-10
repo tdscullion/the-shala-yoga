@@ -231,6 +231,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
               $all_courses->the_post();
 
               $course_id = get_the_ID();
+              $course_link = theshala_get_course_listing_url($course_id);
 
               $course_title = get_field('short_title', $course_id);
 
@@ -304,7 +305,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                   style="--tint: <?php echo esc_attr($image_tint); ?>;"
               >
 
-                <a href="<?php the_permalink(); ?>" class="card-full-link" aria-label="<?php echo esc_attr('View ' . $course_title); ?>"></a>
+                <a href="<?php echo esc_url($course_link); ?>" class="card-full-link" aria-label="<?php echo esc_attr('View ' . $course_title); ?>"></a>
                   <div class="bg">
                       <?php if ($course_image) : ?>
                           <img
@@ -353,7 +354,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                               <?php endif; ?>
                           </div>
 
-                          <a href="<?php the_permalink(); ?>" class="img-cta">
+                          <a href="<?php echo esc_url($course_link); ?>" class="img-cta">
                               Find Out More →
                           </a>
                       </div>
@@ -366,7 +367,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                   class="card card-typo <?php echo esc_attr($typo_colour); ?>"
                   data-tags="<?php echo esc_attr($filter_tags); ?>"
               >
-                <a href="<?php the_permalink(); ?>" class="card-full-link" aria-label="<?php echo esc_attr('View ' . $course_title); ?>"></a>
+                <a href="<?php echo esc_url($course_link); ?>" class="card-full-link" aria-label="<?php echo esc_attr('View ' . $course_title); ?>"></a>
                   <div class="t-tags">
                       <?php if ($format_label) : ?>
                           <span class="pill-studio">
@@ -399,7 +400,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                       <?php endif; ?>
                   </div>
 
-                  <a href="<?php the_permalink(); ?>" class="t-cta">
+                  <a href="<?php echo esc_url($course_link); ?>" class="t-cta">
                       Find Out More →
                   </a>
               </article>
@@ -454,6 +455,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                     $on_demand_courses->the_post();
 
                     $course_id = get_the_ID();
+                    $course_link = theshala_get_course_listing_url($course_id);
                     $course_title = get_field('short_title', $course_id) ?: get_the_title($course_id);
                     $course_image = get_field('course_card_image', $course_id);
                     $course_intro = get_field('course_intro', $course_id) ?: get_field('card_subtitle', $course_id);
@@ -474,7 +476,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
 
                     <article class="od-card" style="--tint: <?php echo esc_attr($card_tint); ?>">
                       <a
-                        href="<?php the_permalink(); ?>"
+                        href="<?php echo esc_url($course_link); ?>"
                         class="card-full-link"
                         aria-label="<?php echo esc_attr('View ' . wp_strip_all_tags($course_title)); ?>"
                       ></a>

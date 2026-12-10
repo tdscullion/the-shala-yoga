@@ -122,7 +122,7 @@
                         }
                 ?>
 
-                    <a href="<?php the_permalink(); ?>">
+                    <a href="<?php echo esc_url(theshala_get_course_listing_url(get_the_ID())); ?>">
                         <?php echo esc_html($footer_title); ?>
 
                         <?php if ($month) : ?>

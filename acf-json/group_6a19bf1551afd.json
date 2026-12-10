@@ -253,6 +253,30 @@
             "preview_size": "medium"
         },
         {
+            "key": "field_6a2a4ea23d101",
+            "label": "Course Listing Link Override",
+            "name": "course_listing_link_override",
+            "aria-label": "",
+            "type": "page_link",
+            "instructions": "Optional. Select an alternative destination for this course in website listings. Leave empty to link to the individual course page as normal.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "page",
+                "course"
+            ],
+            "taxonomy": [],
+            "allow_archives": 0,
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 0
+        },
+        {
             "key": "field_6a37d6ea27477",
             "label": "Course Landscape Image",
             "name": "course_landscape_image",
@@ -2000,5 +2024,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796834219
+    "modified": 1796895562
 }

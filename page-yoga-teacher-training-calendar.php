@@ -178,6 +178,7 @@ $flagship_cards = get_field('course_flagship_cards');
                     $upcoming_courses->the_post();
 
                     $course_id = get_the_ID();
+                    $course_link = theshala_get_course_listing_url($course_id);
 
                     $course_title = get_field('short_title', $course_id);
                     if (!$course_title) {
@@ -231,7 +232,7 @@ $flagship_cards = get_field('course_flagship_cards');
 
                     <tr class="row-live">
                         <td class="td-course">
-                            <a href="<?php the_permalink(); ?>">
+                            <a href="<?php echo esc_url($course_link); ?>">
                                 <?php echo esc_html($course_title); ?>
                             </a>
                         </td>
@@ -263,7 +264,7 @@ $flagship_cards = get_field('course_flagship_cards');
                         </td>
 
                         <td class="td-cta">
-                            <a href="<?php the_permalink(); ?>">More →</a>
+                            <a href="<?php echo esc_url($course_link); ?>">More →</a>
                         </td>
                     </tr>
 
