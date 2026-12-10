@@ -375,7 +375,7 @@ body {
   vertical-align: middle;
 }
 .intro-pull-quote .intro-attr-inline::before {
-  content: "— ";
+  content: "– ";
 }
 .intro-attr {
   display: none;

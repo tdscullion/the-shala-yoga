@@ -287,7 +287,7 @@ blockquote.inline-quote {
   white-space: nowrap;
 }
 .inline-quote-attr::before {
-  content: "— ";
+  content: "– ";
 }
 .intro-body {
   font-family: "Cormorant Garamond", serif;
