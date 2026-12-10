@@ -23,6 +23,15 @@ function theshala_highlight_text($text) {
     );
 }
 
+function theshala_format_course_overview($content, $preserve_plain_breaks = true) {
+    if (preg_match('/<\/?(?:a|p|br|strong|b|em|i|u|s|del|blockquote|ul|ol|li)\b[^>]*>/i', $content)) {
+        return wpautop(wp_kses_post($content));
+    }
+
+    $text = esc_html($content);
+    return $preserve_plain_breaks ? '<p>' . nl2br($text) . '</p>' : wpautop($text);
+}
+
 function theshala_get_course_availability() {
     $availability = ['label' => '', 'fully_booked' => false, 'waitlist_url' => ''];
     if (!get_field('display_availability_status')) {

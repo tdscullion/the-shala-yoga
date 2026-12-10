@@ -296,6 +296,25 @@ blockquote.inline-quote {
   color: var(--aubergine);
   margin-bottom: 20px;
 }
+.course-overview-content p {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 20px;
+}
+.course-overview-content p:last-child {
+  margin-bottom: 0;
+}
+.course-overview-content a {
+  color: var(--pink);
+  text-decoration: underline;
+}
+.course-overview-content a:hover {
+  color: var(--aubergine);
+}
+.course-overview-content a:focus-visible {
+  outline: 2px solid var(--aubergine);
+  outline-offset: 2px;
+}
 .intro-note {
   font-size: 12px;
   line-height: 1.75;

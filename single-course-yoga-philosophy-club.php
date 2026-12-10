@@ -158,12 +158,25 @@ $instructor_list = implode(', ', $instructor_names);
             wisdom
           </em>
         </h2>
-        <p class="intro-body">
-          Yoga philosophy offers an invaluable framework for living with greater clarity, connection and wisdom. This monthly online gathering is a supportive space to explore yogic insights in dialogue &ndash; a place for teachers and practitioners of yoga to reflect together on how ancient wisdom can support modern lives.
-        </p>
-        <p class="intro-body">
-          Sessions are facilitated by Daniel Simpson, whose blend of scholarly knowledge and light-hearted humour makes timeless teachings accessible and relevant. Each session is structured around a core theme, introduced by a presentation providing context, followed by reflection, questions and lively open discussion.
-        </p>
+        <?php $overview_content = get_field('course_overview_content', false, false); ?>
+        <div class="intro-body course-overview-content">
+          <?php if ($overview_content) : ?>
+            <?php
+            // Keep the existing displayed punctuation for the saved legacy overview.
+            if ($overview_content === wp_strip_all_tags($overview_content)) {
+                $overview_content = str_replace('insights in dialogue — a place', 'insights in dialogue – a place', $overview_content);
+            }
+            echo theshala_format_course_overview($overview_content, false);
+            ?>
+          <?php else : ?>
+            <p>
+              Yoga philosophy offers an invaluable framework for living with greater clarity, connection and wisdom. This monthly online gathering is a supportive space to explore yogic insights in dialogue &ndash; a place for teachers and practitioners of yoga to reflect together on how ancient wisdom can support modern lives.
+            </p>
+            <p>
+              Sessions are facilitated by Daniel Simpson, whose blend of scholarly knowledge and light-hearted humour makes timeless teachings accessible and relevant. Each session is structured around a core theme, introduced by a presentation providing context, followed by reflection, questions and lively open discussion.
+            </p>
+          <?php endif; ?>
+        </div>
         <p class="intro-pull-quote">
           Yoga philosophy offers a framework for living with greater clarity, connection and wisdom
           <span class="intro-attr-inline">

@@ -140,7 +140,7 @@
         <!-- Course Main Content -->
          <?php
         $overview_heading = get_field('overview_heading');
-        $overview_content = get_field('course_overview_content');
+        $overview_content = get_field('course_overview_content', false, false);
         $instructor_quote = get_field('instructor_quote');
         $inclusivity_note = get_field('inclusivity_note');
 
@@ -172,9 +172,9 @@
                         <?php endif; ?>
 
                         <?php if ($overview_content) : ?>
-                            <p class="intro-body">
-                                <?php echo nl2br(esc_html($overview_content)); ?>
-                            </p>
+                            <div class="intro-body course-overview-content">
+                                <?php echo theshala_format_course_overview($overview_content); ?>
+                            </div>
                         <?php endif; ?>
 
                         <?php if ($instructor_quote) : ?>
