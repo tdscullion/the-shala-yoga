@@ -627,68 +627,6 @@
   border-bottom-color: var(--orange);
 }
 
-/* ══ WORD STRIP — standalone dusty blush panel ══ */
-/* CHANGE v25:
-   - row-gap:14px added to .word-strip-inner so wrapped rows have breathing room
-   - white-space:nowrap on .word-strip-item locks each verb+noun unit to one line
-   - white-space:nowrap on .word-strip-sep prevents a separator dangling alone */
-.word-strip-band {
-  background: var(--dusty-blush);
-  padding: 48px 48px;
-}
-.word-strip-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0;
-  row-gap: 14px;
-}
-.word-strip-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0;
-  white-space: nowrap;
-}
-.word-strip-item .ws-verb {
-  font-family: "Exquise", serif;
-  font-size: clamp(18px, 2vw, 26px);
-  font-style: italic;
-  color: var(--pink);
-  font-weight: 400;
-}
-.word-strip-item .ws-noun {
-  font-family: "Jost", sans-serif;
-  font-size: clamp(13px, 1.3vw, 16px);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--aubergine);
-  margin-left: 8px;
-}
-.word-strip-sep {
-  font-family: "Exquise", serif;
-  font-size: 20px;
-  color: var(--pink);
-  padding: 0 18px;
-  opacity: 0.6;
-  white-space: nowrap;
-}
-@media (max-width: 900px) {
-  .word-strip-band {
-    padding: 40px 24px;
-  }
-  .word-strip-inner {
-    align-items: center;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .word-strip-sep {
-    display: none;
-  }
-}
-
 /* ══ PATH COMPARE STRIP ══ */
 .path-compare {
   display: grid;
@@ -1989,9 +1927,6 @@
   .newsletter,
   .vahni-banner {
     padding: 56px 20px;
-  }
-  .word-strip-band {
-    padding: 36px 20px;
   }
   .paths-grid {
     grid-template-columns: 1fr;

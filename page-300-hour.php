@@ -857,40 +857,14 @@ $suggested_courses = get_field('suggested_courses');
         </div>
       </div>
 
-      <!-- MANTRA STRIP -->
-      <div class="mantra-strip">
-        <div class="mantra-strip-inner">
-          <div class="word-strip-item">
-            <span class="ws-verb">Reignite</span
-            ><span class="ws-noun">inspiration</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Choose</span
-            ><span class="ws-noun">your path</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Deepen</span
-            ><span class="ws-noun">your study</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Evolve</span
-            ><span class="ws-noun">as a teacher</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Create</span
-            ><span class="ws-noun">your portfolio</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Certify</span
-            ><span class="ws-noun">as 500-RYT</span>
-          </div>
-        </div>
-      </div>
+      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
+          '{{Reignite}} inspiration',
+          '{{Choose}} your path',
+          '{{Deepen}} your study',
+          '{{Evolve}} as a teacher',
+          '{{Create}} your portfolio',
+          '{{Certify}} as 500-RYT',
+      ]]); ?>
 
       <!-- TEACHERS BAND -->
       <div class="teachers-band" id="section-teacher">

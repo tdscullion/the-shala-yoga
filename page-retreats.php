@@ -314,40 +314,14 @@ get_header(); ?>
         </div>
       </section>
 
-      <!-- WORD STRIP -->
-      <div class="word-strip-band">
-        <div class="word-strip-inner">
-          <div class="word-strip-item">
-            <span class="ws-verb">Practise</span
-            ><span class="ws-noun">in nature</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Float</span
-            ><span class="ws-noun">in the lake</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Heal</span
-            ><span class="ws-noun">with Ayurveda</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Explore</span
-            ><span class="ws-noun">the jungle</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Unplug</span
-            ><span class="ws-noun">off-grid</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Feast</span
-            ><span class="ws-noun">from the farm</span>
-          </div>
-        </div>
-      </div>
+      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
+          '{{Practise}} in nature',
+          '{{Float}} in the lake',
+          '{{Heal}} with Ayurveda',
+          '{{Explore}} the jungle',
+          '{{Unplug}} off-grid',
+          '{{Feast}} from the farm',
+      ]]); ?>
 
       <!-- TEACHER -->
       <section id="section-teacher" class="teacher-section">

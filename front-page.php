@@ -739,40 +739,14 @@ $gallery_image_5 = get_field('gallery_image_5');
         </div>
       </section>
 
-      <!-- WORD STRIP -->
-      <div class="word-strip-band">
-        <div class="word-strip-inner">
-          <div class="word-strip-item">
-            <span class="ws-verb">Discover</span
-            ><span class="ws-noun">your voice</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Embody</span
-            ><span class="ws-noun">the tradition</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Evolve</span
-            ><span class="ws-noun">your knowledge</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Reflect</span
-            ><span class="ws-noun">deeply</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Belong</span
-            ><span class="ws-noun">in community</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Awaken</span
-            ><span class="ws-noun">to possibility</span>
-          </div>
-        </div>
-      </div>
+      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
+          '{{Discover}} your voice',
+          '{{Embody}} the tradition',
+          '{{Evolve}} your knowledge',
+          '{{Reflect}} deeply',
+          '{{Belong}} in community',
+          '{{Awaken}} to possibility',
+      ]]); ?>
 
       <!-- TESTIMONIALS -->
       <?php

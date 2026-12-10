@@ -593,40 +593,14 @@ $format_video_heading = static function ($heading) {
         </div>
       </div>
 
-      <!-- MANTRA STRIP -->
-      <div class="mantra-strip">
-        <div class="mantra-strip-inner">
-          <div class="word-strip-item">
-            <span class="ws-verb">Deepen</span
-            ><span class="ws-noun">your practice</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Teach</span
-            ><span class="ws-noun">with clarity</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Find</span
-            ><span class="ws-noun">your voice</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Embody</span
-            ><span class="ws-noun">the practice</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Hold space</span
-            ><span class="ws-noun">with presence</span>
-          </div>
-          <span class="word-strip-sep">·</span>
-          <div class="word-strip-item">
-            <span class="ws-verb">Live</span
-            ><span class="ws-noun">the path</span>
-          </div>
-        </div>
-      </div>
+      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
+          '{{Deepen}} your practice',
+          '{{Teach}} with clarity',
+          '{{Find}} your voice',
+          '{{Embody}} the practice',
+          '{{Hold space}} with presence',
+          '{{Live}} the path',
+      ]]); ?>
 
       <!-- TEACHERS BAND -->
       <div class="teachers-band" id="section-teacher">

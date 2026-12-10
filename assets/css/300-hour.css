@@ -1883,62 +1883,6 @@ blockquote.inline-quote {
   padding: 52px 48px 56px;
 }
 
-/* ── MANTRA STRIP — matches home page word-strip pattern ── */
-.mantra-strip {
-  background: var(--dusty-blush);
-  padding: 20px 32px 36px;
-  border-top: 1px solid rgba(59, 19, 46, 0.08);
-  border-bottom: 1px solid rgba(59, 19, 46, 0.08);
-}
-.mantra-strip-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-}
-.mantra-strip-inner .word-strip-item {
-  display: flex;
-  align-items: baseline;
-  gap: 0;
-}
-.mantra-strip-inner .ws-verb {
-  font-family: "Exquise", serif;
-  font-size: clamp(16px, 1.8vw, 22px);
-  font-style: italic;
-  color: var(--pink);
-  font-weight: 400;
-}
-.mantra-strip-inner .ws-noun {
-  font-family: "Jost", sans-serif;
-  font-size: clamp(13px, 1.3vw, 16px);
-  font-weight: 300;
-  letter-spacing: 0.06em;
-  color: var(--text-mid);
-  margin-left: 6px;
-}
-.mantra-strip-inner .word-strip-sep {
-  font-family: "Exquise", serif;
-  font-size: 18px;
-  color: var(--greige);
-  padding: 0 16px;
-}
-@media (max-width: 600px) {
-  .mantra-strip {
-    padding: 32px 20px;
-  }
-  .mantra-strip-inner {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-  .mantra-strip-inner .word-strip-sep {
-    display: none;
-  }
-}
-
 /* ── TEACHER BAND — full-width bg, centred inner grid ── */
 .teacher-band {
   background: var(--charcoal-plum);

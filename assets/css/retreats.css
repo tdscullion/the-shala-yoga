@@ -448,51 +448,6 @@ h6,
   font-weight: 400;
 }
 
-/* ══ WORD STRIP ══ */
-.word-strip-band {
-  background: var(--dusty-blush);
-  padding: 48px 48px;
-}
-.word-strip-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0;
-  row-gap: 14px;
-}
-.word-strip-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0;
-  white-space: nowrap;
-}
-.word-strip-item .ws-verb {
-  font-family: "Exquise", serif;
-  font-size: clamp(18px, 2vw, 26px);
-  font-style: italic;
-  color: var(--pink);
-  font-weight: 400;
-}
-.word-strip-item .ws-noun {
-  font-family: "Jost", sans-serif;
-  font-size: clamp(13px, 1.3vw, 16px);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--aubergine);
-  margin-left: 8px;
-}
-.word-strip-sep {
-  font-family: "Exquise", serif;
-  font-size: 20px;
-  color: var(--pink);
-  padding: 0 18px;
-  opacity: 0.6;
-  white-space: nowrap;
-}
-
 /* ══ TEACHER ══ */
 .teacher-section {
   background: var(--grey-magenta);
@@ -1203,19 +1158,6 @@ h6,
     grid-template-columns: 1fr 1fr;
   }
 
-  /* Word strip — stack vertically, hide separators */
-  .word-strip-band {
-    padding: 40px 24px;
-  }
-  .word-strip-inner {
-    align-items: center;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .word-strip-sep {
-    display: none;
-  }
-
   /* Teacher — image stacks above text */
   .teacher-inner {
     grid-template-columns: 1fr;
@@ -1280,8 +1222,7 @@ h6,
   .exp-section,
   .practical-section,
   .testi-section,
-  .cta-section,
-  .word-strip-band {
+  .cta-section {
     padding: 56px 24px;
   }
   .gallery-section {

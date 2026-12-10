@@ -235,6 +235,15 @@ function theshala_enqueue_assets() {
         );
     }
 
+    if (is_front_page() || is_singular('course') || is_page_template(['page-200-hour.php', 'page-300-hour.php', 'page-retreats.php'])) {
+        wp_enqueue_style(
+            'theshala-mantra-strip',
+            get_template_directory_uri() . '/assets/css/mantra-strip.css',
+            ['theshala-main'],
+            filemtime(get_template_directory() . '/assets/css/mantra-strip.css')
+        );
+    }
+
     if (is_front_page()) {
         wp_enqueue_style(
             'theshala-home',

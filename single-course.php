@@ -596,37 +596,11 @@
         <?php endif; ?>
         <!-- End Testimonials-->
 
-        <!-- Mantras -->
         <?php
-        $mantras = get_field('mantra_items');
-        $mantra_count = $mantras ? count($mantras) : 0;
+        get_template_part('template-parts/mantra-strip', null, [
+            'phrases' => array_column(get_field('mantra_items') ?: [], 'mantra_text'),
+        ]);
         ?>
-
-        <?php if ($mantra_count > 0) : ?>
-            <div class="mantra-strip">
-                <div class="mantra-strip-inner">
-
-                    <?php foreach ($mantras as $index => $mantra) : ?>
-                        <?php $mantra_text = $mantra['mantra_text'] ?? ''; ?>
-
-                        <?php if ($mantra_text) : ?>
-                            <div class="word-strip-item">
-                                <span class="ws-verb">
-                                    <?php echo wp_kses_post(theshala_highlight_text($mantra_text)); ?>
-                                </span>
-                            </div>
-
-                            <?php if ($index < $mantra_count - 1) : ?>
-                                <span class="word-strip-sep">·</span>
-                            <?php endif; ?>
-                        <?php endif; ?>
-
-                    <?php endforeach; ?>
-
-                </div>
-            </div>
-        <?php endif; ?>
-        <!-- End Mantras-->
 
         <!-- Teacher Band -->
          <?php
