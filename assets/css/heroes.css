@@ -535,20 +535,17 @@
 
 @media (max-width: 860px) {
   .hero-standard,
-  .hero-teacher,
-  .hero-course {
+  .hero-teacher {
     padding: 20px 40px;
   }
 
   .hero-standard-inner,
-  .hero-teacher-inner,
-  .hero-course-inner {
+  .hero-teacher-inner {
     gap: 40px;
   }
 
   .hero-standard-spiral,
-  .hero-teacher-media,
-  .hero-course-spiral {
+  .hero-teacher-media {
     flex: 0 0 300px;
     width: 300px;
     height: 300px;
@@ -724,8 +721,26 @@
   .hero-teacher-role {
     display: block;
   }
+}
 
-  /* --- hero-course --- */
+@media (max-width: 1024px) {
+  .hero-course {
+    padding: 20px 40px;
+  }
+
+  .hero-course-inner {
+    gap: 40px;
+  }
+
+  .hero-course-spiral,
+  .hero-course .hero-standard-spiral {
+    flex: 0 0 300px;
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
   .hero-course {
     padding: 48px 24px 56px;
     min-height: auto;
@@ -738,7 +753,8 @@
     gap: 0;
   }
 
-  .hero-course-spiral {
+  .hero-course-spiral,
+  .hero-course .hero-standard-spiral {
     flex: none;
     width: 260px;
     height: 260px;

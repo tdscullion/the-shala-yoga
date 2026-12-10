@@ -102,7 +102,7 @@
                 <picture class="course-hero-spiral">
                     <source
                         type="image/webp"
-                        sizes="(max-width: 600px) 260px, (max-width: 860px) 300px, 440px"
+                        sizes="(max-width: 768px) 260px, (max-width: 1024px) 300px, 440px"
                         srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-260.webp'); ?> 260w,
                                 <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-300.webp'); ?> 300w,
                                 <?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-4-cropped-440.webp'); ?> 440w,

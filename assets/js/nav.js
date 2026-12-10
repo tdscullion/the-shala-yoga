@@ -52,6 +52,11 @@
     panel.setAttribute("aria-hidden", open ? "false" : "true");
   }
 
+  var mobileNav = window.matchMedia("(max-width: 960px)");
+  mobileNav.addEventListener("change", function (event) {
+    if (!event.matches && panel.classList.contains("open")) toggle(false);
+  });
+
   burger.addEventListener("click", function () {
     toggle(!panel.classList.contains("open"));
   });

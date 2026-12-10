@@ -537,7 +537,7 @@ body.nav-open {
    BREAKPOINTS
 ──────────────────────────────────────────────────────────── */
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav-inner {
     padding: 0 20px;
   }
@@ -554,6 +554,9 @@ body.nav-open {
   .nav-overlay.open {
     display: block;
   }
+}
+
+@media (max-width: 900px) {
   #announcementBar {
     padding: 8px 40px 8px 16px;
   }

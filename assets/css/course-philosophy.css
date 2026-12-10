@@ -2578,9 +2578,8 @@ body {
     padding: 40px 24px 48px;
   }
 
-  /* Sticky booking bar hidden — CTAs already in panel */
-  .booking-bar {
-    display: none !important;
+  #section-topics {
+    scroll-margin-top: 48px;
   }
 
   /* Express interest */
