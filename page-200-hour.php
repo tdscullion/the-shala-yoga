@@ -497,101 +497,43 @@ $format_video_heading = static function ($heading) {
       </div>
 
       <!-- TESTIMONIALS -->
-      <div class="testimonials-section" id="section-testimonials">
-        <div class="testimonials-inner">
-          <div class="s-div">
-            <h2>What our <em>students</em> say</h2>
-            <p
-              style="
-                font-family: &quot;Cormorant Garamond&quot;, serif;
-                font-size: 18px;
-                font-style: italic;
-                color: rgba(255, 255, 255, 0.85);
-                line-height: 1.55;
-                margin: 18px 0 0;
-                max-width: 680px;
-              "
-            >
-              Two of our graduates share what the 200-hour journey gave them —
-              and how it shaped the teachers and practitioners they've become.
-            </p>
-          </div>
-          <div class="grad-videos">
-            <div class="grad-videos-grid">
-              <?php foreach ($testimonial_videos as $index => $video) : ?>
-                <?php $embed_url = $get_vimeo_embed_url($video['vimeo_url'] ?? ''); ?>
-                <?php if ($embed_url) : ?>
-                  <div class="grad-video-card">
-                    <div class="grad-video-frame">
-                      <iframe
-                        src="<?php echo esc_url($embed_url); ?>"
-                        allow="autoplay; fullscreen; picture-in-picture"
-                        allowfullscreen
-                        title="<?php echo esc_attr(wp_strip_all_tags($video['video_heading'] ?? 'Graduate testimonial ' . ($index + 1))); ?>"
-                      ></iframe>
-                    </div>
-                    <?php if (!empty($video['video_heading'])) : ?>
-                      <h4 class="grad-video-name"><?php echo wp_kses_post($format_video_heading($video['video_heading'])); ?></h4>
+      <?php get_template_part('template-parts/testimonials', null, [
+          'variant' => 'training',
+          'id' => 'section-testimonials',
+          'heading' => 'What our <em>students</em> say',
+          'intro' => 'Two of our graduates share what the 200-hour journey gave them — and how it shaped the teachers and practitioners they\'ve become.',
+          'featured' => ['quote' => '"I came into this expecting to be taught how to teach yoga. What I learned was how to find myself as a teacher — my own voice, my own way. That gift of self-belief is priceless."', 'author' => 'Course Graduate'],
+          'cards' => array_map(static function ($row) {
+              return ['quote' => $row['testimonial_quote'] ?? '', 'author' => $row['testimonial_attribution'] ?? ''];
+          }, (array) $written_testimonials),
+          'render_media' => static function () use ($testimonial_videos, $get_vimeo_embed_url, $format_video_heading) { ?>
+              <div class="grad-videos">
+                <div class="grad-videos-grid">
+                  <?php foreach ($testimonial_videos as $index => $video) : ?>
+                    <?php $embed_url = $get_vimeo_embed_url($video['vimeo_url'] ?? ''); ?>
+                    <?php if ($embed_url) : ?>
+                      <div class="grad-video-card">
+                        <div class="grad-video-frame">
+                          <iframe
+                            src="<?php echo esc_url($embed_url); ?>"
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowfullscreen
+                            title="<?php echo esc_attr(wp_strip_all_tags($video['video_heading'] ?? 'Graduate testimonial ' . ($index + 1))); ?>"
+                          ></iframe>
+                        </div>
+                        <?php if (!empty($video['video_heading'])) : ?>
+                          <h4 class="grad-video-name"><?php echo wp_kses_post($format_video_heading($video['video_heading'])); ?></h4>
+                        <?php endif; ?>
+                        <?php if (!empty($video['video_meta'])) : ?>
+                          <span class="grad-video-meta"><?php echo esc_html($video['video_meta']); ?></span>
+                        <?php endif; ?>
+                      </div>
                     <?php endif; ?>
-                    <?php if (!empty($video['video_meta'])) : ?>
-                      <span class="grad-video-meta"><?php echo esc_html($video['video_meta']); ?></span>
-                    <?php endif; ?>
-                  </div>
-                <?php endif; ?>
-              <?php endforeach; ?>
-            </div>
-          </div>
-          <div class="testi-featured">
-            <div class="testi-featured-left">
-              <p class="testi-featured-quote">
-                "I came into this expecting to be taught how to teach yoga. What
-                I learned was how to find myself as a teacher — my own voice, my
-                own way. That gift of self-belief is priceless."
-              </p>
-              <span class="testi-featured-name">Course Graduate</span>
-            </div>
-          </div>
-          <div class="testi-carousel-head" style="justify-content: flex-end">
-            <div style="display: flex; align-items: center; gap: 16px">
-              <div class="testi-arrows">
-                <button class="testi-arrow" onclick="shiftTesti(-1)">←</button>
-                <button class="testi-arrow" onclick="shiftTesti(1)">→</button>
+                  <?php endforeach; ?>
+                </div>
               </div>
-            </div>
-          </div>
-          <div class="testi-track-wrap">
-            <div class="testi-track" id="testiTrack">
-              <?php foreach ($written_testimonials as $testimonial) : ?>
-                <?php if (!empty($testimonial['testimonial_quote'])) : ?>
-                  <div class="testi-card">
-                    <p class="testi-quote"><?php echo esc_html($testimonial['testimonial_quote']); ?></p>
-                    <?php if (!empty($testimonial['testimonial_attribution'])) : ?>
-                      <span class="testi-name"><?php echo esc_html($testimonial['testimonial_attribution']); ?></span>
-                    <?php endif; ?>
-                  </div>
-                <?php endif; ?>
-              <?php endforeach; ?>
-            </div>
-          </div>
-          <div style="text-align: center; margin-top: 32px">
-              <a
-                href="/testimonials"
-                style="
-                  font-family: &quot;Jost&quot;, sans-serif;
-                  font-size: 11px;
-                  font-weight: 400;
-                  letter-spacing: 0.2em;
-                  text-transform: uppercase;
-                  color: var(--orange);
-                  text-decoration: none;
-                  border-bottom: 1px solid var(--orange);
-                  padding-bottom: 3px;
-                "
-                >Read more graduate testimonials →</a
-              >
-            </div>
-        </div>
-      </div>
+          <?php },
+      ]); ?>
 
       <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
           '{{Deepen}} your practice',

@@ -329,74 +329,15 @@
         <?php endif; ?>
         <!-- End Courses -->
 
-        <!-- Testimonials -->
-        <?php
-        $testimonials = get_field('testimonials');
-        $testimonial_count = $testimonials ? count($testimonials) : 0;
-        $display_name = get_field('display_name') ?: get_the_title();
-        ?>
+        <?php get_template_part('template-parts/testimonials', null, [
+            'variant' => 'faculty',
+            'heading' => 'What ' . theshala_highlight_text(get_field('display_name') ?: get_the_title()) . "'s students say",
+            'cards' => array_map(static function ($row) {
+                return ['quote' => $row['testimonial_quote'] ?? '', 'author' => $row['testimonial_author'] ?? ''];
+            }, (array) get_field('testimonials')),
+            'carousel_min' => 4,
+        ]); ?>
 
-        <?php if ($testimonial_count > 0) : ?>
-            <section class="testi-section">
-                <div class="testi-inner">
-
-                    <div class="section-header-row reveal">
-                        <div>
-                            <h2 class="section-heading" style="color: white; margin-bottom: 0">
-                                What <?php echo wp_kses_post(theshala_highlight_text($display_name)); ?>'s students say
-                            </h2>
-                        </div>
-
-                        <?php if ($testimonial_count >= 4) : ?>
-                            <div style="display: flex; align-items: center; gap: 16px">
-                                <span class="testi-carousel-label">More testimonials</span>
-
-                                <div class="testi-arrows">
-                                    <button class="testi-arrow" type="button" onclick="shiftTesti(-1)">←</button>
-                                    <button class="testi-arrow" type="button" onclick="shiftTesti(1)">→</button>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="<?php echo $testimonial_count >= 4 ? 'testi-track-wrap' : 'testi-grid-wrap'; ?> reveal">
-                        <div
-                            class="<?php echo $testimonial_count >= 4 ? 'testi-track' : 'testi-grid'; ?>"
-                            <?php echo $testimonial_count >= 4 ? 'id="testiTrack"' : ''; ?>
-                        >
-
-                            <?php foreach ($testimonials as $testimonial) : ?>
-                                <?php
-                                $quote = $testimonial['testimonial_quote'] ?? '';
-                                $author = $testimonial['testimonial_author'] ?? '';
-                                ?>
-
-                                <?php if ($quote || $author) : ?>
-                                    <div class="testi-card">
-
-                                        <?php if ($quote) : ?>
-                                            <p class="testi-quote">
-                                                <?php echo esc_html($quote); ?>
-                                            </p>
-                                        <?php endif; ?>
-
-                                        <?php if ($author) : ?>
-                                            <span class="testi-name">
-                                                <?php echo esc_html($author); ?>
-                                            </span>
-                                        <?php endif; ?>
-
-                                    </div>
-                                <?php endif; ?>
-
-                            <?php endforeach; ?>
-
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-        <?php endif; ?>
         <!-- End Testimonials -->
         
         <!-- Gallery -->

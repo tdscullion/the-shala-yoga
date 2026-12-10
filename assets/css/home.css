@@ -1038,161 +1038,12 @@
 }
 
 /* ══ TESTIMONIALS — light plum ══ */
-.testi-section {
-  background: var(--light-plum);
-  padding: 96px 48px;
-  position: relative;
-  overflow: hidden;
-}
-.testi-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
 .testi-section .section-heading {
   color: white;
   margin-bottom: 0;
 }
 .testi-section .section-heading em {
   color: var(--orange);
-}
-.testi-section .section-header-row {
-  margin-bottom: 48px;
-}
-.testi-featured {
-  padding-bottom: 56px;
-  margin-bottom: 48px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-}
-.testi-featured-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.94);
-  margin-bottom: 24px;
-  max-width: none;
-  width: 100%;
-}
-.testi-featured-quote::before {
-  content: "\201C";
-  color: rgba(255, 255, 255, 0.9);
-  margin-right: 0.04em;
-}
-.testi-featured-quote::after {
-  content: "\201D";
-  color: rgba(255, 255, 255, 0.9);
-  margin-left: 0.02em;
-}
-.testi-featured-name {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--aubergine);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 500;
-}
-.testi-carousel-head {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-bottom: 22px;
-}
-.testi-carousel-head[hidden] {
-  display: none;
-}
-.testi-arrows {
-  display: flex;
-  gap: 8px;
-}
-.testi-arrow {
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: none;
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-.testi-arrow:hover {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: white;
-}
-.testi-track-wrap {
-  overflow: hidden;
-}
-.testi-track {
-  display: flex;
-  gap: 14px;
-  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.testi-card {
-  flex: 0 0 calc(33.333% - 10px);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 26px 24px 22px;
-  flex-shrink: 0;
-  transition: background 0.25s;
-  display: flex;
-  flex-direction: column;
-}
-@media (hover: hover) and (pointer: fine) {
-  .testi-card:hover {
-    background: rgba(255, 255, 255, 0.14);
-  }
-}
-.testi-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-style: normal;
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 0 16px;
-  flex-grow: 1;
-}
-.testi-name {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--aubergine);
-  font-weight: 500;
-  display: block;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-.testi-footer-link {
-  margin-top: 36px;
-  text-align: right;
-}
-.testi-see-all {
-  font-family: "Jost", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--orange);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(243, 153, 0, 0.5);
-  padding-bottom: 3px;
-  font-weight: 500;
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-}
-.testi-see-all:hover {
-  color: white;
-  border-bottom-color: white;
 }
 
 /* ══ SHALA LIFE / GALLERY — aubergine ══ */
@@ -1715,7 +1566,6 @@
 
 @media (hover: none) and (pointer: coarse) {
   .carousel-track-wrap,
-  .testi-track-wrap,
   .blog-track-wrap {
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -1724,7 +1574,6 @@
     -webkit-overflow-scrolling: touch;
   }
   .carousel-track-wrap::-webkit-scrollbar,
-  .testi-track-wrap::-webkit-scrollbar,
   .blog-track-wrap::-webkit-scrollbar {
     display: none;
   }
@@ -1732,13 +1581,11 @@
     scroll-padding-inline-start: var(--course-carousel-padding);
   }
   #carTrack,
-  #testiTrack,
   #blogTrack {
     transform: none !important;
     transition: none;
   }
   #carTrack > .cc,
-  #testiTrack > .testi-card,
   #blogTrack > .blog-card {
     scroll-snap-align: start;
   }
@@ -1771,9 +1618,6 @@
   .fc {
     min-height: 480px;
   }
-  .testi-card {
-    flex: 0 0 calc(50% - 7px);
-  }
   .blog-card {
     flex: 0 0 calc(50% - 10px);
   }
@@ -1785,7 +1629,6 @@
   .paths-section,
   .why-train,
   .why-teachers,
-  .testi-section,
   .faculty-section,
   .blog-section,
   .vahni-banner {
@@ -1890,9 +1733,6 @@
   .why-train-left .section-heading {
     font-size: clamp(28px, 5vw, 42px);
   }
-  .testi-featured-quote {
-    font-size: clamp(20px, 3.4vw, 26px);
-  }
   .ripple-quote {
     font-size: clamp(20px, 3.2vw, 26px);
     padding-top: 46px;
@@ -1921,7 +1761,6 @@
   .why-teachers,
   .flagship-section,
   .retreat-section,
-  .testi-section,
   .faculty-section,
   .blog-section,
   .newsletter,
@@ -1957,24 +1796,6 @@
   .reason-strip {
     text-align: center;
     padding: 20px 0;
-  }
-  .testi-card {
-    flex: 0 0 100%;
-    padding: 22px 20px;
-  }
-  .testi-featured {
-    padding-bottom: 36px;
-    margin-bottom: 32px;
-  }
-  .testi-featured-quote {
-    font-size: 19px;
-    line-height: 1.55;
-  }
-  .testi-section .section-header-row {
-    margin-bottom: 32px;
-  }
-  .testi-footer-link {
-    text-align: left;
   }
   .blog-card {
     flex: 0 0 100%;
@@ -2141,13 +1962,6 @@
 
   .vahni-logo-wrap img {
     width: min(100%, 240px);
-  }
-  .testi-carousel-head {
-    margin-bottom: 16px;
-  }
-  .testi-arrow {
-    width: 32px;
-    height: 32px;
   }
   .s-arrow {
     width: 38px;

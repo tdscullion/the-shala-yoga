@@ -1,6 +1,6 @@
 /* ============================================================
    THE SHALA — home.js
-   Course carousel · Testimonials carousel · Blog carousel ·
+   Course carousel · Blog carousel ·
    Newsletter form validation
    ============================================================ */
 (function () {
@@ -9,7 +9,7 @@
   var touchCarousel = window.matchMedia("(hover: none) and (pointer: coarse)");
 
   /* Generic slider factory */
-  function makeSlider(trackId, controls = null) {
+  function makeSlider(trackId) {
     var track = document.getElementById(trackId);
     if (!track) return function () {};
     var viewport = track.parentElement;
@@ -17,10 +17,6 @@
     var pos = 0;
     var nativeScroll = touchCarousel.matches;
     var offsets = [0];
-
-    function updateControls(maxPos) {
-      if (controls) controls.hidden = maxPos === 0;
-    }
 
     function snapOffsets() {
       if (cards.length < 2) return [0];
@@ -48,14 +44,12 @@
     function shift(dir) {
       if (nativeScroll) {
         var maxSnap = offsets.length - 1;
-        updateControls(maxSnap);
         pos = Math.max(0, Math.min(nearestSnap() + dir, maxSnap));
         if (dir) viewport.scrollTo({ left: offsets[pos], behavior: "smooth" });
         return;
       }
 
       if (cards.length < 2) {
-        updateControls(0);
         return;
       }
       var first = cards[0].getBoundingClientRect();
@@ -68,7 +62,6 @@
         cards.length - 1,
         Math.ceil(Math.max(0, overflow - 0.5) / step),
       );
-      updateControls(maxPos);
       pos = Math.max(0, Math.min(pos + dir, maxPos));
       var offset = pos > 0 && pos === maxPos ? overflow : pos * step;
       track.style.transform = "translateX(-" + offset + "px)";
@@ -95,14 +88,13 @@
     window.addEventListener("resize", updateLayout);
     touchCarousel.addEventListener("change", updateLayout);
 
-    if (nativeScroll || controls) updateLayout();
+    if (nativeScroll) updateLayout();
 
     return shift;
   }
 
   /* Expose sliders to inline onclick handlers */
   window.shiftCar = makeSlider("carTrack");
-  window.shiftTesti = makeSlider("testiTrack", document.getElementById("testiCarouselControls"));
   window.shiftBlog = makeSlider("blogTrack");
 
   /* Newsletter form */

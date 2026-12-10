@@ -655,137 +655,7 @@ blockquote.inline-quote {
 }
 
 /* ── TESTIMONIALS — match home page ── */
-.testimonials-section {
-  background: #887479;
-  padding: 88px 48px;
-  position: relative;
-  overflow: hidden;
-  border-top: none;
-  border-bottom: none;
-}
-.testimonials-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-@media (max-width: 600px) {
-  .testimonials-section {
-    padding: 52px 24px;
-  }
-}
-.testi-featured {
-  padding-bottom: 52px;
-  margin-bottom: 44px;
-  display: block;
-}
-.testi-featured-left {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  padding-bottom: 52px;
-}
-.testi-featured-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 20px;
-  max-width: none;
-}
-.testi-featured-name {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--aubergine);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.testi-featured-name::before {
-  display: none;
-}
-.testi-featured-right {
-  display: none;
-}
-.testi-context-card {
-  display: none;
-}
-.testi-carousel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-.testi-arrows {
-  display: flex;
-  gap: 8px;
-}
-.testi-arrow {
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: none;
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-.testi-arrow:hover {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: white;
-}
-.testi-track-wrap {
-  overflow: hidden;
-}
-.testi-track {
-  display: flex;
-  gap: 14px;
-  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.testi-card {
-  flex: 0 0 calc(33.333% - 10px);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 26px 24px 22px;
-  flex-shrink: 0;
-  transition: background 0.25s;
-}
-.testi-card:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-.testi-mark {
-  display: none;
-}
-.testi-lotus {
-  display: none;
-}
 
-.testi-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
-  font-style: normal;
-  margin-bottom: 16px;
-}
-.testi-name {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--aubergine);
-  display: block;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
 .testimonials-section .s-div h2 {
   color: white !important;
 }
@@ -797,16 +667,6 @@ blockquote.inline-quote {
 }
 .testimonials-section .s-div .s-div-rule {
   background: var(--orange);
-}
-@media (max-width: 900px) {
-  .testi-card {
-    flex: 0 0 calc(50% - 7px);
-  }
-}
-@media (max-width: 600px) {
-  .testi-card {
-    flex: 0 0 100%;
-  }
 }
 .testimonials-section .s-div-old-placeholder {
   display: none;
@@ -2382,23 +2242,6 @@ blockquote.inline-quote {
   }
 
   /* Testimonials */
-  .testimonials-section {
-    padding: 64px 32px;
-  }
-  .testi-featured {
-    padding-bottom: 36px;
-    margin-bottom: 32px;
-  }
-  .testi-featured-left {
-    padding-bottom: 36px;
-  }
-  .testi-featured-quote {
-    font-size: 22px;
-  }
-  .testi-card {
-    flex: 0 0 calc(50% - 7px);
-    padding: 22px 20px;
-  }
 
   /* Gallery */
   .gallery-band {
@@ -2677,22 +2520,6 @@ blockquote.inline-quote {
   }
 
   /* Testimonials */
-  .testimonials-section {
-    padding: 48px 20px;
-  }
-  .testi-featured-quote {
-    font-size: 19px;
-  }
-  .testi-track {
-    gap: 12px;
-  }
-  .testi-card {
-    flex: 0 0 100%;
-    padding: 22px 20px;
-  }
-  .testi-quote {
-    font-size: 16px;
-  }
 
   /* Gallery */
   .gallery-band {

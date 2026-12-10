@@ -758,104 +758,20 @@ $suggested_courses = get_field('suggested_courses');
       </div>
 
       <!-- TESTIMONIALS -->
-      <div class="testimonials-section" id="section-testimonials">
-        <div class="testimonials-inner">
-          <div class="s-div">
-            <h2>What our <em>students</em> say</h2>
-          </div>
-          <div class="testi-featured">
-            <div class="testi-featured-left">
-              <p class="testi-featured-quote">
-                Still buzzing and soaking in the magic of my time
-                @theshalalondon. Not only is it a beautiful space physically, it
-                genuinely radiates warmth, intention, and high vibrations. Every
-                part of the centre feels like a safe space for embracing growth
-                and deep transformation — I always come away feeling fuller,
-                more equipped for life and for teaching my students.
-              </p>
-              <span class="testi-featured-name">Course Graduate</span>
-            </div>
-          </div>
-          <div class="testi-carousel-head" style="justify-content: flex-end">
-            <div style="display: flex; align-items: center; gap: 16px">
-              <span
-                style="
-                  font-family: &quot;Jost&quot;, sans-serif;
-                  font-size: 9px;
-                  letter-spacing: 0.24em;
-                  text-transform: uppercase;
-                  color: rgba(255, 255, 255, 0.5);
-                "
-                >More testimonials</span
-              >
-              <div class="testi-arrows">
-                <button class="testi-arrow" onclick="shiftTesti(-1)">←</button>
-                <button class="testi-arrow" onclick="shiftTesti(1)">→</button>
-              </div>
-            </div>
-          </div>
-          <div class="testi-track-wrap">
-            <div class="testi-track" id="testiTrack">
-              <div class="testi-card">
-                <p class="testi-quote">
-                  The training has enriched my life beyond measure. Thank you
-                  from my heart.
-                </p>
-                <span class="testi-name">RW · Course Graduate</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  A really thoughtful 300hr advanced YTT. The diversity of
-                  teachers and subjects allowed me to choose things which truly
-                  inspired me. I learnt so much and am so pleased I took the
-                  plunge.
-                </p>
-                <span class="testi-name">Laura · Course Graduate</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  This is a wonderfully diverse and flexible programme. The
-                  trainings are well structured and the tutors a pleasure to
-                  work with. I have learned so very much, made amazing
-                  connections and joined a nourishing community.
-                </p>
-                <span class="testi-name">EH · Course Graduate</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  Everyone at the Shala has been super supportive, kind but
-                  essentially great at giving teachers extra tools to go out and
-                  offer more. They literally try to give you as much of their
-                  knowledge and experience.
-                </p>
-                <span class="testi-name">AG · Course Graduate</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  I have had the privilege to train with some outstanding
-                  tutors. The fellow students I have worked with, and the huge
-                  wealth of knowledge, experience and community so readily
-                  shared — I feel completely humbled.
-                </p>
-                <span class="testi-name">SC · Course Graduate</span>
-              </div>
-              <div class="testi-card">
-                <p class="testi-quote">
-                  It has been such a momentous journey and I have relished every
-                  second. I could never have foreseen how it has changed me both
-                  inside and out.
-                </p>
-                <span class="testi-name">KT · Course Graduate</span>
-              </div>
-            </div>
-          </div>
-          <div style="text-align: center; margin-top: 40px">
-            <a href="/testimonials" class="testi-readmore"
-              >Read more graduate testimonials →</a
-            >
-          </div>
-        </div>
-      </div>
+      <?php get_template_part('template-parts/testimonials', null, [
+          'variant' => 'training',
+          'id' => 'section-testimonials',
+          'heading' => 'What our <em>students</em> say',
+          'featured' => ['quote' => 'Still buzzing and soaking in the magic of my time @theshalalondon. Not only is it a beautiful space physically, it genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation — I always come away feeling fuller, more equipped for life and for teaching my students.', 'author' => 'Course Graduate'],
+          'cards' => [
+              ['quote' => 'The training has enriched my life beyond measure. Thank you from my heart.', 'author' => 'RW · Course Graduate'],
+              ['quote' => 'A really thoughtful 300hr advanced YTT. The diversity of teachers and subjects allowed me to choose things which truly inspired me. I learnt so much and am so pleased I took the plunge.', 'author' => 'Laura · Course Graduate'],
+              ['quote' => 'This is a wonderfully diverse and flexible programme. The trainings are well structured and the tutors a pleasure to work with. I have learned so very much, made amazing connections and joined a nourishing community.', 'author' => 'EH · Course Graduate'],
+              ['quote' => 'Everyone at the Shala has been super supportive, kind but essentially great at giving teachers extra tools to go out and offer more. They literally try to give you as much of their knowledge and experience.', 'author' => 'AG · Course Graduate'],
+              ['quote' => 'I have had the privilege to train with some outstanding tutors. The fellow students I have worked with, and the huge wealth of knowledge, experience and community so readily shared — I feel completely humbled.', 'author' => 'SC · Course Graduate'],
+              ['quote' => 'It has been such a momentous journey and I have relished every second. I could never have foreseen how it has changed me both inside and out.', 'author' => 'KT · Course Graduate'],
+          ],
+      ]); ?>
 
       <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
           '{{Reignite}} inspiration',

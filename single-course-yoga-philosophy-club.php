@@ -455,92 +455,17 @@ $outcomes_heading = get_field('outcomes_heading');
   <!-- ════════════════════════════════════════════════════════
      TESTIMONIALS — full-width band
 ════════════════════════════════════════════════════════ -->
-  <!-- Testimonials -->
-<?php
-$reviews_heading = get_field('reviews_heading');
-$featured_review_quote = get_field('featured_review_quote');
-$featured_review_author = get_field('featured_review_author');
-$review_cards = get_field('review_cards');
-$review_count = $review_cards ? count($review_cards) : 0;
-?>
+  <?php get_template_part('template-parts/testimonials', null, [
+      'variant' => 'philosophy',
+      'id' => 'section-testimonials',
+      'heading' => theshala_highlight_text(get_field('reviews_heading') ?: ''),
+      'featured' => ['quote' => get_field('featured_review_quote'), 'author' => get_field('featured_review_author')],
+      'cards' => array_map(static function ($row) {
+          return ['quote' => $row['review_quote'] ?? '', 'author' => $row['review_author'] ?? ''];
+      }, (array) get_field('review_cards')),
+      'carousel_min' => 4,
+  ]); ?>
 
-<?php if ($review_count > 0) : ?>
-    <div class="testimonials-section" id="section-testimonials">
-        <div class="testimonials-inner">
-
-            <h2 class="jump-anchor">What Our Students Say</h2>
-
-            <?php if ($reviews_heading) : ?>
-                <div class="s-div">
-                    <h2><?php echo wp_kses_post(theshala_highlight_text($reviews_heading)); ?></h2>
-                </div>
-            <?php endif; ?>
-
-            <?php if ($featured_review_quote) : ?>
-                <div class="testi-featured">
-                    <div class="testi-featured-left">
-                        <p class="testi-featured-quote">
-                            <?php echo esc_html($featured_review_quote); ?>
-                        </p>
-
-                        <?php if ($featured_review_author) : ?>
-                            <span class="testi-featured-name">
-                                <?php echo esc_html($featured_review_author); ?>
-                            </span>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <?php if ($review_count >= 4) : ?>
-                <div class="testi-carousel-head testi-carousel-head--end">
-                    <div class="testi-carousel-control-row">
-                        <span class="testi-carousel-label">More testimonials</span>
-
-                        <div class="testi-arrows" id="courseTestimonialArrows">
-                            <button class="testi-arrow" type="button" onclick="shiftTesti(-1)">←</button>
-                            <button class="testi-arrow" type="button" onclick="shiftTesti(1)">→</button>
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <div class="<?php echo $review_count >= 4 ? 'testi-track-wrap' : 'testi-grid-wrap'; ?>">
-                <div
-                    class="<?php echo $review_count >= 4 ? 'testi-track' : 'testi-grid'; ?>"
-                    <?php echo $review_count >= 4 ? 'id="testiTrack"' : ''; ?>
-                >
-
-                    <?php foreach ($review_cards as $review) : ?>
-                        <?php
-                        $quote = $review['review_quote'] ?? '';
-                        $author = $review['review_author'] ?? '';
-                        ?>
-
-                        <?php if ($quote || $author) : ?>
-                            <div class="testi-card">
-                                <?php if ($quote) : ?>
-                                    <p class="testi-quote">
-                                        <?php echo esc_html($quote); ?>
-                                    </p>
-                                <?php endif; ?>
-
-                                <?php if ($author) : ?>
-                                    <span class="testi-name">
-                                        <?php echo esc_html($author); ?>
-                                    </span>
-                                <?php endif; ?>
-                            </div>
-                        <?php endif; ?>
-
-                    <?php endforeach; ?>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-<?php endif; ?>
 <!-- End Testimonials -->
   <?php
   get_template_part('template-parts/mantra-strip', null, [

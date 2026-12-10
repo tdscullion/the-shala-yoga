@@ -1,0 +1,292 @@
+.shared-testimonials {
+  --testimonial-quote: rgba(255, 255, 255, 0.94);
+  --testimonial-card-text: rgba(255, 255, 255, 0.88);
+  --testimonial-rule: rgba(255, 255, 255, 0.18);
+  --testimonial-link: var(--orange);
+  --testimonial-link-border: rgba(243, 153, 0, 0.5);
+  --testimonial-link-hover: white;
+  background: var(--light-plum);
+  padding: 96px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.shared-testimonials--standalone {
+  --testimonial-quote: var(--aubergine);
+  --testimonial-rule: rgba(59, 19, 46, 0.18);
+  --testimonial-link: var(--aubergine);
+  --testimonial-link-border: currentColor;
+  --testimonial-link-hover: var(--pink);
+  background: var(--chalk);
+  text-align: center;
+}
+
+.shared-testimonials--about-faculty {
+  background: transparent;
+}
+
+.shared-testimonials__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.shared-testimonials .section-header-row {
+  margin-bottom: 48px;
+}
+
+.shared-testimonials .testi-featured--with-cards {
+  padding-bottom: 56px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--testimonial-rule);
+}
+
+.shared-testimonials blockquote {
+  margin: 0;
+}
+
+.shared-testimonials .testi-featured-quote {
+  font: 400 clamp(24px, 3vw, 34px)/1.5 "Cormorant Garamond", serif;
+  color: var(--testimonial-quote);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.shared-testimonials .testi-featured-quote--decorate::before {
+  content: "\201C";
+  margin-right: 0.04em;
+}
+
+.shared-testimonials .testi-featured-quote--decorate::after {
+  content: "\201D";
+  margin-left: 0.02em;
+}
+
+.shared-testimonials .testi-featured-name {
+  font: 500 10px "Jost", sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aubergine);
+  margin: 24px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.shared-testimonials .testi-carousel-head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.shared-testimonials [data-testimonial-controls][hidden] {
+  display: none;
+}
+
+.shared-testimonials .testi-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.shared-testimonials [data-testimonial-viewport] {
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.shared-testimonials [data-testimonial-track] {
+  display: flex;
+  gap: 14px;
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.shared-testimonials .testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shared-testimonials .testi-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 26px 24px 22px;
+  transition: background 0.25s;
+  overflow-wrap: anywhere;
+}
+
+.shared-testimonials [data-testimonial-track] > .testi-card {
+  flex: 0 0 calc(33.333% - 10px);
+}
+
+.shared-testimonials .testi-quote {
+  font: 400 17px/1.7 "Cormorant Garamond", serif;
+  color: var(--testimonial-card-text);
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+.shared-testimonials .testi-name {
+  font: 500 10px "Jost", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aubergine);
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.shared-testimonials .testi-course {
+  display: block;
+  margin-top: 4px;
+}
+
+.shared-testimonials .testi-footer-link {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.shared-testimonials .testi-see-all {
+  font: 500 11px "Jost", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--testimonial-link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--testimonial-link-border);
+  padding-bottom: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.shared-testimonials .testi-see-all:hover {
+  color: var(--testimonial-link-hover);
+  border-bottom-color: currentColor;
+}
+
+.shared-testimonials :is(.testi-arrow, .testi-see-all):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.shared-testimonials__video-intro {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.55;
+  margin: 18px 0 0;
+  max-width: 680px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shared-testimonials .testi-card:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .shared-testimonials .testi-arrow:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: white;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .shared-testimonials [data-testimonial-viewport] {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .shared-testimonials [data-testimonial-viewport]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shared-testimonials [data-testimonial-track] {
+    transform: none;
+    transition: none;
+  }
+
+  .shared-testimonials [data-testimonial-track] > .testi-card {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .shared-testimonials {
+    padding: 72px 32px;
+  }
+
+  .shared-testimonials [data-testimonial-track] > .testi-card {
+    flex-basis: calc(50% - 7px);
+  }
+
+  .shared-testimonials .testi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .shared-testimonials .testi-featured-quote {
+    font-size: clamp(20px, 3.4vw, 26px);
+  }
+}
+
+@media (max-width: 600px) {
+  .shared-testimonials {
+    padding: 56px 20px;
+  }
+
+  .shared-testimonials .section-header-row {
+    margin-bottom: 32px;
+  }
+
+  .shared-testimonials .testi-featured--with-cards {
+    padding-bottom: 36px;
+    margin-bottom: 32px;
+  }
+
+  .shared-testimonials .testi-featured-quote {
+    font-size: 19px;
+    line-height: 1.55;
+  }
+
+  .shared-testimonials .testi-card {
+    padding: 22px 20px;
+  }
+
+  .shared-testimonials [data-testimonial-track] > .testi-card {
+    flex-basis: 100%;
+  }
+
+  .shared-testimonials .testi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shared-testimonials .testi-carousel-head {
+    margin-bottom: 16px;
+  }
+
+  .shared-testimonials .testi-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-testimonials [data-testimonial-track] {
+    transition: none;
+  }
+}

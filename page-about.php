@@ -170,17 +170,10 @@ $about_faculty_grid = get_field('about_faculty_grid');
       </section>
 
       <!-- INTRO QUOTE BAND -->
-      <div class="intro-quote-band">
-        <div class="intro-quote-band-inner">
-          <p class="intro-quote-band-text">
-            "The inclusivity and warmth from teachers and students is like
-            nowhere else. The training modules are delivered with such
-            authenticity, you feel held and supported — it's an extraordinary
-            experience. I never want the courses to end!"
-          </p>
-          <span class="intro-quote-band-attr">— Shala Student</span>
-        </div>
-      </div>
+      <?php get_template_part('template-parts/testimonials', null, [
+          'variant' => 'about-band',
+          'featured' => ['quote' => '"The inclusivity and warmth from teachers and students is like nowhere else. The training modules are delivered with such authenticity, you feel held and supported — it\'s an extraordinary experience. I never want the courses to end!"', 'author' => '— Shala Student'],
+      ]); ?>
 
       <!-- WHAT HAPPENS HERE -->
       <section class="what-band" id="what">
@@ -381,14 +374,11 @@ $about_faculty_grid = get_field('about_faculty_grid');
               experienced practitioners sharing what they know with generosity.
             </p>
           </div>
-          <blockquote class="faculty-quote">
-            <p class="faculty-quote-text">
-              The awareness, humility, humour, patience and generosity of
-              teachers was consistent — teaching us the essence, ethics, magic,
-              nuance and grace of yoga in a subtle, authentic way.
-            </p>
-            <span class="faculty-quote-attr">— LS, 200-Hour Graduate</span>
-          </blockquote>
+          <?php get_template_part('template-parts/testimonials', null, [
+              'variant' => 'about-faculty',
+              'featured' => ['quote' => 'The awareness, humility, humour, patience and generosity of teachers was consistent — teaching us the essence, ethics, magic, nuance and grace of yoga in a subtle, authentic way.', 'author' => '— LS, 200-Hour Graduate'],
+          ]); ?>
+
           <!-- <div class="faculty-unified-grid">
             <a href="/faculty" class="faculty-card faculty-card-lead">
               <span class="fc-eyebrow">Founder · Lead Teacher</span>

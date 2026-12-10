@@ -1,6 +1,6 @@
 /* ============================================================
    THE SHALA — teacher.js
-   Courses carousel · Testimonials carousel · 
+   Courses carousel
    Scroll reveal · Touch swipe support
    ============================================================ */
 (function () {
@@ -16,18 +16,6 @@
     var vis = Math.max(1, Math.floor(track.parentElement.offsetWidth / cardW));
     pathsPos = Math.max(0, Math.min(pathsPos + dir, cards.length - vis));
     track.style.transform = "translateX(-" + pathsPos * cardW + "px)";
-  };
-
-  /* ── Testimonials carousel ─────────────────────────────── */
-  var testiPos = 0;
-  window.shiftTesti = function (dir) {
-    var track = document.getElementById("testiTrack");
-    if (!track) return;
-    var cards = Array.from(track.children);
-    var cardW = cards[0].offsetWidth + 14;
-    var vis = Math.max(1, Math.floor(track.parentElement.offsetWidth / cardW));
-    testiPos = Math.max(0, Math.min(testiPos + dir, cards.length - vis));
-    track.style.transform = "translateX(-" + testiPos * cardW + "px)";
   };
 
   /* ── Scroll reveal ─────────────────────────────────────── */
@@ -85,5 +73,4 @@
   }
 
   attachSwipe("pathsTrack", window.shiftPaths);
-  attachSwipe("testiTrack", window.shiftTesti);
 })();

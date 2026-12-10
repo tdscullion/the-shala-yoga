@@ -387,12 +387,6 @@
 }
 
 /* ══ TESTIMONIALS — match Kids course style ══ */
-.testimonials-section {
-  background: var(--light-plum);
-  padding: 88px 48px;
-  position: relative;
-  overflow: hidden;
-}
 .testimonials-section::before {
   content: "";
   position: absolute;
@@ -402,119 +396,11 @@
   height: 3px;
   background: var(--pink);
 }
-.testimonials-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
 .testimonials-section .s-div h2 {
   color: white !important;
 }
 .testimonials-section .s-div h2 em {
   color: var(--orange);
-}
-.testi-featured {
-  padding-bottom: 52px;
-  margin-bottom: 44px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-}
-.testi-featured-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.95);
-  margin-bottom: 20px;
-  max-width: none;
-}
-.testi-featured-name {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--aubergine);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 500;
-}
-.testi-carousel-head {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-bottom: 20px;
-}
-.testi-arrows {
-  display: flex;
-  gap: 8px;
-}
-.testi-arrow {
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: none;
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-.testi-arrow:hover {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: white;
-}
-.testi-track-wrap {
-  overflow: hidden;
-}
-.testi-track {
-  display: flex;
-  gap: 14px;
-  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.testi-card {
-  flex: 0 0 calc(33.333% - 10px);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 26px 24px 22px;
-  flex-shrink: 0;
-  transition: background 0.25s;
-}
-.testi-card:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-.testi-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
-  font-style: normal;
-  margin-bottom: 16px;
-}
-.testi-name {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--aubergine);
-  display: block;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-.testi-course {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.55);
-  font-style: italic;
-  display: block;
-  margin-top: 2px;
 }
 
 /* ══ CTA BAND ══ */
@@ -625,12 +511,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
-  .testimonials-section {
-    padding: 72px 32px;
-  }
-  .testi-card {
-    flex: 0 0 calc(50% - 7px);
-  }
   .cta-band {
     padding: 64px 32px;
   }
@@ -686,20 +566,6 @@
   }
   .info-card {
     padding: 22px;
-  }
-  .testimonials-section {
-    padding: 52px 20px;
-  }
-  .testi-featured {
-    padding-bottom: 36px;
-    margin-bottom: 32px;
-  }
-  .testi-card {
-    flex: 0 0 100%;
-    padding: 22px 20px;
-  }
-  .testi-quote {
-    font-size: 16px;
   }
   .cta-band {
     padding: 52px 20px;

@@ -749,56 +749,16 @@ $gallery_image_5 = get_field('gallery_image_5');
       ]]); ?>
 
       <!-- TESTIMONIALS -->
-      <?php
-      $home_testimonials = [];
-      foreach ((array) get_field('home_testimonials') as $testimonial) {
-          $quote = preg_replace('/^\s+|\s+$/u', '', $testimonial['quote'] ?? '');
-          $author = preg_replace('/^\s+|\s+$/u', '', $testimonial['author_name'] ?? '');
-          if ($quote !== '' && $quote !== null && $author !== '' && $author !== null) {
-              $home_testimonials[] = ['quote' => $quote, 'author' => $author];
-          }
-      }
-      ?>
-      <?php if ($home_testimonials) : ?>
-        <?php $featured_testimonial = array_shift($home_testimonials); ?>
-        <section class="testi-section" id="section-testimonials">
-          <h2 class="sr-only">Testimonials</h2>
-          <div class="testi-inner">
-            <div class="section-header-row">
-              <div>
-                <h3 class="section-heading">What our <em>students</em> say</h3>
-              </div>
-            </div>
-            <div class="testi-featured">
-              <p class="testi-featured-quote"><?php echo esc_html($featured_testimonial['quote']); ?></p>
-              <span class="testi-featured-name"><?php echo esc_html($featured_testimonial['author']); ?></span>
-            </div>
-            <?php if ($home_testimonials) : ?>
-              <div class="testi-carousel-head" id="testiCarouselControls" hidden>
-                <div class="testi-arrows">
-                  <button class="testi-arrow" onclick="shiftTesti(-1)">←</button>
-                  <button class="testi-arrow" onclick="shiftTesti(1)">→</button>
-                </div>
-              </div>
-              <div class="testi-track-wrap">
-                <div class="testi-track" id="testiTrack">
-                  <?php foreach ($home_testimonials as $testimonial) : ?>
-                    <div class="testi-card">
-                      <p class="testi-quote">"<?php echo esc_html($testimonial['quote']); ?>"</p>
-                      <span class="testi-name"><?php echo esc_html($testimonial['author']); ?></span>
-                    </div>
-                  <?php endforeach; ?>
-                </div>
-              </div>
-            <?php endif; ?>
-            <div class="testi-footer-link">
-              <a href="/testimonials" class="testi-see-all"
-                >Read more graduate testimonials →</a
-              >
-            </div>
-          </div>
-        </section>
-      <?php endif; ?>
+      <?php get_template_part('template-parts/testimonials', null, [
+          'variant' => 'home',
+          'id' => 'section-testimonials',
+          'heading' => 'What our <em>students</em> say',
+          'cards' => array_map(static function ($row) {
+              return ['quote' => $row['quote'] ?? '', 'author' => $row['author_name'] ?? ''];
+          }, (array) get_field('home_testimonials')),
+          'feature_first' => true,
+          'require_author' => true,
+      ]); ?>
 
       <!-- SHALA LIFE GALLERY -->
       <section class="gallery-band" id="section-life">

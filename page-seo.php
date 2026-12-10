@@ -225,12 +225,10 @@ $directions = get_field('directions') ?: 'South London';
 <!-- ══════════════════════════════════════════════════ -->
 <!-- SECTION 7: TESTIMONIAL (shared)                    -->
 <!-- ══════════════════════════════════════════════════ -->
-<section class="testimonial-section">
-  <div class="testimonial-box">
-    <p class="testimonial-quote">The Shala didn't just train me to teach — it gave me a foundation I still draw on every class, years later. The care and depth of the faculty is rare.</p>
-    <p class="testimonial-attr"><strong>Emma R.</strong> 200-Hour &amp; 300-Hour Graduate</p>
-  </div>
-</section>
+<?php get_template_part('template-parts/testimonials', null, [
+    'variant' => 'seo',
+    'featured' => ['quote' => 'The Shala didn\'t just train me to teach — it gave me a foundation I still draw on every class, years later. The care and depth of the faculty is rare.', 'author' => 'Emma R.', 'detail' => '200-Hour & 300-Hour Graduate'],
+]); ?>
 
 <!-- ══════════════════════════════════════════════════ -->
 <!-- SECTION 8: FAQ (shared, 3 questions)               -->

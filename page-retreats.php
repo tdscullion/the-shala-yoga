@@ -702,40 +702,16 @@ get_header(); ?>
       </section>
 
       <!-- TESTIMONIALS -->
-      <?php
-      $retreat_testimonials = [];
-      foreach ((array) get_field('retreat_testimonials') as $row) {
-          $quote = trim($row['quote'] ?? '');
-          $author_name = trim($row['author_name'] ?? '');
-          if ($quote !== '' && $author_name !== '') {
-              $retreat_testimonials[] = ['quote' => $quote, 'author_name' => $author_name];
-          }
-      }
-      ?>
-      <?php if ($retreat_testimonials) : ?>
-        <?php $featured_testimonial = array_shift($retreat_testimonials); ?>
-        <section class="testi-section">
-          <div class="testi-inner">
-            <h2 class="testi-feat-h2">What our <em>students</em> say</h2>
-            <p class="testi-feat-quote">
-              &ldquo;<?php echo esc_html($featured_testimonial['quote']); ?>&rdquo;
-            </p>
-            <span class="testi-feat-name"><?php echo esc_html($featured_testimonial['author_name']); ?></span>
-
-            <?php if ($retreat_testimonials) : ?>
-              <div class="testi-divider"></div>
-              <div class="testi-track">
-                <?php foreach ($retreat_testimonials as $testimonial) : ?>
-                  <div class="testi-card">
-                    <p class="testi-card-quote"><?php echo esc_html($testimonial['quote']); ?></p>
-                    <span class="testi-card-name"><?php echo esc_html($testimonial['author_name']); ?></span>
-                  </div>
-                <?php endforeach; ?>
-              </div>
-            <?php endif; ?>
-          </div>
-        </section>
-      <?php endif; ?>
+      <?php get_template_part('template-parts/testimonials', null, [
+          'variant' => 'retreat',
+          'heading' => 'What our <em>students</em> say',
+          'cards' => array_map(static function ($row) {
+              return ['quote' => $row['quote'] ?? '', 'author' => $row['author_name'] ?? ''];
+          }, (array) get_field('retreat_testimonials')),
+          'feature_first' => true,
+          'require_author' => true,
+          'grid_only' => true,
+      ]); ?>
 
       <!-- CTA BAND -->
       <section class="cta-section">

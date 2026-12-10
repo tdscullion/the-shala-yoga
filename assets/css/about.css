@@ -290,34 +290,6 @@
 }
 
 /* ── INTRO QUOTE BAND (centred, full-width quote under Foundation) ── */
-.intro-quote-band {
-  background: var(--chalk);
-  padding: 24px 0 72px;
-}
-.intro-quote-band-inner {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 0 52px;
-  text-align: center;
-}
-.intro-quote-band-text {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 400;
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--pink);
-}
-.intro-quote-band-attr {
-  display: inline-block;
-  margin-top: 18px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--light-plum);
-  font-weight: 500;
-  font-style: normal;
-}
 
 /* ── WHAT HAPPENS ── */
 .what-band {
@@ -642,55 +614,6 @@
 }
 
 /* Faculty quote — centred, full-width within section */
-.faculty-quote {
-  max-width: 780px;
-  margin: 0 auto 48px;
-  padding: 36px 56px 32px;
-  position: relative;
-  text-align: center;
-  background: transparent;
-}
-.faculty-quote::before {
-  content: "\201C";
-  position: absolute;
-  left: 18px;
-  top: 14px;
-  font-family: "Exquise", serif;
-  font-size: 72px;
-  line-height: 1;
-  color: var(--pink);
-  font-style: italic;
-}
-.faculty-quote::after {
-  content: "\201D";
-  position: absolute;
-  right: 18px;
-  bottom: -8px;
-  font-family: "Exquise", serif;
-  font-size: 72px;
-  line-height: 1;
-  color: var(--pink);
-  font-style: italic;
-}
-.faculty-quote-text {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 400;
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--aubergine);
-  margin-bottom: 18px;
-  position: relative;
-  z-index: 1;
-}
-.faculty-quote-attr {
-  font-family: "Jost", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--light-plum);
-  font-weight: 500;
-}
 
 /* Unified 3-column grid — lead cards span larger text, specialist cards regular */
 .faculty-unified-grid {
@@ -1274,19 +1197,6 @@
   .founder-img {
     height: 240px;
   }
-  .faculty-quote {
-    padding: 32px 44px 28px;
-  }
-  .faculty-quote::before {
-    font-size: 56px;
-    left: 10px;
-    top: 10px;
-  }
-  .faculty-quote::after {
-    font-size: 56px;
-    right: 10px;
-    bottom: -6px;
-  }
   /* Carousel heading reduces */
   .carousel-h2 {
     font-size: clamp(20px, 3vw, 26px);
@@ -1415,23 +1325,6 @@
     width: 30px;
     height: 30px;
   }
-  .faculty-quote {
-    padding: 24px 32px 22px;
-    margin: 0 auto 36px;
-  }
-  .faculty-quote::before {
-    font-size: 44px;
-    left: 6px;
-    top: 6px;
-  }
-  .faculty-quote::after {
-    font-size: 44px;
-    right: 6px;
-    bottom: -4px;
-  }
-  .faculty-quote-text {
-    font-size: 18px;
-  }
   .founder-img {
     height: 200px;
   }
@@ -1445,15 +1338,6 @@
     font-size: 18px;
   }
   /* Intro-quote-band tighten */
-  .intro-quote-band {
-    padding: 16px 0 48px;
-  }
-  .intro-quote-band-text {
-    font-size: 18px;
-  }
-  .intro-quote-band-inner {
-    padding: 0 20px;
-  }
   /* Stats num smaller on mobile */
   .stat-num {
     font-size: 28px;

@@ -349,151 +349,20 @@ $hero_subtitle = get_field('hero_subtitle');
       </section>
 
       <!-- ══ TESTIMONIALS — match Kids course style ══ -->
-      <section id="testimonials" class="testimonials-section">
-        <div class="testimonials-inner">
-          <div class="s-div">
-            <h2>Bursary <em>stories</em></h2>
-          </div>
-
-          <!-- Featured pull-quote -->
-          <div class="testi-featured">
-            <p class="testi-featured-quote">
-              The bursary provided me with this wonderful opportunity at the
-              Shala which is such an awesome place to learn and practice.
-              Everybody I met there was super kind and inspiring.
-            </p>
-            <span class="testi-featured-name"
-              >A.F. · Yin Yoga with Melanie Cooper</span
-            >
-          </div>
-
-          <!-- Carousel -->
-          <div class="testi-carousel-head">
-            <div style="display: flex; align-items: center; gap: 16px">
-              <span
-                style="
-                  font-family: &quot;Jost&quot;, sans-serif;
-                  font-size: 9px;
-                  letter-spacing: 0.24em;
-                  text-transform: uppercase;
-                  color: rgba(255, 255, 255, 0.5);
-                  font-weight: 500;
-                "
-                >More stories</span
-              >
-              <div class="testi-arrows">
-                <button
-                  class="testi-arrow"
-                  onclick="shiftTesti(-1)"
-                  aria-label="Previous"
-                >
-                  ←
-                </button>
-                <button
-                  class="testi-arrow"
-                  onclick="shiftTesti(1)"
-                  aria-label="Next"
-                >
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="testi-track-wrap">
-            <div class="testi-track" id="testiTrack">
-              <div class="testi-card">
-                <p class="testi-quote">
-                  Receiving the bursary for the training has hugely impacted me
-                  and my students and the area we are based in. Without this
-                  help from the Shala I would really struggle to be able to
-                  afford the trainings — teaching in a low income and diverse
-                  area means I keep fees very low and even free for those who
-                  need it.
-                </p>
-                <span class="testi-name"
-                  >Stephanie R.<span class="testi-course"
-                    >Creative Sequencing</span
-                  ></span
-                >
-              </div>
-
-              <div class="testi-card">
-                <p class="testi-quote">
-                  I am a strong believer of encouraging diversity within the
-                  studio space. I believe in the value of having a diverse mix
-                  of teachers within the yoga space, and one of the reasons why
-                  I wanted to be a yoga teacher is to encourage this. I am now
-                  teaching Yin Yoga in a few studios and gyms in London.
-                </p>
-                <span class="testi-name"
-                  >Liz M.<span class="testi-course"
-                    >Yin Yoga with Norman Blair</span
-                  ></span
-                >
-              </div>
-
-              <div class="testi-card">
-                <p class="testi-quote">
-                  I am writing to express my heartfelt gratitude for being
-                  selected as a recipient of a bursary for the Yoga Nidra
-                  course. Your belief in my potential and commitment to
-                  supporting my journey means more than words can convey.
-                </p>
-                <span class="testi-name"
-                  >Sheraleigh S.<span class="testi-course"
-                    >Yoga Nidra</span
-                  ></span
-                >
-              </div>
-
-              <div class="testi-card">
-                <p class="testi-quote">
-                  One of my most favourite spaces to learn and make meaningful
-                  connections with other yoga teachers. It genuinely radiates
-                  warmth, intention, and high vibrations. Every part of the
-                  centre feels like a safe space for embracing growth and deep
-                  transformation.
-                </p>
-                <span class="testi-name"
-                  >S.P.<span class="testi-course"
-                    >Creative Sequencing 2025</span
-                  ></span
-                >
-              </div>
-
-              <div class="testi-card">
-                <p class="testi-quote">
-                  The 30hr Yin Yoga teacher training with Melanie Cooper
-                  provided the fire I needed to get going with my teaching.
-                  Generosity is definitely a word I would associate with my time
-                  on this course — the space, fellow students, staff and the
-                  generosity of knowledge being shared were all fantastic.
-                </p>
-                <span class="testi-name"
-                  >Lisa Y.<span class="testi-course"
-                    >Yin Yoga with Melanie Cooper</span
-                  ></span
-                >
-              </div>
-
-              <div class="testi-card">
-                <p class="testi-quote">
-                  My 3 days with Anne and the other course attendees was
-                  wonderful. Anne teaches from the heart and she is so
-                  inspirational. There's so much more to this course than the
-                  practicals — learning about holding space, ceremonies, and not
-                  being afraid to show our true personalities.
-                </p>
-                <span class="testi-name"
-                  >Pam S.<span class="testi-course"
-                    >Sacred Sound &amp; Ceremony with Anne Malone</span
-                  ></span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <?php get_template_part('template-parts/testimonials', null, [
+          'variant' => 'bursaries',
+          'id' => 'testimonials',
+          'heading' => 'Bursary <em>stories</em>',
+          'featured' => ['quote' => 'The bursary provided me with this wonderful opportunity at the Shala which is such an awesome place to learn and practice. Everybody I met there was super kind and inspiring.', 'author' => 'A.F. · Yin Yoga with Melanie Cooper'],
+          'cards' => [
+              ['quote' => 'Receiving the bursary for the training has hugely impacted me and my students and the area we are based in. Without this help from the Shala I would really struggle to be able to afford the trainings — teaching in a low income and diverse area means I keep fees very low and even free for those who need it.', 'author' => 'Stephanie R.', 'detail' => 'Creative Sequencing'],
+              ['quote' => 'I am a strong believer of encouraging diversity within the studio space. I believe in the value of having a diverse mix of teachers within the yoga space, and one of the reasons why I wanted to be a yoga teacher is to encourage this. I am now teaching Yin Yoga in a few studios and gyms in London.', 'author' => 'Liz M.', 'detail' => 'Yin Yoga with Norman Blair'],
+              ['quote' => 'I am writing to express my heartfelt gratitude for being selected as a recipient of a bursary for the Yoga Nidra course. Your belief in my potential and commitment to supporting my journey means more than words can convey.', 'author' => 'Sheraleigh S.', 'detail' => 'Yoga Nidra'],
+              ['quote' => 'One of my most favourite spaces to learn and make meaningful connections with other yoga teachers. It genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation.', 'author' => 'S.P.', 'detail' => 'Creative Sequencing 2025'],
+              ['quote' => 'The 30hr Yin Yoga teacher training with Melanie Cooper provided the fire I needed to get going with my teaching. Generosity is definitely a word I would associate with my time on this course — the space, fellow students, staff and the generosity of knowledge being shared were all fantastic.', 'author' => 'Lisa Y.', 'detail' => 'Yin Yoga with Melanie Cooper'],
+              ['quote' => 'My 3 days with Anne and the other course attendees was wonderful. Anne teaches from the heart and she is so inspirational. There\'s so much more to this course than the practicals — learning about holding space, ceremonies, and not being afraid to show our true personalities.', 'author' => 'Pam S.', 'detail' => 'Sacred Sound &amp; Ceremony with Anne Malone'],
+          ],
+      ]); ?>
 
       <!-- ══ CTA BAND ══ -->
       <section class="cta-band">

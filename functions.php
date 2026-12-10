@@ -450,14 +450,6 @@ function theshala_enqueue_assets() {
             ['theshala-main', 'theshala-nav', 'theshala-footer', 'theshala-heroes'],
             filemtime(get_template_directory() . '/assets/css/bursaries.css')
         );
-
-        wp_enqueue_script(
-            'theshala-bursaries',
-            get_template_directory_uri() . '/assets/js/bursaries.js',
-            [],
-            filemtime(get_template_directory() . '/assets/js/bursaries.js'),
-            true
-        );
     }
     if (is_page_template('page-faq.php')) {
 
@@ -584,3 +576,32 @@ function theshala_enqueue_assets() {
 }
 
 add_action('wp_enqueue_scripts', 'theshala_enqueue_assets');
+
+function theshala_enqueue_shared_testimonials()
+{
+    if (!is_front_page() && !is_singular(['course', 'faculty']) && !is_page_template([
+        'page-200-hour.php',
+        'page-300-hour.php',
+        'page-retreats.php',
+        'page-bursaries.php',
+        'page-about.php',
+        'page-seo.php',
+    ])) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'theshala-shared-testimonials',
+        get_template_directory_uri() . '/assets/css/shared-testimonials.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/shared-testimonials.css')
+    );
+    wp_enqueue_script(
+        'theshala-shared-testimonials',
+        get_template_directory_uri() . '/assets/js/shared-testimonials.js',
+        [],
+        filemtime(get_template_directory() . '/assets/js/shared-testimonials.js'),
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'theshala_enqueue_shared_testimonials');

@@ -1,7 +1,7 @@
 /* ============================================================
    THE SHALA — 300-hour.js
    Sticky booking bar · Accordion · Gallery lightbox ·
-   Testimonials carousel · Teacher carousel ·
+   Teacher carousel ·
    Related courses scroll
    ============================================================ */
 (function () {
@@ -92,19 +92,6 @@
     if (lightboxCounter) {
       lightboxCounter.textContent = currentImg + 1 + " / " + galleryImgs.length;
     }
-  };
-
-  /* ── Testimonials carousel ─────────────────────────────── */
-  var testiPos = 0;
-  window.shiftTesti = function (dir) {
-    var track = document.getElementById("testiTrack");
-    if (!track) return;
-    var cards = Array.from(track.children);
-    var cardW = cards[0] ? cards[0].offsetWidth + 18 : 340;
-    var vis = Math.max(1, Math.floor(track.parentElement.offsetWidth / cardW));
-    var max = Math.max(0, cards.length - vis);
-    testiPos = Math.max(0, Math.min(testiPos + dir, max));
-    track.style.transform = "translateX(-" + testiPos * cardW + "px)";
   };
 
   /* ── Teacher carousel scroll ───────────────────────────── */
