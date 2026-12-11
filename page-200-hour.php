@@ -5,6 +5,104 @@ Template Name: 200 Hour Page
 
 get_header();
 
+$training_page_id = get_queried_object_id();
+$training_seeded = (bool) get_post_meta($training_page_id, '_shala_200_acf_seeded', true);
+$training_defaults = require __DIR__ . '/template-parts/200-hour-content-defaults.php';
+
+$load_training_value = static function ($current, $default, $use_fallback) use (&$load_training_value) {
+    if (is_array($default) && $default && !array_is_list($default)) {
+        $current = is_array($current) ? $current : [];
+        foreach ($default as $name => $fallback) {
+            $current[$name] = $load_training_value($current[$name] ?? null, $fallback, $use_fallback);
+        }
+        return $current;
+    }
+    if (is_array($current) || ($current !== null && $current !== false && $current !== '')) {
+        return $current;
+    }
+    if ($use_fallback) {
+        return $default;
+    }
+    return is_array($default) ? [] : '';
+};
+
+$keep_editor_markup = static function ($formatted, $value, $post_id, $field) {
+    if ($field['type'] === 'wysiwyg' && strpos($field['key'], 'field_shala200_') === 0) {
+        return (string) $value;
+    }
+    return $formatted;
+};
+add_filter('acf/pre_format_value', $keep_editor_markup, 10, 4);
+$training = [];
+foreach ($training_defaults as $name => $default) {
+    $use_fallback = !$training_seeded && !metadata_exists('post', $training_page_id, '_' . $name);
+    $training[$name] = $load_training_value(get_field($name), $default, $use_fallback);
+}
+remove_filter('acf/pre_format_value', $keep_editor_markup, 10);
+
+$inline_rich = static function ($html) {
+    $html = trim((string) $html);
+    if (preg_match('~^<p>(?:(?!</p>).)*</p>$~is', $html)) {
+        $html = substr($html, 3, -4);
+    }
+    return wp_kses_post($html);
+};
+$faculty_bio = static function ($html, $class) {
+    $html = trim((string) $html);
+    if ($html && strpos($html, '<p') === false) {
+        $html = wpautop($html);
+    }
+    return preg_replace('~<p>~', '<p class="' . esc_attr($class) . '">', $html);
+};
+$pink_heading = static function ($heading) {
+    return str_replace('<em>', '<em style="color: var(--pink); font-style: italic">', theshala_highlight_text($heading));
+};
+$render_training_link = static function ($link, $class = '', $style = '') {
+    if (empty($link['url']) || empty($link['title'])) {
+        return;
+    }
+    ?>
+    <a href="<?php echo esc_url($link['url']); ?>"
+        <?php if (!empty($link['target'])) : ?> target="<?php echo esc_attr($link['target']); ?>"<?php endif; ?>
+        <?php if ($class !== '') : ?> class="<?php echo esc_attr($class); ?>"<?php endif; ?>
+        <?php if ($style !== '') : ?> style="<?php echo esc_attr($style); ?>"<?php endif; ?>
+    ><?php echo esc_html($link['title']); ?></a>
+    <?php
+};
+$render_application_link = static function ($label, $class, $style = '') use ($training, $render_training_link) {
+    $link = $training['training_application']['destination'];
+    $link['title'] = $training['training_application'][$label];
+    $render_training_link($link, $class, $style);
+};
+
+$overview_copy = $faculty_bio($training['course_overview_content'], 'intro-body');
+$overview_parts = preg_split('~(?<=</p>)~i', $overview_copy, -1, PREG_SPLIT_NO_EMPTY);
+$overview_first = implode('', array_slice($overview_parts, 0, 2));
+$overview_remaining = implode('', array_slice($overview_parts, 2));
+
+$schedule_rows = [];
+foreach ($training['schedule_items'] as $row) {
+    $date = !empty($row['schedule_date'])
+        ? DateTimeImmutable::createFromFormat('!Ymd', $row['schedule_date'], wp_timezone())
+        : false;
+    $row['day_number'] = $date ? $date->format('j') : '';
+    $row['date_context'] = $date ? $date->format('l · M Y') : '';
+    $schedule_rows[] = $row;
+}
+$flexible = $training['flexible_schedule'];
+if (!empty($flexible['label'])) {
+    array_splice($schedule_rows, max(0, (int) $flexible['after_rows']), 0, [[
+        'day_number' => $flexible['day'],
+        'date_context' => $flexible['date_context'],
+        'schedule_label' => $flexible['label'],
+        'schedule_time' => $flexible['time'],
+        'delivery_type' => $flexible['delivery'],
+        'schedule_description' => $flexible['description'],
+    ]]);
+}
+$open_day_dates = array_values(array_filter(array_column($training['open_day']['open_day_dates'], 'display_date')));
+$faculty_copy = array_column($training['faculty_editorial_overrides'], null, 'faculty');
+
 $hero_title = get_field('hero_title');
 $hero_subtitle = get_field('hero_subtitle');
 $hero_button_1_text = get_field('hero_button_1_text');
@@ -23,14 +121,14 @@ $testimonial_videos = get_field('testimonial_videos');
 $written_testimonials = get_field('written_testimonials');
 
 // Safe defaults keep the approved content visible while ACF fields are synced.
-if (!$testimonial_videos) {
+if (!$training_seeded && !$testimonial_videos) {
     $testimonial_videos = [
         ['vimeo_url' => 'https://vimeo.com/837951971', 'video_heading' => "A graduate's *story*", 'video_meta' => 'Course Graduate · 2024'],
         ['vimeo_url' => 'https://vimeo.com/970546281', 'video_heading' => 'Finding my *voice*', 'video_meta' => 'Course Graduate · 2023'],
     ];
 }
 
-if (!$written_testimonials) {
+if (!$training_seeded && !$written_testimonials) {
     $written_testimonials = [
         ['testimonial_quote' => 'Gingi and Charli recognise your individual strengths and style and help foster this so that you end up teaching what YOU love and with integrity and confidence.', 'testimonial_attribution' => 'Evelyn D'],
         ['testimonial_quote' => 'From asana and anatomy to philosophy and practice teaching, every aspect of the course was thoughtfully delivered.', 'testimonial_attribution' => 'Chathumini W'],
@@ -64,22 +162,16 @@ $format_video_heading = static function ($heading) {
     <!-- STICKY BOOKING BAR -->
     <div class="booking-bar" id="bookingBar">
         <div class="bar-left">
-          <span class="bar-title">200-Hour Yoga Teacher Training</span>
+          <span class="bar-title"><?php echo esc_html($training['short_title']); ?></span>
           <span class="bar-meta"
-            >Gingi Lee &amp; Charli Van Ness &nbsp;·&nbsp; Sep 2026 – May 2027
-            &nbsp;·&nbsp; £3,250</span
+            ><?php echo esc_html($training['sticky_teacher_label']); ?> &nbsp;·&nbsp; <?php echo esc_html($training['course_card_dates']); ?> &nbsp;·&nbsp; <?php echo esc_html($training['course_price']); ?></span
           >
         </div>
         <div class="bar-btns">
-          <a
-            href="https://momence.com/dashboard/intake-form/0V7L53P98l"
-            target="_blank"
-            class="bar-btn bar-btn-primary"
-            >Apply</a
-          >
-          <a href="#open-days" class="bar-btn bar-btn-ghost">Open Day</a>
+          <?php $render_application_link('sticky_label', 'bar-btn bar-btn-primary'); ?>
+          <a href="#open-days" class="bar-btn bar-btn-ghost"><?php echo esc_html($training['sidebar_action_labels']['sticky_open_day_label']); ?></a>
           <a href="#express-interest" class="bar-btn bar-btn-ghost"
-            >Register Interest</a
+            ><?php echo esc_html($training['sidebar_action_labels']['sticky_interest_label']); ?></a
           >
         </div>
       </div> 
@@ -128,22 +220,12 @@ $format_video_heading = static function ($heading) {
       <!-- STATS BAR -->
       <div class="stats-bar">
         <div class="stats-bar-inner">
-          <div class="stat-box">
-            <span class="stat-num">29</span
-            ><span class="stat-desc">Years in South London</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">20</span
-            ><span class="stat-desc">Students per cohort</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">100+</span
-            ><span class="stat-desc">Combined faculty experience</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">RYS 200 &amp; 300</span
-            ><span class="stat-desc">Yoga Alliance accredited</span>
-          </div>
+          <?php foreach ($training['programme_stats'] as $stat) : ?>
+            <div class="stat-box">
+              <span class="stat-num"><?php echo esc_html($stat['stat_value']); ?></span
+              ><span class="stat-desc"><?php echo esc_html($stat['stat_label']); ?></span>
+            </div>
+          <?php endforeach; ?>
         </div>
       </div>
 
@@ -153,7 +235,7 @@ $format_video_heading = static function ($heading) {
 
         <!-- MAIN COLUMN -->
         <div class="main-col">
-          <a href="/cpds" class="bio-backlink">All Courses</a>
+          <?php $render_training_link($training['all_courses_link'], 'bio-backlink'); ?>
 
           <div class="intro-quote-block">
             <h2
@@ -165,13 +247,9 @@ $format_video_heading = static function ($heading) {
                 line-height: 1.2;
                 margin-bottom: 24px;
               "
-            >
-              Transform your
-              <em style="color: var(--pink); font-style: italic"
-                >inner and outer worlds</em
-              >
-            </h2>
-            <p
+            ><?php echo $pink_heading($training['overview_heading']); ?></h2>
+            <?php if ($training['instructor_quote']) : ?>
+<p
               style="
                 font-family: &quot;Cormorant Garamond&quot;, serif;
                 font-style: italic;
@@ -181,9 +259,7 @@ $format_video_heading = static function ($heading) {
                 margin: 0 0 28px;
                 font-weight: 500;
               "
-            >
-              "Yoga is the journey of the self, through the self, to the self."
-              <span
+            ><?php echo $inline_rich($training['instructor_quote']); ?><?php if (!empty($training['instructor_quote_attribution'])) : ?><span
                 style="
                   display: block;
                   font-family: &quot;Jost&quot;, sans-serif;
@@ -195,111 +271,39 @@ $format_video_heading = static function ($heading) {
                   color: var(--orange);
                   margin-top: 10px;
                 "
-                >— Bhagavad Gita</span
-              >
-            </p>
-            <p class="intro-body">
-              The Shala School of Yoga's 200-hour programme has been described
-              by graduates as life-changing, transformational, and mind-blowing.
-              Crafted from more than 50 combined years of teaching experience,
-              the course intertwines traditional methods with a contemporary
-              approach — a non-dogmatic immersion into the vast subject of yoga.
-            </p>
-            <p class="intro-body">
-              Many people join for personal growth and exploration rather than
-              to teach. For those called to share the practice, the course
-              provides the skills, knowledge and support to grow into an
-              authentic, confident teacher. Either way, it is an experience that
-              stays with you.
-            </p>
-            <p class="inline-quote">
-              "I came into this expecting to be taught how to teach yoga. What I
-              learned was how to find myself as a teacher — my own voice, my own
-              way. That gift of self-belief is priceless."
-              <span class="inline-quote-attr">Course Graduate</span>
-            </p>
-            <p class="intro-body">
-              The asana teaching draws on Vinyasa, Flow and Ashtanga traditions.
-              Ashtanga's primary series is used as a framework through which
-              postures, transitions and hands-on adjustments are explored in
-              depth. Students are also taught an accessible all-levels Vinyasa
-              sequence and introduced to the broader principles of Vinyasa flow
-              sequencing.
-            </p>
-            <p class="intro-body">
-              We accept just 20 students per intake, creating an intimate
-              environment with a genuine sense of community, plenty of
-              individual guidance, and real support throughout.
-            </p>
+                ><?php echo esc_html($training['instructor_quote_attribution']); ?></span><?php endif; ?></p>
+<?php endif; ?>
+            <?php echo wp_kses_post($overview_first); ?>
+
+            <?php if ($training['overview_testimonial_quote']) : ?>
+                <p class="inline-quote"><?php echo $inline_rich($training['overview_testimonial_quote']); ?><?php if ($training['overview_testimonial_attribution']) : ?><span class="inline-quote-attr"><?php echo esc_html($training['overview_testimonial_attribution']); ?></span><?php endif; ?></p>
+            <?php endif; ?>
+            <?php echo wp_kses_post($overview_remaining); ?>
+
           </div>
 
           <div class="suitability-grid">
             <div class="suitability">
-              <h3 class="suitability-heading">
-                <em>Who</em> is this course for?
-              </h3>
-              <div class="suitability-pills">
-                <span class="s-pill"
-                  >Practitioners seeking personal development</span
-                >
-                <span class="s-pill"
-                  >Practitioners wanting to deepen their practice</span
-                >
-                <span class="s-pill">Aspiring yoga teachers</span>
-                <span class="s-pill">Those considering a career change</span>
-                <span class="s-pill">Movement and wellbeing professionals</span>
-                <span class="s-pill"
-                  >Therapists and coaches expanding their toolkit</span
-                >
-                <span class="s-pill"
-                  >Lifelong learners drawn to the philosophy of yoga</span
-                >
-                <span class="s-pill"
-                  >Those wanting to bring yoga to underrepresented
-                  communities</span
-                >
-              </div>
+              <h3 class="suitability-heading"><?php echo theshala_highlight_text($training['suitability_heading']); ?></h3>
+              <div class="suitability-pills"><?php foreach ($training['who_is_this_course_for'] as $pill) : ?>
+<span class="s-pill"><?php echo $inline_rich($pill['list_item']); ?></span>
+<?php endforeach; ?></div>
             </div>
             <div class="suitability">
-              <h3 class="suitability-heading"><em>What's</em> included?</h3>
-              <div class="suitability-pills">
-                <span class="s-pill">175 hrs in-studio teaching</span>
-                <span class="s-pill">10 hrs livestream</span>
-                <span class="s-pill">25 hrs on-demand video library</span>
-                <span class="s-pill"
-                  >75 hrs coursework &amp; teaching practice</span
-                >
-                <span class="s-pill">1-to-1 mentoring with lead teachers</span>
-                <span class="s-pill">Course manual</span>
-                <span class="s-pill"
-                  >RYS 200-hour Yoga Alliance certification</span
-                >
-                <span class="s-pill"
-                  >20% off Vahni @ the Shala classes &amp; workshops</span
-                >
-              </div>
+              <h3 class="suitability-heading"><?php echo theshala_highlight_text($training['included_heading']); ?></h3>
+              <div class="suitability-pills"><?php foreach ($training['whats_included'] as $pill) : ?>
+<span class="s-pill"><?php echo $inline_rich($pill['list_item']); ?></span>
+<?php endforeach; ?></div>
             </div>
           </div>
 
-          <p class="intro-note" style="font-style: normal; margin-bottom: 12px">
-            The course is designed to be manageable alongside full-time work.
-            Seven 3-day weekends are spread across seven months, supplemented by
-            online learning and coursework between sessions. In-person
-            attendance is <strong>essential</strong> throughout.
-          </p>
-          <p class="intro-note" style="font-style: normal; margin-bottom: 48px">
-            One 50% bursary place is offered per intake for applicants who will
-            go on to bring yoga into underrepresented communities.
-            <a
-              href="/bursaries"
-              style="
-                color: var(--pink);
-                text-decoration: underline;
-                text-underline-offset: 3px;
-              "
-              >Learn more about Shala School bursaries →</a
-            >
-          </p>
+          <?php if ($training['overview_practical_note']) : ?>
+            <p class="intro-note" style="font-style: normal; margin-bottom: 12px"><?php echo $inline_rich($training['overview_practical_note']); ?></p>
+          <?php endif; ?>
+          <?php if ($training['inclusivity_note']) : ?>
+            <p class="intro-note" style="font-style: normal; margin-bottom: 48px"><?php echo $inline_rich($training['inclusivity_note']); ?></p>
+          <?php endif; ?>
+
         </div>
         <!-- END MAIN COL -->
 
@@ -307,129 +311,70 @@ $format_video_heading = static function ($heading) {
         <div class="side-col">
           <div class="booking-card">
             <div class="booking-card-header">
-              <div class="bc-price">£3,250</div>
+              <div class="bc-price"><?php echo esc_html($training['course_price']); ?></div>
               <div class="bc-badges">
-                <img
+                <?php if (!$training_seeded && !metadata_exists('post', $training_page_id, '_accreditation_logos') && !$training['accreditation_logos']) : ?><img
                   src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys200.png'); ?>"
                   alt="Yoga Alliance RYS 200 Accredited"
                   class="prog-logo"
-              >
+              ><?php endif; ?><?php foreach ($training['accreditation_logos'] as $logo) : ?>
+<img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" class="prog-logo">
+<?php endforeach; ?>
               </div>
             </div>
             <div class="booking-card-body">
               <div class="bc-meta-strip">
                 <div class="bc-meta-item">
-                  <span class="bc-meta-label">Hours</span
-                  ><span class="bc-meta-value">200+ hrs</span>
+                  <span class="bc-meta-label"><?php echo esc_html($training['course_information_labels']['hours_label']); ?></span><span class="bc-meta-value"><?php echo esc_html($training['course_hours']); ?></span>
                 </div>
                 <div class="bc-meta-item">
-                  <span class="bc-meta-label">Format</span
-                  ><span class="bc-meta-value">In Studio</span>
+                  <span class="bc-meta-label"><?php echo esc_html($training['course_information_labels']['format_label']); ?></span><span class="bc-meta-value"><?php echo esc_html($training['course_format']); ?></span>
                 </div>
               </div>
               <hr class="bc-sep" style="margin-bottom: 16px" />
-              <span class="bc-dates-label">Module Schedule · 2026–2027</span>
+              <span class="bc-dates-label"><?php echo esc_html($training['schedule_summary']['heading']); ?></span>
               <div class="bc-module-list">
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 1</span
-                  ><span class="bc-mod-date">12–14 Sep 2026</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 2</span
-                  ><span class="bc-mod-date">10–12 Oct 2026</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 3</span
-                  ><span class="bc-mod-date">14–16 Nov 2026</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 4</span
-                  ><span class="bc-mod-date">12–14 Dec 2026</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 5</span
-                  ><span class="bc-mod-date">9–11 Jan 2027</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 6</span
-                  ><span class="bc-mod-date">6–8 Feb 2027</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Module 7</span
-                  ><span class="bc-mod-date">13–15 Mar 2027</span>
-                </div>
-                <div class="bc-module-row bc-module-row--grad">
-                  <span class="bc-mod-label">Graduation</span
-                  ><span class="bc-mod-date">3 May 2027</span>
-                </div>
-              </div>
-              <a href="#section-dates" class="bc-full-schedule"
-                >See full schedule →</a
-              >
-              <a
-                href="https://momence.com/dashboard/intake-form/0V7L53P98l"
-                target="_blank"
-                class="bc-btn bc-btn-primary"
-                style="margin-top: 14px"
-                >Apply</a
-              >
+                <?php foreach ($training['course_dates'] as $row) : ?>
+                  <div class="bc-module-row<?php echo strcasecmp($row['label'], 'Graduation') === 0 ? ' bc-module-row--grad' : ''; ?>"><span class="bc-mod-label"><?php echo esc_html($row['label']); ?></span><span class="bc-mod-date"><?php echo esc_html($row['date']); ?><?php if ($row['time']) : ?> · <?php echo esc_html($row['time']); ?><?php endif; ?><?php if ($row['delivery_type']) : ?> · <?php echo esc_html($row['delivery_type']); ?><?php endif; ?></span></div>
+                <?php endforeach; ?>
+</div>
+<a href="#section-dates" class="bc-full-schedule"><?php echo esc_html($training['schedule_summary']['full_schedule_label']); ?></a>
+              <?php $render_application_link('sidebar_label', 'bc-btn bc-btn-primary', 'margin-top: 14px'); ?>
               <a href="#express-interest" class="bc-btn bc-btn-ghost"
-                >Register Interest</a
+                ><?php echo esc_html($training['sidebar_action_labels']['interest_label']); ?></a
               >
               <hr class="bc-sep" />
-              <span class="bc-dates-label">Fees &amp; Payments</span>
+              <span class="bc-dates-label"><?php echo esc_html($training['fees_heading']); ?></span>
               <div class="bc-pricing-rows">
-                <div class="bc-pricing-row">
-                  <span class="bc-pr-label">Application fee</span
-                  ><span class="bc-pr-val">£25</span>
-                </div>
-                <div class="bc-pricing-row">
-                  <span class="bc-pr-label">Deposit (on acceptance)</span
-                  ><span class="bc-pr-val">£825</span>
-                </div>
-                <div class="bc-pricing-row">
-                  <span class="bc-pr-label">Balance · 3 × £800/month</span
-                  ><span class="bc-pr-val">£2,400</span>
-                </div>
-                <div class="bc-pricing-row bc-pricing-row--total">
-                  <span class="bc-pr-label">Total course fee</span
-                  ><span class="bc-pr-val">£3,250</span>
-                </div>
-              </div>
+<?php foreach ($training['training_fees'] as $fee) : ?>
+<div class="bc-pricing-row<?php echo !empty($fee['is_total']) ? ' bc-pricing-row--total' : ''; ?>"><span class="bc-pr-label"><?php echo esc_html($fee['fee_label']); ?></span><span class="bc-pr-val"><?php echo esc_html(!empty($fee['is_total']) ? $training['course_price'] : $fee['fee_value']); ?></span></div>
+<?php endforeach; ?>
+</div>
+
               <hr class="bc-sep" />
-              <span class="bc-dates-label">Good to know</span>
-              <ul class="bc-notes">
-                <li>
-                  Prefer a different payment plan? Pay your deposit and email us
-                  to arrange. Full payment must be received before the course
-                  starts.
-                </li>
-                <li>
-                  Select <strong>bank transfer (BACS)</strong> at checkout — it
-                  helps us keep course fees down.
-                </li>
-                <li>
-                  Bursary available: one 50% bursary place per module is offered
-                  each year. <a href="/bursaries">Learn more →</a>
-                </li>
-              </ul>
+              <span class="bc-dates-label"><?php echo esc_html($training['good_to_know_heading']); ?></span>
+              <ul class="bc-notes"><?php foreach ($training['good_to_know'] as $notice) : ?>
+<li><?php echo $inline_rich($notice['list_item']); ?></li>
+<?php endforeach; ?></ul>
+<?php if ($training['future_cohort_date'] || $training['future_cohort_sidebar_heading'] || $training['future_cohort_sidebar_year']) : ?>
               <div class="bc-future-cohorts">
-                <span class="bc-future-cohorts-label">Future Cohort</span>
+                <span class="bc-future-cohorts-label"><?php echo esc_html($training['future_cohort_sidebar_heading']); ?></span>
                 <div class="bc-future-row">
-                  <span class="bc-fr-label">2027–2028</span
-                  ><span class="bc-fr-date">Sep 2027 – May 2028</span>
+                  <span class="bc-fr-label"><?php echo esc_html($training['future_cohort_sidebar_year']); ?></span><span class="bc-fr-date"><?php echo esc_html($training['future_cohort_date']); ?></span>
                 </div>
               </div>
+<?php endif; ?>
+<?php if ($open_day_dates || $training['open_day']['sidebar_heading'] || $training['open_day']['sidebar_eyebrow'] || $training['open_day']['sidebar_intro'] || $training['open_day']['sidebar_cta_label']) : ?>
               <div class="bc-openday-prominent">
-                <span class="bc-od-eyebrow">Practical Info</span>
-                <h3 class="bc-od-heading"><em>Open Day</em></h3>
-                <span class="bc-od-date">Friday 5 March 2027</span>
-                <p class="bc-od-copy">
-                  Come and meet the teachers, ask questions, and get a real feel
-                  for the course before you apply.
-                </p>
-                <a href="#open-days" class="bc-od-cta">Book Open Day</a>
+                <span class="bc-od-eyebrow"><?php echo esc_html($training['open_day']['sidebar_eyebrow']); ?></span>
+                <h3 class="bc-od-heading"><?php echo theshala_highlight_text($training['open_day']['sidebar_heading']); ?></h3>
+                <?php if ($open_day_dates) : ?>
+                    <span class="bc-od-date"><?php echo esc_html($open_day_dates[0]); ?></span>
+                <?php endif; ?>
+                <p class="bc-od-copy"><?php echo $inline_rich($training['open_day']['sidebar_intro']); ?></p>
+                <a href="#open-days" class="bc-od-cta"><?php echo esc_html($training['open_day']['sidebar_cta_label']); ?></a>
               </div>
+<?php endif; ?>
             </div>
           </div>
         </div>
@@ -437,75 +382,34 @@ $format_video_heading = static function ($heading) {
       </div>
       <!-- END BODY WRAP -->
 
+<?php if ($training['course_outcomes'] || $training['outcomes_heading']) : ?>
       <!-- WHAT YOU WILL GAIN -->
       <div class="lower-wrap">
         <div class="s-div">
-          <h2>
-            What you
-            <em style="color: var(--pink); font-style: italic">will gain</em>
-          </h2>
+          <h2><?php echo $pink_heading($training['outcomes_heading']); ?></h2>
         </div>
         <div class="aims-grid">
-          <div class="aim-item">
-            <p class="aim-text">
-              A deeper personal practice — and the confidence to take yoga
-              beyond the mat into everyday life
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              The ability to confidently teach a led all-levels Vinyasa class,
-              or another style of your choice
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Possession of your own authentic voice and individual style as a
-              teacher
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Skill in safe, intelligent hands-on adjustment technique for key
-              postures
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              A working knowledge of anatomy &amp; physiology, translated into
-              your teaching
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              A connection to the philosophical and historical roots of yoga
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              A grounding in the ethics of yoga and what it means to live the
-              practice
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              The confidence to lead pranayama, meditation and chanting within a
-              class
-            </p>
-          </div>
+          <?php foreach ($training['course_outcomes'] as $outcome) : ?>
+<div class="aim-item"><p class="aim-text"><?php echo esc_html($outcome['outcome_text']); ?></p></div>
+<?php endforeach; ?>
         </div>
       </div>
 
+<?php endif; ?>
       <!-- TESTIMONIALS -->
       <?php get_template_part('template-parts/testimonials', null, [
           'variant' => 'training',
           'id' => 'section-testimonials',
-          'heading' => 'What our <em>students</em> say',
-          'intro' => 'Two of our graduates share what the 200-hour journey gave them — and how it shaped the teachers and practitioners they\'ve become.',
-          'featured' => ['quote' => '"I came into this expecting to be taught how to teach yoga. What I learned was how to find myself as a teacher — my own voice, my own way. That gift of self-belief is priceless."', 'author' => 'Course Graduate'],
+          'heading' => theshala_highlight_text($training['reviews_heading']),
+          'intro' => $inline_rich($training['testimonial_video_intro']),
+          'intro_rich' => true,
+          'featured' => ['quote' => $training['featured_review_quote'], 'author' => $training['featured_review_author']],
           'cards' => array_map(static function ($row) {
               return ['quote' => $row['testimonial_quote'] ?? '', 'author' => $row['testimonial_attribution'] ?? ''];
           }, (array) $written_testimonials),
+          'has_media' => (bool) array_filter((array) $testimonial_videos, static function ($video) use ($get_vimeo_embed_url) {
+              return $get_vimeo_embed_url($video['vimeo_url'] ?? '') !== '';
+          }),
           'render_media' => static function () use ($testimonial_videos, $get_vimeo_embed_url, $format_video_heading) { ?>
               <div class="grad-videos">
                 <div class="grad-videos-grid">
@@ -535,21 +439,14 @@ $format_video_heading = static function ($heading) {
           <?php },
       ]); ?>
 
-      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
-          '{{Deepen}} your practice',
-          '{{Teach}} with clarity',
-          '{{Find}} your voice',
-          '{{Embody}} the practice',
-          '{{Hold space}} with presence',
-          '{{Live}} the path',
-      ]]); ?>
+      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => array_column($training['mantra_items'], 'mantra_text')]); ?>
 
       <!-- TEACHERS BAND -->
       <div class="teachers-band" id="section-teacher">
         <div class="teachers-band-inner">
           <div class="s-div">
-            <span class="s-div-eyebrow">Meet the Teachers</span>
-            <h2>Your <em>teachers</em></h2>
+            <span class="s-div-eyebrow"><?php echo esc_html($training['faculty_eyebrow']); ?></span>
+            <h2><?php echo theshala_highlight_text($training['faculty_heading']); ?></h2>
             <span class="s-div-rule"></span>
           </div>
           <div class="teachers-row">
@@ -571,7 +468,7 @@ $format_video_heading = static function ($heading) {
                 endif;
                 ?>
               </div>
-              <span class="tc-eyebrow">Lead Faculty · Co-founder</span>
+              <?php $teacher_copy = $faculty_copy[(int) ($main_teachers[0]->ID ?? 0)] ?? []; ?><span class="tc-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
               <h3 class="tc-name">
                 <?php
                 if (!empty($main_teachers[0])) {
@@ -581,22 +478,9 @@ $format_video_heading = static function ($heading) {
                 }
                 ?>
             </h3>
-              <span class="tc-creds">E-RYT 500 · Teaching 30+ years</span>
-              <p class="tc-bio">
-                Gingi Lee teaches from the heart — with compassion, love and
-                humour. Founder of the Shala Yoga Centre, which he ran for 25+
-                years until 2026, he is co-founder and lead teacher of The Shala
-                School of Yoga — a school built on the conviction that sharing
-                yoga is a profound act of service.
-              </p>
-              <p class="tc-bio">
-                Widely regarded as one of the UK's most senior and respected
-                yoga teachers, Gingi has taught, trained and inspired thousands
-                of practitioners and teachers. He trained in the Ashtanga
-                tradition with the late Derek Ireland and continued his studies
-                with Pattabhi Jois in Mysore.
-              </p>
-              <a href="/faculty" class="tc-more">Read full profile →</a>
+              <span class="tc-creds"><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span>
+<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'tc-bio')); ?>
+<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'tc-more'); ?>
             </div>
             <div class="teacher-compact">
               <div class="tc-img">
@@ -616,7 +500,7 @@ $format_video_heading = static function ($heading) {
                 endif;
                 ?>
               </div>
-              <span class="tc-eyebrow">Lead Faculty</span>
+              <?php $teacher_copy = $faculty_copy[(int) ($main_teachers[1]->ID ?? 0)] ?? []; ?><span class="tc-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
                 <h3 class="tc-name">
                 <?php
                 if (!empty($main_teachers[1])) {
@@ -627,37 +511,21 @@ $format_video_heading = static function ($heading) {
                 ?>
             </h3>  
               <span class="tc-creds"
-                >E-RYT 500 · YACEP Provider · Teaching since 2005</span
+                ><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span
               >
-              <p class="tc-bio">
-                Charli teaches classes, workshops, teacher trainings and
-                retreats to the community of all ages. She has run her own RYS
-                200-hour Teacher Training School since 2007 and collaborates
-                with the Shala School of Yoga on both the 200-hour and 300-hour
-                programmes.
-              </p>
-              <p class="tc-bio">
-                As a YACEP Provider, Charli also runs KulaKids, Sound Healing,
-                and Women's Wellbeing CPD courses. Her presence supports every
-                student in finding their own authentic voice as a teacher.
-              </p>
-              <a href="/faculty" class="tc-more">Read full profile →</a>
+<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'tc-bio')); ?>
+<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'tc-more'); ?>
             </div>
           </div>
           <div class="faculty-divider">
             <span class="faculty-divider-eyebrow" style="text-align: left"
-              >Specialist Faculty</span
+              ><?php echo esc_html($training['supporting_faculty_eyebrow']); ?></span
             >
-            <h3 class="faculty-divider-heading" style="text-align: left">
-              Joined by <em>leading voices</em> in their fields
-            </h3>
+            <h3 class="faculty-divider-heading" style="text-align: left"><?php echo theshala_highlight_text($training['supporting_faculty_heading']); ?></h3>
             <p
               class="faculty-divider-sub"
               style="text-align: left; margin-left: 0"
-            >
-              Anatomy, philosophy and the lineage of practice — taught by some
-              of the UK's most respected senior teachers.
-            </p>
+            ><?php echo $inline_rich($training['faculty_intro']); ?></p>
             <div class="visiting-row">
               <div class="vt-card">
                 <div class="vt-img">
@@ -677,7 +545,7 @@ $format_video_heading = static function ($heading) {
                   endif;
                   ?>
                 </div>
-                <span class="vt-eyebrow">Anatomy &amp; Physiology</span>
+                <?php $teacher_copy = $faculty_copy[(int) ($supporting_teachers[0]->ID ?? 0)] ?? []; ?><span class="vt-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
                 <h4 class="vt-name">
                     <?php
                     if (!empty($supporting_teachers[0])) {
@@ -687,14 +555,9 @@ $format_video_heading = static function ($heading) {
                     }
                     ?>
                 </h4>
-                <span class="vt-creds">E-RYT 500 · Author · 25+ years</span>
-                <p class="vt-bio">
-                  Melanie brings yoga anatomy and physiology to life with rare
-                  clarity and warmth. A senior Yoga Alliance teacher and
-                  published author, she translates complex anatomical principles
-                  into intelligent, embodied teaching that students remember.
-                </p>
-                <a href="/faculty" class="vt-more">Read profile →</a>
+                <span class="vt-creds"><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span>
+<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'vt-bio')); ?>
+<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'vt-more'); ?>
               </div>
               <div class="vt-card">
                 <div class="vt-img">
@@ -714,7 +577,7 @@ $format_video_heading = static function ($heading) {
                   endif;
                   ?>
                 </div>
-                <span class="vt-eyebrow">History &amp; Philosophy</span>
+                <?php $teacher_copy = $faculty_copy[(int) ($supporting_teachers[1]->ID ?? 0)] ?? []; ?><span class="vt-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
                 <h4 class="vt-name">
                     <?php
                     if (!empty($supporting_teachers[1])) {
@@ -725,17 +588,12 @@ $format_video_heading = static function ($heading) {
                     ?>
                 </h4>
                 <span class="vt-creds"
-                  >PhD · SOAS · Scholar &amp; storyteller</span
+                  ><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span
                 >
-                <p class="vt-bio">
-                  Matthew is a Sanskrit scholar and historian whose teaching
-                  delves into the history, philosophy and roots of yoga. Known
-                  for his magnificent storytelling, he makes ancient texts and
-                  traditions vivid and immediate for contemporary practitioners.
-                </p>
-                <a href="/faculty" class="vt-more">Read profile →</a>
+<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'vt-bio')); ?>
+<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'vt-more'); ?>
               </div>
-              <div class="vt-card">
+              <?php if (array_filter($training['visiting_faculty'])) : ?><div class="vt-card">
                 <div
                   class="vt-img"
                   style="
@@ -745,7 +603,7 @@ $format_video_heading = static function ($heading) {
                     justify-content: center;
                   "
                 >
-                  <span
+                  <?php if (!empty($training['visiting_faculty']['image']['url'])) : ?><img src="<?php echo esc_url($training['visiting_faculty']['image']['url']); ?>" alt="<?php echo esc_attr($training['visiting_faculty']['image']['alt']); ?>"><?php else : ?><span
                     style="
                       font-family: &quot;Playfair Display&quot;, serif;
                       font-style: italic;
@@ -754,18 +612,14 @@ $format_video_heading = static function ($heading) {
                       opacity: 0.7;
                     "
                     >✦</span
-                  >
+                  ><?php endif; ?>
                 </div>
-                <span class="vt-eyebrow">Guest Teachers</span>
-                <h4 class="vt-name">Visiting Faculty</h4>
-                <span class="vt-creds">Rotating senior teachers</span>
-                <p class="vt-bio">
-                  Each year we welcome one or two guest teachers to enrich the
-                  training — senior practitioners from across the UK and
-                  international yoga community, bringing fresh perspectives and
-                  lineage depth.
-                </p>
-              </div>
+                <span class="vt-eyebrow"><?php echo esc_html($training['visiting_faculty']['eyebrow']); ?></span>
+                <h4 class="vt-name"><?php echo esc_html($training['visiting_faculty']['heading']); ?></h4>
+                <span class="vt-creds"><?php echo esc_html($training['visiting_faculty']['credentials']); ?></span>
+                <p class="vt-bio"><?php echo $inline_rich($training['visiting_faculty']['body']); ?></p>
+<?php $render_training_link($training['visiting_faculty']['link'], 'vt-more'); ?>
+              </div><?php endif; ?>
             </div>
           </div>
         </div>
@@ -775,7 +629,7 @@ $format_video_heading = static function ($heading) {
       <div class="gallery-band" id="section-gallery">
         <div class="gallery-band-inner">
           <div class="s-div">
-            <h2>Shala <em style="color: var(--pink)">moments</em></h2>
+            <h2><?php echo $pink_heading($training['gallery_heading']); ?></h2>
           </div>
           <div class="gallery-grid">
             <div class="g-cell g-a" onclick="openLightbox(0)">
@@ -819,10 +673,9 @@ $format_video_heading = static function ($heading) {
                 <?php endif; ?>
             </div>
           </div>
-          <div style="text-align: center; margin-top: 32px">
-            
-              href="/gallery"
-              style="
+          <?php if (!empty($training['gallery_link']['url']) && !empty($training['gallery_link']['title'])) : ?>
+            <div style="text-align: center; margin-top: 32px">
+              <?php $render_training_link($training['gallery_link'], '', '
                 font-family: &quot;Jost&quot;, sans-serif;
                 font-size: 11px;
                 font-weight: 400;
@@ -832,10 +685,9 @@ $format_video_heading = static function ($heading) {
                 text-decoration: none;
                 border-bottom: 1px solid var(--orange);
                 padding-bottom: 3px;
-              "
-              >More Pictures →</a
-            >
-          </div>
+              '); ?>
+            </div>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -858,487 +710,49 @@ $format_video_heading = static function ($heading) {
           <div class="curriculum-dates-grid">
             <div class="cd-col cd-curriculum" id="section-curriculum">
               <div class="s-div">
-                <h2>Course <em style="color: var(--pink)">details</em></h2>
+                <h2><?php echo $pink_heading($training['course_details_heading']); ?></h2>
               </div>
               <div class="curriculum">
-                <div class="acc-item">
-                  <button class="acc-trigger open" onclick="toggleAcc(this)">
-                    Techniques, Training &amp; Practice<span
-                      class="acc-icon"
-                    ></span>
-                  </button>
-                  <div class="acc-body open">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Asana — Ashtanga primary series as a framework, with
-                          Vinyasa and flow sequencing
-                        </li>
-                        <li>
-                          Hands-on adjustments and detailed alignment principles
-                        </li>
-                        <li>Pranayama, meditation and chanting</li>
-                        <li>Kriya and advanced breathwork techniques</li>
-                        <li>Yoga Nidra and relaxation techniques</li>
-                        <li>Metta meditation and qi gong</li>
-                        <li>Sacred sound and ceremony</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Anatomy &amp; Physiology<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Functional anatomy applied to yoga — the major systems
-                          of the body, movement patterns and healthy joint
-                          principles
-                        </li>
-                        <li>
-                          Benefits and contraindications for key postures,
-                          breathwork and meditation practices
-                        </li>
-                        <li>Trauma-informed awareness in teaching</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Yoga Philosophy, History &amp; Ethics<span
-                      class="acc-icon"
-                    ></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>History and philosophical roots of yoga</li>
-                        <li>Yamas, Niyamas and the ethics of teaching</li>
-                        <li>
-                          Yogic precepts and how they translate into
-                          contemporary practice
-                        </li>
-                        <li>
-                          Living the practice — what it means to be a student
-                          and a teacher of yoga today
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Teaching Methodology<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Class design and sequencing — led, all-levels Vinyasa
-                          and other styles
-                        </li>
-                        <li>
-                          Voice, presence and finding your authentic teaching
-                          style
-                        </li>
-                        <li>
-                          Teaching environments, cueing language and observation
-                        </li>
-                        <li>
-                          Ethics, boundaries and the teacher-student
-                          relationship
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Practicum &amp; Assessment<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Regular teaching practicums with constructive faculty
-                          and peer feedback
-                        </li>
-                        <li>
-                          One-to-one mentoring session with a senior faculty
-                          member
-                        </li>
-                        <li>
-                          Written coursework and a final practical teaching
-                          assessment
-                        </li>
-                        <li>Personal practice log and reflective journal</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Course Aims<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          To provide a thorough, non-dogmatic foundation in the
-                          vast subject of yoga
-                        </li>
-                        <li>
-                          To meet and exceed Yoga Alliance RYS 200 standards at
-                          every stage
-                        </li>
-                        <li>
-                          To support each student in finding their own authentic
-                          voice as a teacher
-                        </li>
-                        <li>
-                          To foster a supportive kula where trainees can
-                          practise, reflect and grow together
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Methods of Learning<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Led by Gingi Lee and Charli Van Ness, with lectures
-                          from senior guest faculty
-                        </li>
-                        <li>
-                          Seven 3-day weekends in-studio, with livestream and
-                          on-demand modules between
-                        </li>
-                        <li>
-                          Partner and group practical exercises with
-                          constructive feedback
-                        </li>
-                        <li>
-                          Home study, reading and a reflective homework journal
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    What is Required<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>Attendance at all training weekends</li>
-                        <li>
-                          Completion of all written coursework and assessments
-                        </li>
-                        <li>
-                          Homework journal, personal practice log, set reading
-                          and practicum preparation
-                        </li>
-                        <li>
-                          Attendance at a minimum of four yoga classes per month
-                          outside of training
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Yoga Alliance Accreditation<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          A Yoga Alliance registered 200-hour training (RYS
-                          200), enabling graduates to register as RYT 200
-                          teachers
-                        </li>
-                        <li>
-                          All Yoga Alliance educational categories addressed in
-                          full
-                        </li>
-                        <li>
-                          Certificates issued once all coursework has been
-                          completed
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="useful-info">
-                <span class="useful-info-heading">Useful information</span>
-                <ul class="useful-info-list">
-                  <li><a href="/faq">Frequently Asked Questions →</a></li>
-                  <li>
-                    <a href="/terms-and-conditions">Terms &amp; Conditions →</a>
-                  </li>
-                  <li>
-                    <a href="/bursaries">Bursaries &amp; Scholarships →</a>
-                  </li>
-                  <li><a href="/contact">Contact us →</a></li>
-                </ul>
+<?php foreach ($training['course_detail_accordions'] as $index => $panel) : ?>
+<div class="acc-item"><button class="acc-trigger<?php echo $index === 0 ? ' open' : ''; ?>" onclick="toggleAcc(this)"><?php echo esc_html($panel['accordion_title']); ?><span class="acc-icon"></span></button><div class="acc-body<?php echo $index === 0 ? ' open' : ''; ?>"><div class="acc-inner"><?php
+                    $items = array_filter(array_map('trim', preg_split('/\R/u', (string) $panel['accordion_content'])));
+                    ?>
+                    <?php if ($items) : ?>
+                        <ul>
+                            <?php foreach ($items as $item) : ?>
+                                <li><?php echo esc_html($item); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?></div></div></div>
+<?php endforeach; ?>
+</div>
+<div class="useful-info">
+                <span class="useful-info-heading"><?php echo esc_html($training['useful_information_heading']); ?></span>
+                <ul class="useful-info-list"><?php foreach ($training['course_detail_links'] as $resource) : ?>
+<li><?php $render_training_link($resource['detail_link']); ?></li>
+<?php endforeach; ?></ul>
               </div>
             </div>
 
             <div class="cd-col cd-dates" id="section-dates">
               <div class="s-div">
-                <h2>Course dates <em>&amp; schedule</em></h2>
+                <h2><?php echo theshala_highlight_text($training['course_schedule_heading']); ?></h2>
               </div>
               <div class="schedule">
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">12</span
-                    ><span class="sched-dow">Saturday · Sep 2026</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 1
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 12 – Mon 14 Sep · Course orientation, personal
-                      practice foundations &amp; introduction to pranayama
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">10</span
-                    ><span class="sched-dow">Saturday · Oct 2026</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 2
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 10 – Mon 12 Oct · Ashtanga primary series, hands-on
-                      adjustments &amp; teaching methodology begins
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">17</span
-                    ><span class="sched-dow">Saturday · Oct 2026</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Livestream 1
-                      <span class="sched-time-inline">8.30 – 11.30am</span>
-                      <span class="sched-type-pill pill-live"
-                        >Livestream</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Anatomy &amp; physiology — session one
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">14</span
-                    ><span class="sched-dow">Saturday · Nov 2026</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 3
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 14 – Mon 16 Nov · Yoga philosophy &amp; history ·
-                      Yamas &amp; Niyamas · voice &amp; presence
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">12</span
-                    ><span class="sched-dow">Saturday · Dec 2026</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 4
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 12 – Mon 14 Dec · Vinyasa sequencing, class design
-                      &amp; sacred sound
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">9</span
-                    ><span class="sched-dow">Saturday · Jan 2027</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 5
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 9 – Mon 11 Jan · Pranayama &amp; meditation deepening
-                      · Yoga Nidra
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">6</span
-                    ><span class="sched-dow">Saturday · Feb 2027</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 6
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 6 – Mon 8 Feb · Teaching practicals, assessment
-                      preparation &amp; ethics of teaching
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">20</span
-                    ><span class="sched-dow">Saturday · Feb 2027</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Livestream 2
-                      <span class="sched-time-inline">8.30 – 11.30am</span>
-                      <span class="sched-type-pill pill-live"
-                        >Livestream</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Anatomy &amp; physiology — session two
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">13</span
-                    ><span class="sched-dow">Saturday · Mar 2027</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Module 7
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Sat 13 – Mon 15 Mar · Final practical teaching assessments
-                      &amp; course reflection
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day">
-                  <div class="sched-left">
-                    <span class="sched-date">Apr</span
-                    ><span class="sched-dow">Flexible · 2027</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >One-to-one Mentoring
-                      <span class="sched-type-pill pill-studio"
-                        >Studio or Online</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Scheduled individually with a senior faculty member during
-                      the course
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sched-day" style="border-bottom: none">
-                  <div class="sched-left">
-                    <span class="sched-date">3</span
-                    ><span class="sched-dow">Monday · May 2027</span>
-                  </div>
-                  <div class="sched-right">
-                    <span class="sched-label"
-                      >Graduation Day
-                      <span class="sched-time-inline">10am – 6pm</span>
-                      <span class="sched-type-pill pill-studio"
-                        >In Studio</span
-                      ></span
-                    >
-                    <div class="sched-detail">
-                      Yoga Alliance certificate ceremony &amp; community
-                      celebration
-                    </div>
-                  </div>
-                </div>
-              </div>
+<?php foreach ($schedule_rows as $index => $row) : ?>
+<div class="sched-day"<?php if ($index === count($schedule_rows) - 1) : ?> style="border-bottom: none"<?php endif; ?>><div class="sched-left"><span class="sched-date"><?php echo esc_html($row['day_number']); ?></span><span class="sched-dow"><?php echo esc_html($row['date_context']); ?></span></div>
+<div class="sched-right"><span class="sched-label"><?php echo esc_html($row['schedule_label']); ?><?php if (!empty($row['schedule_time'])) : ?> <span class="sched-time-inline"><?php echo esc_html($row['schedule_time']); ?></span><?php endif; ?><?php if (!empty($row['delivery_type'])) : ?> <span class="sched-type-pill<?php echo stripos($row['delivery_type'], 'studio') !== false ? ' pill-studio' : (stripos($row['delivery_type'], 'livestream') !== false ? ' pill-live' : ''); ?>"><?php echo esc_html($row['delivery_type']); ?></span><?php endif; ?></span>
+<div class="sched-detail"><?php echo esc_html($row['schedule_description']); ?></div></div></div>
+<?php endforeach; ?>
+</div>
 
               <div class="future-dates">
-                <span class="future-dates-eyebrow">Future cohorts</span>
-                <h3 class="future-dates-heading">
-                  This course will run <em>again</em>
-                </h3>
-                <p class="future-dates-note">
-                  Can't make the dates? This training runs annually.
-                </p>
+                <span class="future-dates-eyebrow"><?php echo esc_html($training['future_cohort_eyebrow']); ?></span>
+                <h3 class="future-dates-heading"><?php echo theshala_highlight_text($training['future_cohort_heading']); ?></h3>
+                <p class="future-dates-note"><?php echo $inline_rich($training['future_cohort_intro']); ?></p>
                 <div class="future-run">
-                  <span class="future-run-dates">Sep 2027 – May 2028</span>
-                  <span class="future-run-label">Next cohort</span>
+                  <span class="future-run-dates"><?php echo esc_html($training['future_cohort_date']); ?></span>
+                  <span class="future-run-label"><?php echo esc_html($training['future_cohort_detail_label']); ?></span>
                 </div>
               </div>
             </div>
@@ -1346,99 +760,34 @@ $format_video_heading = static function ($heading) {
         </div>
       </div>
 
+<?php if ($open_day_dates || $training['open_day']['heading'] || $training['open_day']['body'] || !empty($training['open_day']['booking_link']['url'])) : ?>
       <!-- OPEN DAYS -->
       <div class="lower-wrap" id="open-days">
         <div class="openday-block">
           <div class="openday-text">
-            <h2 class="openday-heading">Join us at an <em>Open Day</em></h2>
-            <p class="openday-copy">
-              Before you apply, we warmly invite you to come and spend time with
-              us at one of our twice-yearly Open Days — held every March and
-              June at our West Norwood studio. You'll meet Gingi, Charli and the
-              wider faculty, hear more about the course in person, experience a
-              short practice, and have all your questions answered by current
-              students and teachers.
-            </p>
-            <p class="openday-copy">
-              Open Days are also open to anyone simply curious about deepening
-              their practice — no commitment to apply required.
-            </p>
-            <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUQzQzSDBISUlFV0JCSVRTVFAzQUkyVVBSTS4u" class="openday-cta">Book an Open Day place →</a>
-            <span class="openday-dates"
-              >Next dates: Friday 5 March 2027 · Friday 18 June 2027</span
-            >
+            <h2 class="openday-heading"><?php echo theshala_highlight_text($training['open_day']['heading']); ?></h2>
+            <?php echo wp_kses_post($faculty_bio($training['open_day']['body'], 'openday-copy')); ?>
+
+            <?php $render_training_link($training['open_day']['booking_link'], 'openday-cta'); ?>
+            <?php if ($open_day_dates) : ?>
+                <span class="openday-dates"><?php echo esc_html($training['open_day']['dates_label']); ?> <?php echo esc_html(implode(' · ', $open_day_dates)); ?></span>
+            <?php endif; ?>
           </div>
         </div>
       </div>
 
+<?php endif; ?>
       <!-- HOW TO APPLY -->
       <div class="lower-wrap">
         <div class="s-div">
-          <h2>How to <em>apply</em></h2>
+          <h2><?php echo theshala_highlight_text($training['application_heading']); ?></h2>
         </div>
         <div class="apply-steps">
-          <div class="apply-step">
-            <div class="apply-step-num">1</div>
-            <div>
-              <span class="apply-step-title"
-                >Attend an Open Day or book a call</span
-              >
-              <div class="apply-step-text">
-                We highly recommend attending one of our Open Days before
-                applying. Alternatively, email
-                <a href="mailto:teachertraining@theshala.co.uk"
-                  >teachertraining@theshala.co.uk</a
-                >
-                to request a call with our Teacher Training Manager.
-              </div>
-            </div>
-          </div>
-          <div class="apply-step">
-            <div class="apply-step-num">2</div>
-            <div>
-              <span class="apply-step-title">Submit your application</span>
-              <div class="apply-step-text">
-                Complete the full application form and pay the £25
-                non-refundable application fee. We aim to respond within 7 days.
-                Early applications are strongly recommended — the course is
-                usually oversubscribed.
-              </div>
-            </div>
-          </div>
-          <div class="apply-step">
-            <div class="apply-step-num">3</div>
-            <div>
-              <span class="apply-step-title"
-                >Pay your deposit to confirm your place</span
-              >
-              <div class="apply-step-text">
-                On acceptance, pay the £825 non-refundable deposit to secure
-                your place. The balance of £2,400 is taken in three monthly
-                instalments of £800 from that date.
-              </div>
-            </div>
-          </div>
-          <div class="apply-step">
-            <div class="apply-step-num">4</div>
-            <div>
-              <span class="apply-step-title">Any questions?</span>
-              <div class="apply-step-text">
-                Email
-                <a href="mailto:teachertraining@theshala.co.uk"
-                  >teachertraining@theshala.co.uk</a
-                >
-                with any specific questions or learning requirements. We are
-                always happy to chat.
-              </div>
-            </div>
-          </div>
-        </div>
-        <a
-          href="https://momence.com/dashboard/intake-form/0V7L53P98l"
-          target="_blank"
-          class="apply-btn"
-          >Apply →</a
-        >
+<?php foreach ($training['application_steps'] as $index => $step) : ?>
+<div class="apply-step"><div class="apply-step-num"><?php echo (int) $index + 1; ?></div> <div><span class="apply-step-title"><?php echo esc_html($step['step_title']); ?></span> <div class="apply-step-text"><?php echo $inline_rich($step['step_content']); ?></div></div></div>
+<?php endforeach; ?>
+</div>
+        <?php $render_application_link('final_label', 'apply-btn'); ?>
       </div>
 
       <!-- RELATED COURSES -->
@@ -1455,10 +804,7 @@ $format_video_heading = static function ($heading) {
                   letter-spacing: 0;
                   text-transform: none;
                 "
-              >
-                You might also
-                <em style="color: var(--pink); font-style: italic">like</em>
-              </h2>
+              ><?php echo $pink_heading($training['suggested_courses_heading']); ?></h2>
             </div>
             <div class="related-arrows">
               <button class="related-arrow" onclick="shiftRelated(-1)">
@@ -1614,21 +960,11 @@ $format_video_heading = static function ($heading) {
           <div class="interest-inner">
 
               <div class="interest-copy">
-                  <h2 class="interest-heading">
-                      Interested in the <em>200-hour?</em>
-                  </h2>
+                  <h2 class="interest-heading"><?php echo theshala_highlight_text($training['interest_form_copy']['heading']); ?></h2>
 
-                  <p class="interest-body">
-                      Not ready to apply yet — or want to hear about future cohorts?
-                      Register your interest and we'll be in touch with everything you
-                      need to know, including Open Day dates and when the next intake
-                      opens.
-                  </p>
+                  <p class="interest-body"><?php echo $inline_rich($training['interest_form_copy']['intro']); ?></p>
 
-                  <p class="interest-reassure">
-                      No commitment required · No spam, ever · Priority notification of
-                      new intakes
-                  </p>
+                  <p class="interest-reassure"><?php echo esc_html($training['interest_form_copy']['note']); ?></p>
               </div>
 
               <div class="interest-form">
@@ -1650,7 +986,7 @@ $format_video_heading = static function ($heading) {
                           Shala School news. Unsubscribe at any time.
                       </p> -->
                   </div>
-                  
+
               </div>
 
           </div>

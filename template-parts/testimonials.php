@@ -33,7 +33,7 @@ $cards = array_filter(array_map($clean, $args['cards'] ?? []), static function (
 if (!empty($args['feature_first']) && $cards) {
     $featured = array_shift($cards);
 }
-if ($featured['quote'] === '' && !$cards) {
+if ($featured['quote'] === '' && !$cards && empty($args['has_media'])) {
     return;
 }
 
@@ -56,7 +56,7 @@ $heading_class = $home || $faculty || $retreat ? 'testi-section' : 'testimonials
         <?php if ($course) : ?>
             <h2 class="jump-anchor">What Our Students Say</h2>
         <?php endif; ?>
-        <?php if ($heading !== '') : ?>
+        <?php if ($heading !== '' || (!empty($args['intro_rich']) && !empty($args['intro']))) : ?>
             <?php if ($home || $faculty) : ?>
                 <div class="section-header-row<?php echo $faculty ? ' reveal' : ''; ?>">
                     <div>
@@ -71,8 +71,16 @@ $heading_class = $home || $faculty || $retreat ? 'testi-section' : 'testimonials
                 <h2 class="testi-feat-h2"><?php echo wp_kses_post($heading); ?></h2>
             <?php else : ?>
                 <div class="s-div">
-                    <h2><?php echo wp_kses_post($heading); ?></h2>
-                    <?php if (!empty($args['intro'])) : ?>
+                    <?php if ($heading !== '') : ?>
+                        <h2><?php echo wp_kses_post($heading); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($args['intro']) && !empty($args['intro_rich'])) : ?>
+                        <?php if (preg_match('~<(?:p|ul|ol|blockquote|div|h[1-6])\b~i', $args['intro'])) : ?>
+                            <div class="shared-testimonials__video-intro"><?php echo wp_kses_post($args['intro']); ?></div>
+                        <?php else : ?>
+                            <p class="shared-testimonials__video-intro"><?php echo wp_kses_post($args['intro']); ?></p>
+                        <?php endif; ?>
+                    <?php elseif (!empty($args['intro'])) : ?>
                         <p class="shared-testimonials__video-intro"><?php echo esc_html($args['intro']); ?></p>
                     <?php endif; ?>
                 </div>
