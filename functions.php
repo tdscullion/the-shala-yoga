@@ -605,3 +605,39 @@ function theshala_enqueue_shared_testimonials()
     );
 }
 add_action('wp_enqueue_scripts', 'theshala_enqueue_shared_testimonials');
+
+function theshala_200_hour_editorial_html($value, $key) {
+    $value = (string) $value;
+    if (preg_match('~</?[a-z][^>]*>~i', $value)) {
+        return wp_kses_post($value);
+    }
+
+    if ($key === 'field_shala200_64') {
+        $lines = array_filter(array_map('trim', preg_split('/\R/u', $value)), 'strlen');
+        return $lines ? '<ul><li>' . implode('</li><li>', array_map('esc_html', $lines)) . '</li></ul>' : '';
+    }
+
+    $value = esc_html($value);
+    if ($key === 'field_shala200_parity_15') {
+        return str_replace(
+            'Learn more about Shala School bursaries →',
+            '<a href="/bursaries">Learn more about Shala School bursaries →</a>',
+            $value
+        );
+    }
+
+    return strtr($value, [
+        'bank transfer (BACS)' => '<strong>bank transfer (BACS)</strong>',
+        'Learn more →' => '<a href="/bursaries">Learn more →</a>',
+    ]);
+}
+
+// Give existing plain-text values editable links and lists without writing to post meta.
+foreach (['field_shala200_parity_15', 'field_shala200_2b', 'field_shala200_64'] as $field_key) {
+    add_filter('acf/prepare_field/key=' . $field_key, static function ($field) {
+        if (is_admin() && !empty($field['value'])) {
+            $field['value'] = theshala_200_hour_editorial_html($field['value'], $field['key']);
+        }
+        return $field;
+    });
+}

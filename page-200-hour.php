@@ -27,7 +27,7 @@ $load_training_value = static function ($current, $default, $use_fallback) use (
 };
 
 $keep_editor_markup = static function ($formatted, $value, $post_id, $field) {
-    if ($field['type'] === 'wysiwyg' && strpos($field['key'], 'field_shala200_') === 0) {
+    if ($field['type'] === 'wysiwyg' && (strpos($field['key'], 'field_shala200_') === 0 || $field['key'] === 'field_6a30069e30391')) {
         return (string) $value;
     }
     return $formatted;
@@ -38,6 +38,7 @@ foreach ($training_defaults as $name => $default) {
     $use_fallback = !$training_seeded && !metadata_exists('post', $training_page_id, '_' . $name);
     $training[$name] = $load_training_value(get_field($name), $default, $use_fallback);
 }
+$hero_subtitle = get_field('hero_subtitle');
 remove_filter('acf/pre_format_value', $keep_editor_markup, 10);
 
 $inline_rich = static function ($html) {
@@ -80,15 +81,7 @@ $overview_parts = preg_split('~(?<=</p>)~i', $overview_copy, -1, PREG_SPLIT_NO_E
 $overview_first = implode('', array_slice($overview_parts, 0, 2));
 $overview_remaining = implode('', array_slice($overview_parts, 2));
 
-$schedule_rows = [];
-foreach ($training['schedule_items'] as $row) {
-    $date = !empty($row['schedule_date'])
-        ? DateTimeImmutable::createFromFormat('!Ymd', $row['schedule_date'], wp_timezone())
-        : false;
-    $row['day_number'] = $date ? $date->format('j') : '';
-    $row['date_context'] = $date ? $date->format('l · M Y') : '';
-    $schedule_rows[] = $row;
-}
+$schedule_rows = $training['schedule_items'];
 $flexible = $training['flexible_schedule'];
 if (!empty($flexible['label'])) {
     array_splice($schedule_rows, max(0, (int) $flexible['after_rows']), 0, [[
@@ -104,7 +97,6 @@ $open_day_dates = array_values(array_filter(array_column($training['open_day']['
 $faculty_copy = array_column($training['faculty_editorial_overrides'], null, 'faculty');
 
 $hero_title = get_field('hero_title');
-$hero_subtitle = get_field('hero_subtitle');
 $hero_button_1_text = get_field('hero_button_1_text');
 $hero_button_1_link = get_field('hero_button_1_link');
 $hero_button_2_text = get_field('hero_button_2_text');
@@ -188,9 +180,9 @@ $format_video_heading = static function ($heading) {
               <?php echo theshala_highlight_text($hero_title); ?>
             </h1>
 
-            <p class="hero-standard-sub">
-             <?php echo esc_html($hero_subtitle); ?>
-            </p>
+            <div class="hero-standard-sub programme-rich-copy">
+              <?php echo $inline_rich($hero_subtitle); ?>
+            </div>
 
             <div class="hero-standard-btns">
               <?php if ($hero_button_1_text && $hero_button_1_link) : ?>
@@ -301,7 +293,9 @@ $format_video_heading = static function ($heading) {
             <p class="intro-note" style="font-style: normal; margin-bottom: 12px"><?php echo $inline_rich($training['overview_practical_note']); ?></p>
           <?php endif; ?>
           <?php if ($training['inclusivity_note']) : ?>
-            <p class="intro-note" style="font-style: normal; margin-bottom: 48px"><?php echo $inline_rich($training['inclusivity_note']); ?></p>
+            <div class="intro-note programme-rich-copy inclusivity-note" style="font-style: normal; margin-bottom: 48px"><?php echo $inline_rich(
+                theshala_200_hour_editorial_html($training['inclusivity_note'], 'field_shala200_parity_15')
+            ); ?></div>
           <?php endif; ?>
 
         </div>
@@ -335,7 +329,7 @@ $format_video_heading = static function ($heading) {
               <span class="bc-dates-label"><?php echo esc_html($training['schedule_summary']['heading']); ?></span>
               <div class="bc-module-list">
                 <?php foreach ($training['course_dates'] as $row) : ?>
-                  <div class="bc-module-row<?php echo strcasecmp($row['label'], 'Graduation') === 0 ? ' bc-module-row--grad' : ''; ?>"><span class="bc-mod-label"><?php echo esc_html($row['label']); ?></span><span class="bc-mod-date"><?php echo esc_html($row['date']); ?><?php if ($row['time']) : ?> · <?php echo esc_html($row['time']); ?><?php endif; ?><?php if ($row['delivery_type']) : ?> · <?php echo esc_html($row['delivery_type']); ?><?php endif; ?></span></div>
+                  <div class="bc-module-row<?php echo strcasecmp($row['label'], 'Graduation') === 0 ? ' bc-module-row--grad' : ''; ?>"><span class="bc-mod-label"><?php echo esc_html($row['label']); ?></span><span class="bc-mod-date"><?php get_template_part('template-parts/programme-date', null, ['date' => $row['date']]); ?><?php if ($row['time']) : ?> · <?php echo esc_html($row['time']); ?><?php endif; ?><?php if ($row['delivery_type']) : ?> · <?php echo esc_html($row['delivery_type']); ?><?php endif; ?></span></div>
                 <?php endforeach; ?>
 </div>
 <a href="#section-dates" class="bc-full-schedule"><?php echo esc_html($training['schedule_summary']['full_schedule_label']); ?></a>
@@ -354,7 +348,7 @@ $format_video_heading = static function ($heading) {
               <hr class="bc-sep" />
               <span class="bc-dates-label"><?php echo esc_html($training['good_to_know_heading']); ?></span>
               <ul class="bc-notes"><?php foreach ($training['good_to_know'] as $notice) : ?>
-<li><?php echo $inline_rich($notice['list_item']); ?></li>
+<li class="programme-rich-copy"><?php echo $inline_rich(theshala_200_hour_editorial_html($notice['list_item'], 'field_shala200_2b')); ?></li>
 <?php endforeach; ?></ul>
 <?php if ($training['future_cohort_date'] || $training['future_cohort_sidebar_heading'] || $training['future_cohort_sidebar_year']) : ?>
               <div class="bc-future-cohorts">
@@ -371,7 +365,7 @@ $format_video_heading = static function ($heading) {
                 <?php if ($open_day_dates) : ?>
                     <span class="bc-od-date"><?php echo esc_html($open_day_dates[0]); ?></span>
                 <?php endif; ?>
-                <p class="bc-od-copy"><?php echo $inline_rich($training['open_day']['sidebar_intro']); ?></p>
+                <div class="bc-od-copy programme-rich-copy"><?php echo $inline_rich($training['open_day']['sidebar_intro']); ?></div>
                 <a href="#open-days" class="bc-od-cta"><?php echo esc_html($training['open_day']['sidebar_cta_label']); ?></a>
               </div>
 <?php endif; ?>
@@ -390,7 +384,7 @@ $format_video_heading = static function ($heading) {
         </div>
         <div class="aims-grid">
           <?php foreach ($training['course_outcomes'] as $outcome) : ?>
-<div class="aim-item"><p class="aim-text"><?php echo esc_html($outcome['outcome_text']); ?></p></div>
+<div class="aim-item"><div class="aim-text programme-rich-copy"><?php echo $inline_rich($outcome['outcome_text']); ?></div></div>
 <?php endforeach; ?>
         </div>
       </div>
@@ -450,72 +444,31 @@ $format_video_heading = static function ($heading) {
             <span class="s-div-rule"></span>
           </div>
           <div class="teachers-row">
-            <div class="teacher-compact">
+            <?php
+            $faculty_card_tags = wp_kses_allowed_html('post');
+            unset($faculty_card_tags['a']);
+            foreach ([0, 1] as $index) :
+                $teacher = $main_teachers[$index] ?? null;
+                $teacher_url = $teacher ? get_permalink($teacher) : '';
+                $card_tag = $teacher_url ? 'a' : 'div';
+                $teacher_copy = $faculty_copy[$teacher->ID ?? 0] ?? [];
+                $card_image = $teacher ? get_field('main_image', $teacher->ID) : null;
+                $name = $teacher ? (get_field('display_name', $teacher->ID) ?: get_the_title($teacher)) : '';
+                $cta = $teacher_copy['profile_link']['title'] ?? '';
+            ?>
+            <<?php echo $card_tag; ?> class="teacher-compact"<?php if ($teacher_url) : ?> href="<?php echo esc_url($teacher_url); ?>" aria-labelledby="lead-teacher-<?php echo (int) $index; ?>"<?php endif; ?>>
               <div class="tc-img">
-                <?php
-                if (!empty($main_teachers[0])) :
-                    $teacher = $main_teachers[0];
-                    $card_image = get_field('main_image', $teacher->ID);
-
-                    if ($card_image) :
-                ?>
-                    <img
-                        src="<?php echo esc_url($card_image['url']); ?>"
-                        alt="<?php echo esc_attr($card_image['alt']); ?>"
-                    />
-                <?php
-                    endif;
-                endif;
-                ?>
+                <?php if ($card_image) : ?>
+                  <img src="<?php echo esc_url($card_image['url']); ?>" alt="<?php echo esc_attr($card_image['alt']); ?>">
+                <?php endif; ?>
               </div>
-              <?php $teacher_copy = $faculty_copy[(int) ($main_teachers[0]->ID ?? 0)] ?? []; ?><span class="tc-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
-              <h3 class="tc-name">
-                <?php
-                if (!empty($main_teachers[0])) {
-                    echo theshala_highlight_text(
-                        get_field('display_name', $main_teachers[0]->ID)
-                    );
-                }
-                ?>
-            </h3>
+              <span class="tc-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
+              <h3 class="tc-name" id="lead-teacher-<?php echo (int) $index; ?>"><?php echo theshala_highlight_text($name); ?></h3>
               <span class="tc-creds"><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span>
-<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'tc-bio')); ?>
-<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'tc-more'); ?>
-            </div>
-            <div class="teacher-compact">
-              <div class="tc-img">
-                  <?php
-                if (!empty($main_teachers[1])) :
-                    $teacher = $main_teachers[1];
-                    $card_image = get_field('main_image', $teacher->ID);
-
-                    if ($card_image) :
-                ?>
-                    <img
-                        src="<?php echo esc_url($card_image['url']); ?>"
-                        alt="<?php echo esc_attr($card_image['alt']); ?>"
-                    />
-                <?php
-                    endif;
-                endif;
-                ?>
-              </div>
-              <?php $teacher_copy = $faculty_copy[(int) ($main_teachers[1]->ID ?? 0)] ?? []; ?><span class="tc-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
-                <h3 class="tc-name">
-                <?php
-                if (!empty($main_teachers[1])) {
-                    echo theshala_highlight_text(
-                        get_field('display_name', $main_teachers[1]->ID)
-                    );
-                }
-                ?>
-            </h3>  
-              <span class="tc-creds"
-                ><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span
-              >
-<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'tc-bio')); ?>
-<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'tc-more'); ?>
-            </div>
+              <?php echo wp_kses($faculty_bio($teacher_copy['biography'] ?? '', 'tc-bio'), $faculty_card_tags); ?>
+              <?php if ($teacher_url && $cta) : ?><span class="tc-more"><?php echo esc_html($cta); ?></span><?php endif; ?>
+            </<?php echo $card_tag; ?>>
+            <?php endforeach; ?>
           </div>
           <div class="faculty-divider">
             <span class="faculty-divider-eyebrow" style="text-align: left"
@@ -527,73 +480,30 @@ $format_video_heading = static function ($heading) {
               style="text-align: left; margin-left: 0"
             ><?php echo $inline_rich($training['faculty_intro']); ?></p>
             <div class="visiting-row">
-              <div class="vt-card">
+              <?php foreach ([0, 1] as $index) :
+                  $teacher = $supporting_teachers[$index] ?? null;
+                  $teacher_url = $teacher ? get_permalink($teacher) : '';
+                  $card_tag = $teacher_url ? 'a' : 'div';
+                  $teacher_copy = $faculty_copy[$teacher->ID ?? 0] ?? [];
+                  $card_image = $teacher ? get_field('card_image', $teacher->ID) : null;
+                  $name = $teacher ? (get_field('display_name', $teacher->ID) ?: get_the_title($teacher)) : '';
+                  $cta = $teacher_copy['profile_link']['title'] ?? '';
+              ?>
+              <<?php echo $card_tag; ?> class="vt-card"<?php if ($teacher_url) : ?> href="<?php echo esc_url($teacher_url); ?>" aria-labelledby="supporting-teacher-<?php echo (int) $index; ?>"<?php endif; ?>>
                 <div class="vt-img">
-                  <?php
-                  if (!empty($supporting_teachers[0])) :
-                      $teacher = $supporting_teachers[0];
-                      $card_image = get_field('card_image', $teacher->ID);
-
-                      if ($card_image) :
-                  ?>
-                      <img
-                          src="<?php echo esc_url($card_image['url']); ?>"
-                          alt="<?php echo esc_attr($card_image['alt']); ?>"
-                      />
-                  <?php
-                      endif;
-                  endif;
-                  ?>
+                  <?php if ($card_image) : ?>
+                    <img src="<?php echo esc_url($card_image['url']); ?>" alt="<?php echo esc_attr($card_image['alt']); ?>">
+                  <?php endif; ?>
                 </div>
-                <?php $teacher_copy = $faculty_copy[(int) ($supporting_teachers[0]->ID ?? 0)] ?? []; ?><span class="vt-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
-                <h4 class="vt-name">
-                    <?php
-                    if (!empty($supporting_teachers[0])) {
-                        echo theshala_highlight_text(
-                            get_field('display_name', $supporting_teachers[0]->ID)
-                        );
-                    }
-                    ?>
-                </h4>
+                <span class="vt-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
+                <h4 class="vt-name" id="supporting-teacher-<?php echo (int) $index; ?>"><?php echo theshala_highlight_text($name); ?></h4>
                 <span class="vt-creds"><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span>
-<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'vt-bio')); ?>
-<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'vt-more'); ?>
-              </div>
-              <div class="vt-card">
-                <div class="vt-img">
-                  <?php
-                  if (!empty($supporting_teachers[1])) :
-                      $teacher = $supporting_teachers[1];
-                      $card_image = get_field('card_image', $teacher->ID);
-
-                      if ($card_image) :
-                  ?>
-                      <img
-                          src="<?php echo esc_url($card_image['url']); ?>"
-                          alt="<?php echo esc_attr($card_image['alt']); ?>"
-                      />
-                  <?php
-                      endif;
-                  endif;
-                  ?>
-                </div>
-                <?php $teacher_copy = $faculty_copy[(int) ($supporting_teachers[1]->ID ?? 0)] ?? []; ?><span class="vt-eyebrow"><?php echo esc_html($teacher_copy['role_label'] ?? ''); ?></span>
-                <h4 class="vt-name">
-                    <?php
-                    if (!empty($supporting_teachers[1])) {
-                        echo theshala_highlight_text(
-                            get_field('display_name', $supporting_teachers[1]->ID)
-                        );
-                    }
-                    ?>
-                </h4>
-                <span class="vt-creds"
-                  ><?php echo esc_html($teacher_copy['credentials'] ?? ''); ?></span
-                >
-<?php echo wp_kses_post($faculty_bio($teacher_copy['biography'] ?? '', 'vt-bio')); ?>
-<?php $render_training_link($teacher_copy['profile_link'] ?? [], 'vt-more'); ?>
-              </div>
-              <?php if (array_filter($training['visiting_faculty'])) : ?><div class="vt-card">
+                <?php echo wp_kses($faculty_bio($teacher_copy['biography'] ?? '', 'vt-bio'), $faculty_card_tags); ?>
+                <?php if ($teacher_url && $cta) : ?><span class="vt-more"><?php echo esc_html($cta); ?></span><?php endif; ?>
+              </<?php echo $card_tag; ?>>
+              <?php endforeach; ?>
+              <?php if (array_filter($training['visiting_faculty'])) : ?>
+              <a class="vt-card" href="<?php echo esc_url(home_url('/faculty/')); ?>" aria-labelledby="visiting-faculty-heading">
                 <div
                   class="vt-img"
                   style="
@@ -615,11 +525,11 @@ $format_video_heading = static function ($heading) {
                   ><?php endif; ?>
                 </div>
                 <span class="vt-eyebrow"><?php echo esc_html($training['visiting_faculty']['eyebrow']); ?></span>
-                <h4 class="vt-name"><?php echo esc_html($training['visiting_faculty']['heading']); ?></h4>
+                <h4 class="vt-name" id="visiting-faculty-heading"><?php echo esc_html($training['visiting_faculty']['heading'] ?: 'View Faculty'); ?></h4>
                 <span class="vt-creds"><?php echo esc_html($training['visiting_faculty']['credentials']); ?></span>
-                <p class="vt-bio"><?php echo $inline_rich($training['visiting_faculty']['body']); ?></p>
-<?php $render_training_link($training['visiting_faculty']['link'], 'vt-more'); ?>
-              </div><?php endif; ?>
+                <p class="vt-bio"><?php echo wp_kses($inline_rich($training['visiting_faculty']['body']), $faculty_card_tags); ?></p>
+                <span class="vt-more">View Faculty →</span>
+              </a><?php endif; ?>
             </div>
           </div>
         </div>
@@ -714,16 +624,7 @@ $format_video_heading = static function ($heading) {
               </div>
               <div class="curriculum">
 <?php foreach ($training['course_detail_accordions'] as $index => $panel) : ?>
-<div class="acc-item"><button class="acc-trigger<?php echo $index === 0 ? ' open' : ''; ?>" onclick="toggleAcc(this)"><?php echo esc_html($panel['accordion_title']); ?><span class="acc-icon"></span></button><div class="acc-body<?php echo $index === 0 ? ' open' : ''; ?>"><div class="acc-inner"><?php
-                    $items = array_filter(array_map('trim', preg_split('/\R/u', (string) $panel['accordion_content'])));
-                    ?>
-                    <?php if ($items) : ?>
-                        <ul>
-                            <?php foreach ($items as $item) : ?>
-                                <li><?php echo esc_html($item); ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    <?php endif; ?></div></div></div>
+<div class="acc-item"><button class="acc-trigger<?php echo $index === 0 ? ' open' : ''; ?>" onclick="toggleAcc(this)"><?php echo esc_html($panel['accordion_title']); ?><span class="acc-icon"></span></button><div class="acc-body<?php echo $index === 0 ? ' open' : ''; ?>"><div class="acc-inner"><?php echo theshala_200_hour_editorial_html($panel['accordion_content'], 'field_shala200_64'); ?></div></div></div>
 <?php endforeach; ?>
 </div>
 <div class="useful-info">
@@ -740,16 +641,24 @@ $format_video_heading = static function ($heading) {
               </div>
               <div class="schedule">
 <?php foreach ($schedule_rows as $index => $row) : ?>
-<div class="sched-day"<?php if ($index === count($schedule_rows) - 1) : ?> style="border-bottom: none"<?php endif; ?>><div class="sched-left"><span class="sched-date"><?php echo esc_html($row['day_number']); ?></span><span class="sched-dow"><?php echo esc_html($row['date_context']); ?></span></div>
+<div class="sched-day"<?php if ($index === count($schedule_rows) - 1) : ?> style="border-bottom: none"<?php endif; ?>>
+<div class="sched-left">
+    <?php if (isset($row['schedule_date'])) : ?>
+        <?php get_template_part('template-parts/programme-date', null, ['date' => $row['schedule_date']]); ?>
+    <?php else : ?>
+        <span class="sched-date"><?php echo esc_html($row['day_number'] ?? ''); ?></span>
+        <span class="sched-dow"><?php echo esc_html($row['date_context'] ?? ''); ?></span>
+    <?php endif; ?>
+</div>
 <div class="sched-right"><span class="sched-label"><?php echo esc_html($row['schedule_label']); ?><?php if (!empty($row['schedule_time'])) : ?> <span class="sched-time-inline"><?php echo esc_html($row['schedule_time']); ?></span><?php endif; ?><?php if (!empty($row['delivery_type'])) : ?> <span class="sched-type-pill<?php echo stripos($row['delivery_type'], 'studio') !== false ? ' pill-studio' : (stripos($row['delivery_type'], 'livestream') !== false ? ' pill-live' : ''); ?>"><?php echo esc_html($row['delivery_type']); ?></span><?php endif; ?></span>
-<div class="sched-detail"><?php echo esc_html($row['schedule_description']); ?></div></div></div>
+<div class="sched-detail programme-rich-copy"><?php echo $inline_rich($row['schedule_description']); ?></div></div></div>
 <?php endforeach; ?>
 </div>
 
               <div class="future-dates">
                 <span class="future-dates-eyebrow"><?php echo esc_html($training['future_cohort_eyebrow']); ?></span>
                 <h3 class="future-dates-heading"><?php echo theshala_highlight_text($training['future_cohort_heading']); ?></h3>
-                <p class="future-dates-note"><?php echo $inline_rich($training['future_cohort_intro']); ?></p>
+                <div class="future-dates-note programme-rich-copy"><?php echo $inline_rich($training['future_cohort_intro']); ?></div>
                 <div class="future-run">
                   <span class="future-run-dates"><?php echo esc_html($training['future_cohort_date']); ?></span>
                   <span class="future-run-label"><?php echo esc_html($training['future_cohort_detail_label']); ?></span>
@@ -761,9 +670,15 @@ $format_video_heading = static function ($heading) {
       </div>
 
 <?php if ($open_day_dates || $training['open_day']['heading'] || $training['open_day']['body'] || !empty($training['open_day']['booking_link']['url'])) : ?>
+      <?php
+      $open_day_image_id = (int) ($training['open_day']['open_day_image']['ID'] ?? 0);
+      $open_day_image = $open_day_image_id
+          ? wp_get_attachment_image($open_day_image_id, 'large', false, ['class' => 'openday-image'])
+          : '';
+      ?>
       <!-- OPEN DAYS -->
       <div class="lower-wrap" id="open-days">
-        <div class="openday-block">
+        <div class="openday-block<?php if ($open_day_image) : ?> openday-block--with-image<?php endif; ?>">
           <div class="openday-text">
             <h2 class="openday-heading"><?php echo theshala_highlight_text($training['open_day']['heading']); ?></h2>
             <?php echo wp_kses_post($faculty_bio($training['open_day']['body'], 'openday-copy')); ?>
@@ -773,6 +688,7 @@ $format_video_heading = static function ($heading) {
                 <span class="openday-dates"><?php echo esc_html($training['open_day']['dates_label']); ?> <?php echo esc_html(implode(' · ', $open_day_dates)); ?></span>
             <?php endif; ?>
           </div>
+          <?php echo $open_day_image; ?>
         </div>
       </div>
 
@@ -826,7 +742,10 @@ $format_video_heading = static function ($heading) {
                       }
 
                       $course_link = get_permalink($course_id);
-                      $course_image = get_field('course_card_image', $course_id);
+                      $course_image = get_field('course_landscape_image', $course_id);
+                      if (empty($course_image['url'])) {
+                          $course_image = get_field('course_card_image', $course_id);
+                      }
                       $course_format = get_field('course_format', $course_id);
                       $course_card_dates = get_field('course_card_dates', $course_id);
 

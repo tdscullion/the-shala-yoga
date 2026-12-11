@@ -244,6 +244,25 @@ blockquote.inline-quote {
   color: var(--aubergine);
   margin-bottom: 20px;
 }
+.programme-rich-copy > p {
+  margin: 0 0 0.75em;
+}
+.programme-rich-copy > p:last-child {
+  margin-bottom: 0;
+}
+.hero-standard-sub.programme-rich-copy {
+  margin-bottom: 1em;
+}
+:where(.programme-rich-copy, .acc-inner) a {
+  color: inherit;
+  text-decoration: underline;
+}
+.inclusivity-note a {
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .intro-note {
   font-size: 12px;
   line-height: 1.75;
@@ -1474,8 +1493,8 @@ blockquote.inline-quote {
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
-.rc {
-  height: 340px;
+.related-grid > .rc {
+  aspect-ratio: 4 / 3;
   position: relative;
   overflow: hidden;
   border-radius: 2px;
@@ -2309,10 +2328,9 @@ blockquote.inline-quote {
   .related-grid::-webkit-scrollbar-thumb {
     background: rgba(59, 19, 46, 0.2);
   }
-  .rc {
+  .related-grid > .rc {
     flex: 0 0 calc(50% - 6px);
     scroll-snap-align: start;
-    height: 300px;
   }
 
   /* Express interest */
@@ -2540,9 +2558,8 @@ blockquote.inline-quote {
     padding: 0 0 8px;
     gap: 10px;
   }
-  .rc {
+  .related-grid > .rc {
     flex: 0 0 100%;
-    height: 280px;
   }
 
   /* Express interest */
@@ -2613,6 +2630,28 @@ blockquote.inline-quote {
 }
 .cd-dates .sched-date {
   font-size: 36px;
+}
+.programme-date {
+  display: block;
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-dark);
+}
+.programme-date > span {
+  display: block;
+}
+.programme-date .programme-date-month {
+  margin-bottom: 4px;
+  font-family: "Exquise", serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pink);
+}
+.bc-mod-date .programme-date-month {
+  font-size: 28px;
 }
 .cd-dates .sched-dow {
   font-size: 9.5px;
@@ -2819,6 +2858,15 @@ blockquote.inline-quote {
   display: flex;
   flex-direction: column;
 }
+a.teacher-compact,
+a.vt-card {
+  text-decoration: none;
+}
+a.teacher-compact:focus-visible,
+a.vt-card:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
 .tc-img {
   width: 100%;
   aspect-ratio: 3/2;
@@ -2881,7 +2929,8 @@ blockquote.inline-quote {
   padding-bottom: 2px;
   align-self: flex-start;
 }
-.tc-more:hover {
+.teacher-compact:hover .tc-more,
+.teacher-compact:focus-visible .tc-more {
   color: white;
   border-bottom-color: white;
 }
@@ -2995,7 +3044,8 @@ blockquote.inline-quote {
   padding-bottom: 2px;
   align-self: flex-start;
 }
-.vt-more:hover {
+.vt-card:hover .vt-more,
+.vt-card:focus-visible .vt-more {
   color: white;
   border-bottom-color: white;
 }
@@ -3200,6 +3250,20 @@ blockquote.inline-quote {
 .openday-text {
   max-width: 760px;
 }
+#open-days .openday-block--with-image {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+#open-days .openday-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
 .openday-eyebrow {
   font-family: "Jost", sans-serif;
   font-size: 11px;
@@ -3266,6 +3330,11 @@ blockquote.inline-quote {
   .openday-block {
     padding: 44px 32px 48px;
     margin: 0 -32px 56px;
+  }
+}
+@media (max-width: 768px) {
+  #open-days .openday-block--with-image {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 600px) {

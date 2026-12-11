@@ -124,7 +124,7 @@ return array (
     ),
     3 => 
     array (
-      'list_item' => '75 hrs coursework &amp; teaching practice',
+      'list_item' => '75 hrs coursework & teaching practice',
     ),
     4 => 
     array (
@@ -140,7 +140,7 @@ return array (
     ),
     7 => 
     array (
-      'list_item' => '20% off Vahni @ the Shala classes &amp; workshops',
+      'list_item' => '20% off Vahni @ the Shala classes & workshops',
     ),
   ),
   'course_information_labels' => 
@@ -195,11 +195,11 @@ return array (
     ),
     1 => 
     array (
-      'list_item' => 'Select <strong>bank transfer (BACS)</strong> at checkout — it helps us keep course fees down.',
+      'list_item' => 'Select bank transfer (BACS) at checkout — it helps us keep course fees down.',
     ),
     2 => 
     array (
-      'list_item' => 'Bursary available: one 50% bursary place per module is offered each year. <a href="/bursaries">Learn more →</a>',
+      'list_item' => 'Bursary available: one 50% bursary place per module is offered each year. Learn more →',
     ),
   ),
   'open_day' => 
@@ -691,17 +691,7 @@ Certificates issued once all coursework has been completed',
             Seven 3-day weekends are spread across seven months, supplemented by
             online learning and coursework between sessions. In-person
             attendance is <strong>essential</strong> throughout.',
-  'inclusivity_note' => 'One 50% bursary place is offered per intake for applicants who will
-            go on to bring yoga into underrepresented communities.
-            <a
-              href="/bursaries"
-              style="
-                color: var(--pink);
-                text-decoration: underline;
-                text-underline-offset: 3px;
-              "
-              >Learn more about Shala School bursaries →</a
-            >',
+  'inclusivity_note' => 'One 50% bursary place is offered per intake for applicants who will go on to bring yoga into underrepresented communities. Learn more about Shala School bursaries →',
   'course_dates' => 
   array (
     0 => 
