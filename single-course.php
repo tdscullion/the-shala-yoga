@@ -6,7 +6,7 @@
 
         <!-- Sticky Bar & Hero -->
         <?php
-        $course_intro = get_field('course_intro');
+        $course_intro = get_field('course_intro', false, false);
         $short_title = get_field('short_title');
         $hero_title = get_field('course_hero_title');
         $display_date = get_field('display_date');
@@ -130,9 +130,9 @@
                     <?php endif; ?>
 
                     <?php if ($course_intro) : ?>
-                        <p class="hero-course-bio">
-                            <?php echo esc_html($course_intro); ?>
-                        </p>
+                        <div class="hero-course-bio course-rich-copy">
+                            <?php echo theshala_format_course_description($course_intro); ?>
+                        </div>
                     <?php endif; ?>
                 </div>
             </div>
@@ -144,7 +144,7 @@
         $overview_heading = get_field('overview_heading');
         $overview_content = get_field('course_overview_content', false, false);
         $instructor_quote = get_field('instructor_quote');
-        $inclusivity_note = get_field('inclusivity_note');
+        $inclusivity_note = get_field('inclusivity_note', false, false);
 
         $course_price = get_field('course_price');
         $course_duration = get_field('course_duration');
@@ -186,9 +186,9 @@
                         <?php endif; ?>
 
                         <?php if ($inclusivity_note) : ?>
-                            <p class="intro-note intro-note--plain">
-                                <?php echo nl2br(esc_html($inclusivity_note)); ?>
-                            </p>
+                            <div class="intro-note intro-note--plain course-rich-copy">
+                                <?php echo theshala_format_course_description($inclusivity_note, 'paragraphs'); ?>
+                            </div>
                         <?php endif; ?>
 
                     </div>
@@ -354,18 +354,17 @@
 
                                 <?php while (have_rows('good_to_know')) : the_row(); ?>
                                     <?php
-                                    $notice = get_sub_field('list_item');
+                                    $notice = get_sub_field('list_item', false);
                                     if ($is_on_demand && $notice) {
-                                        $notice_text = html_entity_decode(wp_strip_all_tags($notice), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                                        $notice_text = trim(preg_replace('/\s+/u', ' ', $notice_text));
+                                        $notice_text = theshala_course_excerpt_text($notice);
                                         if (preg_match('/^(?:Select bank transfer \(BACS\) at checkout|Prefer a different payment plan\b|Bursary available\b)/i', $notice_text)) {
                                             continue;
                                         }
                                     }
                                     ?>
                                     <?php if ($notice) : ?>
-                                        <li>
-                                            <?php echo wp_kses_post($notice); ?>
+                                        <li class="course-rich-copy">
+                                            <?php echo theshala_format_course_description($notice); ?>
                                         </li>
                                     <?php endif; ?>
                                 <?php endwhile; ?>
@@ -483,7 +482,7 @@
                         <?php $outcome_index = 1; ?>
 
                         <?php while (have_rows('course_outcomes')) : the_row(); ?>
-                            <?php $outcome_text = get_sub_field('outcome_text'); ?>
+                            <?php $outcome_text = get_sub_field('outcome_text', false); ?>
 
                             <?php if ($outcome_text) : ?>
                                 <div class="aim-item" data-n="<?php echo esc_attr(str_pad($outcome_index, 2, '0', STR_PAD_LEFT)); ?>">
@@ -491,9 +490,9 @@
                                         <?php echo esc_html(str_pad($outcome_index, 2, '0', STR_PAD_LEFT)); ?>
                                     </span>
 
-                                    <p class="aim-text">
-                                        <?php echo esc_html($outcome_text); ?>
-                                    </p>
+                                    <div class="aim-text course-rich-copy">
+                                        <?php echo theshala_format_course_description($outcome_text); ?>
+                                    </div>
                                 </div>
                             <?php endif; ?>
 
@@ -800,7 +799,7 @@
         $has_schedule = have_rows('schedule_items');
 
         $future_cohort_heading = get_field('future_cohort_heading');
-        $future_cohort_intro = get_field('future_cohort_intro');
+        $future_cohort_intro = get_field('future_cohort_intro', false, false);
         $future_cohort_date = get_field('future_cohort_date');
         $future_cohort_delivery_type = get_field('future_cohort_delivery_type');
 
@@ -825,16 +824,12 @@
 
                                         <?php
                                         $accordion_title = get_sub_field('accordion_title');
-                                        $accordion_content = get_sub_field('accordion_content');
-
-                                        $accordion_items = $accordion_content
-                                            ? array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $accordion_content)))
-                                            : [];
+                                        $accordion_content = theshala_format_course_description(get_sub_field('accordion_content', false), 'list');
 
                                         $is_open = $accordion_index === 0;
                                         ?>
 
-                                        <?php if ($accordion_title && !empty($accordion_items)) : ?>
+                                        <?php if ($accordion_title && $accordion_content) : ?>
 
                                             <div class="acc-item">
 
@@ -848,16 +843,8 @@
                                                 </button>
 
                                                 <div class="acc-body <?php echo $is_open ? 'open' : ''; ?>">
-                                                    <div class="acc-inner">
-                                                        <ul>
-
-                                                            <?php foreach ($accordion_items as $item) : ?>
-                                                                <li>
-                                                                    <?php echo esc_html($item); ?>
-                                                                </li>
-                                                            <?php endforeach; ?>
-
-                                                        </ul>
+                                                    <div class="acc-inner course-rich-copy">
+                                                        <?php echo $accordion_content; ?>
                                                     </div>
                                                 </div>
 
@@ -889,7 +876,7 @@
                                             $schedule_label = get_sub_field('schedule_label');
                                             $schedule_time = get_sub_field('schedule_time');
                                             $schedule_delivery_type = get_sub_field('schedule_delivery_type');
-                                            $schedule_description = get_sub_field('schedule_description');
+                                            $schedule_description = get_sub_field('schedule_description', false);
 
                                             $date_day = '';
                                             $date_month = '';
@@ -939,8 +926,8 @@
                                                         <?php endif; ?>
 
                                                         <?php if ($schedule_description) : ?>
-                                                            <div class="sched-detail">
-                                                                <?php echo esc_html($schedule_description); ?>
+                                                            <div class="sched-detail course-rich-copy">
+                                                                <?php echo theshala_format_course_description($schedule_description); ?>
                                                             </div>
                                                         <?php endif; ?>
                                                     </div>
@@ -964,9 +951,9 @@
                                         <?php endif; ?>
 
                                         <?php if ($future_cohort_intro) : ?>
-                                            <p class="future-dates-note">
-                                                <?php echo nl2br(esc_html($future_cohort_intro)); ?>
-                                            </p>
+                                            <div class="future-dates-note course-rich-copy">
+                                                <?php echo theshala_format_course_description($future_cohort_intro, 'paragraphs'); ?>
+                                            </div>
                                         <?php endif; ?>
 
                                         <?php if ($future_cohort_date || $future_cohort_delivery_type) : ?>
@@ -1037,7 +1024,10 @@
                             $course_format = get_field('course_format', $course_id);
                             $display_date = get_field('display_date', $course_id);
                             $course_price = get_field('course_price', $course_id);
-                            $course_card_image = get_field('course_card_image', $course_id);
+                            $course_card_image = get_field('course_landscape_image', $course_id);
+                            if (empty($course_card_image['url'])) {
+                                $course_card_image = get_field('course_card_image', $course_id);
+                            }
 
                             $tag = $course_format ?: $card_subtitle;
                             ?>

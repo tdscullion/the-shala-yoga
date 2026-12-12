@@ -6,7 +6,7 @@ get_header();
 <?php while (have_posts()) : the_post(); ?>
 
 <?php
-$course_intro     = get_field('course_intro');
+$course_intro     = get_field('course_intro', false, false);
 $short_title      = get_field('short_title');
 $hero_title       = get_field('course_hero_title');
 $display_date     = get_field('display_date');
@@ -131,9 +131,9 @@ $instructor_list = implode(', ', $instructor_names);
             <?php endif; ?>
 
             <?php if ($course_intro) : ?>
-                <p class="hero-course-bio">
-                    <?php echo esc_html($course_intro); ?>
-                </p>
+                <div class="hero-course-bio hero-course-bio--with-cta course-rich-copy">
+                    <?php echo theshala_format_course_description($course_intro); ?>
+                </div>
             <?php endif; ?>
             <a class="btn btn-pink philosophy-topics-cta" href="#section-topics">Philosophy Topics</a>
         </div>
@@ -429,7 +429,7 @@ $outcomes_heading = get_field('outcomes_heading');
                 <?php $outcome_index = 1; ?>
 
                 <?php while (have_rows('course_outcomes')) : the_row(); ?>
-                    <?php $outcome_text = get_sub_field('outcome_text'); ?>
+                    <?php $outcome_text = get_sub_field('outcome_text', false); ?>
 
                     <?php if ($outcome_text) : ?>
                         <div class="aim-item" data-n="<?php echo esc_attr(str_pad($outcome_index, 2, '0', STR_PAD_LEFT)); ?>">
@@ -437,9 +437,9 @@ $outcomes_heading = get_field('outcomes_heading');
                                 <?php echo esc_html(str_pad($outcome_index, 2, '0', STR_PAD_LEFT)); ?>
                             </span>
 
-                            <p class="aim-text">
-                                <?php echo esc_html($outcome_text); ?>
-                            </p>
+                            <div class="aim-text course-rich-copy">
+                                <?php echo theshala_format_course_description($outcome_text); ?>
+                            </div>
                         </div>
                     <?php endif; ?>
 
@@ -740,7 +740,10 @@ $card_tints = [
                     $course_format = get_field('course_format', $course_id);
                     $display_date = get_field('display_date', $course_id);
                     $course_price = get_field('course_price', $course_id);
-                    $course_card_image = get_field('course_card_image', $course_id);
+                    $course_card_image = get_field('course_landscape_image', $course_id);
+                    if (empty($course_card_image['url'])) {
+                        $course_card_image = get_field('course_card_image', $course_id);
+                    }
 
                     $tag = $course_format ?: $card_subtitle;
                     ?>

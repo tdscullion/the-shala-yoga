@@ -32,6 +32,32 @@ function theshala_format_course_overview($content, $preserve_plain_breaks = true
     return $preserve_plain_breaks ? '<p>' . nl2br($text) . '</p>' : wpautop($text);
 }
 
+function theshala_format_course_description($content, $legacy_format = 'inline') {
+    $content = trim((string) $content);
+    if (preg_match('~</?[a-z][^>]*>~i', $content)) {
+        return wp_kses_post($content);
+    }
+
+    if ($legacy_format === 'list') {
+        $items = array_filter(array_map('trim', preg_split('/\R/u', $content)), 'strlen');
+        return $items ? '<ul><li>' . implode('</li><li>', array_map('esc_html', $items)) . '</li></ul>' : '';
+    }
+
+    $text = esc_html($content);
+    if ($legacy_format === 'paragraphs' && preg_match('/\R[^\S\r\n]*\R/u', $content)) {
+        return wpautop($text, false);
+    }
+
+    // Single newlines in legacy descriptive copy are source wrapping.
+    return preg_replace('/\s*\R\s*/u', ' ', $text);
+}
+
+function theshala_course_excerpt_text($content) {
+    $content = preg_replace('~</(?:p|li|div|blockquote)\s*>|<br\b[^>]*>~i', ' ', (string) $content);
+    $text = html_entity_decode(wp_strip_all_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    return trim(preg_replace('/\s+/u', ' ', $text));
+}
+
 function theshala_get_course_listing_url($course_id) {
     $fallback = get_permalink($course_id);
     if (!function_exists('get_field')) {
