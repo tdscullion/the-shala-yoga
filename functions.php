@@ -3,6 +3,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+require_once __DIR__ . '/template-parts/300-hour-editor-prefill.php';
 // For highlighted text and line breaks
 function theshala_highlight_text($text) {
     if (!$text) {

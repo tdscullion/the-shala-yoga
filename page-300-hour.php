@@ -35,7 +35,7 @@ $keep_editor_markup = static function ($formatted, $value, $post_id, $field) {
 add_filter('acf/pre_format_value', $keep_editor_markup, 10, 4);
 $training = [];
 foreach ($training_defaults as $name => $default) {
-    $use_fallback = !$training_seeded && !metadata_exists('post', $training_id, '_' . $name);
+    $use_fallback = !$training_seeded && !theshala_300_hour_has_saved_field($training_id, $name);
     $training[$name] = $load_training_value(get_field($name), $default, $use_fallback);
 }
 remove_filter('acf/pre_format_value', $keep_editor_markup, 10);
@@ -252,7 +252,7 @@ $suggested_courses = get_field('suggested_courses');
             <div class="bc-price" style="font-size: 22px; line-height: 1.2"><?php echo esc_html($training['course_price']); ?></div>
             <!-- TODO: add RYS300 logo once available -->
             <div class="bc-badges">
-            <?php if (!$training_seeded && !metadata_exists('post', $training_id, '_accreditation_logos')) : ?><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>" alt="Yoga Alliance RYS 300 Accredited" class="prog-logo" ><?php endif; ?><?php foreach ($training['accreditation_logos'] as $logo) : ?>
+            <?php if (!$training['accreditation_logos']) : ?><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>" alt="Yoga Alliance RYS 300 Accredited" class="prog-logo" ><?php endif; ?><?php foreach ($training['accreditation_logos'] as $logo) : ?>
             <img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" class="prog-logo">
             <?php endforeach; ?>
             </div>
@@ -354,15 +354,19 @@ $suggested_courses = get_field('suggested_courses');
           <div class="core-modules-grid">
             <?php
             $module_cards = [
-                [1, $core_module_image_1, 'beyond-the-postures-the-inner-path-of-teaching-yoga-300-hour-core-module-1'],
-                [2, $core_module_image_2, 'embodied-asana-the-art-science-of-physical-practice-core-module-2'],
-                [3, $core_module_image_3, 'yoga-philosophy-club'],
+                $core_module_image_1,
+                $core_module_image_2,
+                $core_module_image_3,
             ];
-            foreach ($module_cards as [$number, $image, $original_slug]) :
-                $module = $training['core_module_' . $number . '_details'];
-                $destination = !empty($module['destination_course'])
-                    ? get_post((int) $module['destination_course'])
-                    : get_page_by_path($original_slug, OBJECT, 'course');
+            foreach ($module_cards as $index => $image) :
+                $number = $index + 1;
+                $module_name = 'core_module_' . $number . '_details';
+                $module = $training[$module_name];
+                $selection = $module['destination_course'] ?? null;
+                $destination = $selection ? get_post((int) $selection) : null;
+                if (!$selection && !theshala_300_hour_has_saved_field($training_id, $module_name . '_destination_course')) {
+                    $destination = theshala_300_hour_core_course($number);
+                }
                 $module_url = $destination && $destination->post_type === 'course'
                     && $destination->post_status === 'publish' && $destination->post_password === ''
                     ? get_permalink($destination)
