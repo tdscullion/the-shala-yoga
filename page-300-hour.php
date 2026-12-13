@@ -8,6 +8,7 @@ get_header();
 $training_id = get_queried_object_id();
 $training_seeded = (bool) get_post_meta($training_id, '_shala_300_acf_seeded', true);
 $training_defaults = require __DIR__ . '/template-parts/300-hour-content-defaults.php';
+unset($training_defaults['optional_modules']);
 
 $load_training_value = static function ($current, $default, $use_fallback) use (&$load_training_value) {
     if (is_array($default) && $default && !array_is_list($default)) {
@@ -86,19 +87,6 @@ $render_link = static function ($link, $class = '', $style = '', $arrow = false)
       <?php if ($style !== '') : ?> style="<?php echo esc_attr($style); ?>"<?php endif; ?>
     ><?php echo esc_html($link['title']); ?><?php if ($arrow) : ?> <span class="j-cta-arrow">→</span><?php endif; ?></a>
     <?php
-};
-$module_link = static function ($module) {
-    $course = !empty($module['module_course']) ? get_post((int) $module['module_course']) : null;
-    if ($course && $course->post_type === 'course' && $course->post_status === 'publish') {
-        $title = wp_strip_all_tags(get_the_title($course));
-        $url = get_permalink($course);
-        if ($title !== '' && $url) {
-            return ['url' => $url, 'title' => $title];
-        }
-    }
-    $link = (array) ($module['module_fallback_link'] ?? []);
-    $link['title'] = $module['module_label'] ?? '';
-    return $link;
 };
 $overview_first = $clean_rich_copy($training['course_overview_content']);
 $overview_remaining = '';
@@ -408,11 +396,29 @@ $suggested_courses = get_field('suggested_courses');
             </div>
             <?php $render_copy($training['optional_intro'], 'optional-intro'); ?>
           </div>
+          <?php
+          $core_course_ids = [];
+          foreach ([1, 2, 3] as $number) {
+              $core_course = theshala_300_hour_core_course($number);
+              if ($core_course) {
+                  $core_course_ids[] = $core_course->ID;
+              }
+          }
+          $optional_courses = get_posts([
+              'post_type' => 'course',
+              'post_status' => 'publish',
+              'posts_per_page' => -1,
+              'post__not_in' => $core_course_ids,
+              'orderby' => ['title' => 'ASC', 'ID' => 'ASC'],
+          ]);
+          ?>
+          <?php if ($optional_courses) : ?>
           <div class="optional-pills">
-            <?php foreach ($training['optional_modules'] as $module) : ?>
-<?php $render_link($module_link($module), 'opt-pill'); ?>
-<?php endforeach; ?>
+            <?php foreach ($optional_courses as $optional_course) : ?>
+              <?php $render_link(['url' => get_permalink($optional_course), 'title' => wp_strip_all_tags(get_the_title($optional_course))], 'opt-pill'); ?>
+            <?php endforeach; ?>
           </div>
+          <?php endif; ?>
           <?php $render_copy($training['optional_note'], 'optional-note'); ?>
           <div class="optional-cta-row">
             <?php $render_link($training['optional_cpds_link'], 'j-cta j-cta--pink', '', true); ?>
