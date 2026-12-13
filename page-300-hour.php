@@ -5,6 +5,116 @@ Template Name: 300 Hour Page
 
 get_header();
 
+$training_id = get_queried_object_id();
+$training_seeded = (bool) get_post_meta($training_id, '_shala_300_acf_seeded', true);
+$training_defaults = require __DIR__ . '/template-parts/300-hour-content-defaults.php';
+
+$load_training_value = static function ($current, $default, $use_fallback) use (&$load_training_value) {
+    if (is_array($default) && $default && !array_is_list($default)) {
+        $current = is_array($current) ? $current : [];
+        foreach ($default as $name => $fallback) {
+            $current[$name] = $load_training_value($current[$name] ?? null, $fallback, $use_fallback);
+        }
+        return $current;
+    }
+    if (is_array($current) || ($current !== null && $current !== false && $current !== '')) {
+        return $current;
+    }
+    if ($use_fallback) {
+        return $default;
+    }
+    return is_array($default) ? [] : '';
+};
+
+$keep_editor_markup = static function ($formatted, $value, $post_id, $field) {
+    if ($field['type'] === 'wysiwyg' && strpos($field['key'], 'field_shala300_') === 0) {
+        return (string) $value;
+    }
+    return $formatted;
+};
+add_filter('acf/pre_format_value', $keep_editor_markup, 10, 4);
+$training = [];
+foreach ($training_defaults as $name => $default) {
+    $use_fallback = !$training_seeded && !metadata_exists('post', $training_id, '_' . $name);
+    $training[$name] = $load_training_value(get_field($name), $default, $use_fallback);
+}
+remove_filter('acf/pre_format_value', $keep_editor_markup, 10);
+
+$has_rich_blocks = static function ($html) {
+    return (bool) preg_match('~<(?:p|ul|ol|li|blockquote|h[2-6])\b~i', $html);
+};
+$clean_rich_copy = static function ($html) use ($has_rich_blocks) {
+    $html = trim((string) $html);
+    $html = wp_kses($html, [
+        'p' => [], 'br' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [],
+        'a' => ['href' => true, 'title' => true, 'target' => true, 'rel' => true],
+        'ul' => [], 'ol' => ['start' => true], 'li' => [], 'blockquote' => ['cite' => true],
+        'h2' => [], 'h3' => [], 'h4' => [], 'h5' => [], 'h6' => [],
+    ]);
+    if (!preg_match('/\S/u', html_entity_decode(wp_strip_all_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'))) {
+        return '';
+    }
+
+    // TinyMCE may save paragraphs as blank lines even when the same field contains a list.
+    $paragraphs = preg_split('/\R[\t ]*\R+/u', $html);
+    $paragraphs = array_map(static fn ($part) => trim(preg_replace('/[\t ]*\R[\t ]*/u', ' ', $part)), $paragraphs);
+    $html = implode("\n\n", $paragraphs);
+    return count($paragraphs) > 1 || $has_rich_blocks($html) ? trim(wpautop($html, false)) : $html;
+};
+$render_copy = static function ($html, $class, $style = '') use ($clean_rich_copy, $has_rich_blocks) {
+    $html = $clean_rich_copy($html);
+    if ($html === '') {
+        return;
+    }
+    if (preg_match('~^<p>((?:(?!</p>).)*)</p>$~is', $html, $single)) {
+        $html = $single[1];
+    }
+    $tag = $has_rich_blocks($html) ? 'div' : 'p';
+    printf('<%1$s class="%2$s programme-rich-copy"%3$s>%4$s</%1$s>', $tag, esc_attr($class), $style ? ' style="' . esc_attr($style) . '"' : '', $html);
+};
+$pink_heading = static function ($heading) {
+    return str_replace('<em>', '<em style="color: var(--pink); font-style: italic">', theshala_highlight_text($heading));
+};
+$render_link = static function ($link, $class = '', $style = '', $arrow = false) {
+    if (empty($link['url']) || empty($link['title'])) {
+        return;
+    }
+    ?>
+    <a href="<?php echo esc_url($link['url']); ?>"
+      <?php if (!empty($link['target'])) : ?> target="<?php echo esc_attr($link['target']); ?>"<?php endif; ?>
+      <?php if ($class !== '') : ?> class="<?php echo esc_attr($class); ?>"<?php endif; ?>
+      <?php if ($style !== '') : ?> style="<?php echo esc_attr($style); ?>"<?php endif; ?>
+    ><?php echo esc_html($link['title']); ?><?php if ($arrow) : ?> <span class="j-cta-arrow">→</span><?php endif; ?></a>
+    <?php
+};
+$module_link = static function ($module) {
+    $course = !empty($module['module_course']) ? get_post((int) $module['module_course']) : null;
+    if ($course && $course->post_type === 'course' && $course->post_status === 'publish') {
+        $title = wp_strip_all_tags(get_the_title($course));
+        $url = get_permalink($course);
+        if ($title !== '' && $url) {
+            return ['url' => $url, 'title' => $title];
+        }
+    }
+    $link = (array) ($module['module_fallback_link'] ?? []);
+    $link['title'] = $module['module_label'] ?? '';
+    return $link;
+};
+$overview_first = $clean_rich_copy($training['course_overview_content']);
+$overview_remaining = '';
+if ($overview_first !== '' && !$has_rich_blocks($overview_first)) {
+    $overview_first = '<p>' . $overview_first . '</p>';
+}
+if (preg_match('~^((?:<p>(?:(?!</p>).)*</p>\s*){2})(.*)$~is', $overview_first, $overview_parts)) {
+    [, $overview_first, $overview_remaining] = $overview_parts;
+}
+
+$video_parts = wp_parse_url($training['programme_video_url']) ?: [];
+$programme_video_url = ($video_parts['scheme'] ?? '') === 'https'
+    && ($video_parts['host'] ?? '') === 'player.vimeo.com'
+    && preg_match('~^/video/\d+/?$~D', $video_parts['path'] ?? '')
+    ? $training['programme_video_url'] : '';
+
 $hero_title = get_field('hero_title');
 $hero_subtitle = get_field('hero_subtitle');
 $hero_button_1_text = get_field('hero_button_1_text');
@@ -27,24 +137,14 @@ $suggested_courses = get_field('suggested_courses');
       <!-- STICKY BOOKING BAR -->
       <div class="booking-bar" id="bookingBar">
         <div class="bar-left">
-          <span class="bar-title">300-Hour Yoga Teacher Training</span>
+          <span class="bar-title"><?php echo esc_html($training['short_title']); ?></span>
           <span class="bar-meta"
-            >Modular &amp; flexible &nbsp;·&nbsp; Build over up to 5 years
-            &nbsp;·&nbsp; Pay per module</span
+            ><?php echo esc_html($training['sticky_flexibility']); ?> &nbsp;·&nbsp; <?php echo esc_html($training['sticky_window']); ?> &nbsp;·&nbsp; <?php echo esc_html($training['course_price']); ?></span
           >
         </div>
         <div class="bar-btns">
-          <a
-            href="https://forms.office.com/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUMlpPNU5NSFg2WkExRDYzNVUwTjlXU0QxNi4u"
-            target="_blank"
-            class="bar-btn bar-btn-primary"
-            >Apply</a
-          >
-          <a
-            href="mailto:teachertraining@theshala.co.uk"
-            class="bar-btn bar-btn-ghost"
-            >Book a Call</a
-          >
+          <?php $render_link(array_merge((array) $training['training_application']['destination'], ['title' => $training['training_application']['sticky_label']]), 'bar-btn bar-btn-primary', '', false); ?>
+          <?php $render_link(array_merge((array) $training['book_a_call']['destination'], ['title' => $training['book_a_call']['sticky_label']]), 'bar-btn bar-btn-ghost', '', false); ?>
         </div>
       </div>
 
@@ -94,24 +194,12 @@ $suggested_courses = get_field('suggested_courses');
       <!-- STATS BAR -->
       <div class="stats-bar">
         <div class="stats-bar-inner">
-          <div class="stat-box">
-            <span class="stat-num">110</span
-            ><span class="stat-desc">Mandatory core hours</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">190</span
-            ><span class="stat-desc"
-              >Elective hours · 20+ modules to choose from</span
-            >
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">1-5 yrs</span
-            ><span class="stat-desc">To complete at your own pace</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">RYS 300</span
-            ><span class="stat-desc">Yoga Alliance accredited</span>
-          </div>
+          <?php foreach ($training['programme_stats'] as $stat) : ?>
+<div class="stat-box">
+  <span class="stat-num"><?php echo esc_html($stat['value_source'] === 'core' ? $training['core_total_hours'] : ($stat['value_source'] === 'duration' ? $training['course_duration'] : $stat['stat_value'])); ?></span
+  ><span class="stat-desc"><?php echo esc_html($stat['stat_label']); ?></span>
+</div>
+<?php endforeach; ?>
         </div>
       </div>
 
@@ -121,7 +209,7 @@ $suggested_courses = get_field('suggested_courses');
 
         <!-- MAIN COLUMN -->
         <div class="main-col">
-          <a href="/cpds" class="bio-backlink">All Courses</a>
+          <?php $render_link($training['all_courses_link'], 'bio-backlink', '', false); ?>
 
           <div class="intro-quote-block">
             <h2
@@ -133,530 +221,175 @@ $suggested_courses = get_field('suggested_courses');
                 line-height: 1.2;
                 margin-bottom: 24px;
               "
-            >
-              Create your own
-              <em style="color: var(--pink); font-style: italic"
-                >advanced training</em
-              >
-            </h2>
-            <p
-              style="
-                font-family: &quot;Cormorant Garamond&quot;, serif;
-                font-style: italic;
-                font-size: 22px;
-                color: var(--pink);
-                line-height: 1.45;
-                margin: 0 0 28px;
-                font-weight: 500;
-              "
-            >
-              "A 200-hour Level 1 training is just the beginning. Our 300-hour
-              Level 2 programme is devised to ensure continued growth at a pace
-              that is sustainable and attainable."
-              <span
-                style="
-                  display: block;
-                  font-family: &quot;Jost&quot;, sans-serif;
-                  font-size: 11px;
-                  font-style: normal;
-                  font-weight: 500;
-                  letter-spacing: 0.22em;
-                  text-transform: uppercase;
-                  color: var(--orange);
-                  margin-top: 10px;
-                "
-                >— The Shala School of Yoga</span
-              >
-            </p>
-            <p class="intro-body">
-              Our unique, modular 300-hour Yoga Teacher Training (Level 2) lets
-              you create a personalised, advanced teacher training pathway,
-              furthering your studies with a team of inspiring teachers as and
-              when you have the time, funds and energy. On completion, students
-              whose 200-hour is registered with Yoga Alliance can certify as RYT
-              500.
-            </p>
-            <p class="intro-body">
-              There are just three mandatory core modules totalling a third of
-              the course. The remaining two thirds of the hours are gathered
-              from a broad selection of 1- to 6-day modules. These can be taken
-              in any order, in studio, hybrid or livestreamed, and at any point
-              within a five-year window. Most modules are also available as
-              standalone CPDs and many are YACEP registered.
-            </p>
-            <p class="inline-quote">
-              "I honestly haven't seen such a rich mix of integrity, care &amp;
-              expertise from any other yoga collective — such unique courses,
-              supportive, relevant &amp; responsive to the times we're living
-              in." <span class="inline-quote-attr">LN · Course Graduate</span>
-            </p>
-            <p class="intro-body">
-              This collaborative training is delivered by a hand-picked team of
-              senior teachers, most with 20+ years of teaching experience.
-            </p>
-            <p class="intro-body">
-              Apply below, or book a call with our teacher training manager by
-              <a
-                href="mailto:teachertraining@theshala.co.uk"
-                style="
-                  color: var(--pink);
-                  text-decoration: underline;
-                  text-underline-offset: 3px;
-                "
-                >emailing us</a
-              >
-              with a few suitable time windows.
-            </p>
-          </div>
-
-          <div class="suitability-grid">
+            ><?php echo $pink_heading($training['overview_heading']); ?></h2>
+            <?php if ($training['instructor_quote']) : ?><p style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: 22px; color: var(--pink); line-height: 1.45; margin: 0 0 28px; font-weight: 500; " ><?php echo esc_html($training['instructor_quote']); ?><span style=" display: block; font-family: &quot;Jost&quot;, sans-serif; font-size: 11px; font-style: normal; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-top: 10px; " ><?php echo esc_html($training['instructor_quote_attribution']); ?></span >
+            </p><?php endif; ?>
+            <?php if ($overview_first !== '') : ?><div class="intro-body programme-rich-copy programme-rich-prose"><?php echo $overview_first; ?></div><?php endif; ?>
+            <?php if ($training['overview_testimonial_quote']) : ?><p class="inline-quote"><?php echo esc_html($training['overview_testimonial_quote']); ?>
+            <span class="inline-quote-attr"><?php echo esc_html($training['overview_testimonial_attribution']); ?></span></p><?php endif; ?>
+            <?php if ($overview_remaining !== '') : ?><div class="intro-body programme-rich-copy programme-rich-prose"><?php echo $overview_remaining; ?></div><?php endif; ?>
+            </div>
+            <div class="suitability-grid">
             <div class="suitability">
-              <h3 class="suitability-heading">
-                <em>Who</em> is this course for?
-              </h3>
-              <div class="suitability-pills">
-                <span class="s-pill"
-                  >Anyone who holds a 200-hour qualification</span
-                >
-                <span class="s-pill">Teachers seeking RYT 500 status</span>
-                <span class="s-pill">Teachers wanting to specialise</span>
-                <span class="s-pill"
-                  >Those building a portfolio career in yoga</span
-                >
-                <span class="s-pill">Teachers returning after a break</span>
-                <span class="s-pill"
-                  >Movement &amp; wellbeing professionals expanding their
-                  toolkit</span
-                >
-                <span class="s-pill"
-                  >Lifelong learners committed to the path</span
-                >
-              </div>
+            <h3 class="suitability-heading"><?php echo theshala_highlight_text($training['suitability_heading']); ?></h3>
+            <div class="suitability-pills"><?php foreach ($training['who_is_this_course_for'] as $row) : ?>
+            <span class="s-pill"><?php echo esc_html($row['list_item']); ?></span>
+            <?php endforeach; ?></div>
             </div>
             <div class="suitability">
-              <h3 class="suitability-heading">
-                <em>What</em> the programme entails
-              </h3>
-              <div class="suitability-pills">
-                <span class="s-pill"
-                  >Three mandatory core modules (110 hrs) + 190 hrs of your
-                  choice</span
-                >
-                <span class="s-pill"
-                  >In Studio predominantly, with hybrid and livestream formats
-                  also on offer</span
-                >
-                <span class="s-pill">Up to 5 years to complete</span>
-                <span class="s-pill">Pay per module — spread the cost</span>
-                <span class="s-pill"
-                  >Modules also count as standalone CPD (many YACEP
-                  registered)</span
-                >
-                <span class="s-pill"
-                  >RYS 300-hour Yoga Alliance certification</span
-                >
-              </div>
+            <h3 class="suitability-heading"><?php echo theshala_highlight_text($training['included_heading']); ?></h3>
+            <div class="suitability-pills"><?php foreach ($training['whats_included'] as $row) : ?>
+            <span class="s-pill"><?php echo esc_html($row['list_item']); ?></span>
+            <?php endforeach; ?></div>
             </div>
-          </div>
-        </div>
-        <!-- END MAIN COL -->
-
-        <!-- SIDEBAR -->
-        <div class="side-col">
-          <div class="booking-card">
+            </div>
+            </div>
+            <!-- END MAIN COL -->
+            <!-- SIDEBAR -->
+            <div class="side-col">
+            <div class="booking-card">
             <div class="booking-card-header">
-              <div class="bc-price" style="font-size: 22px; line-height: 1.2">
-                Pay per module
-              </div>
-              <!-- TODO: add RYS300 logo once available -->
-              <div class="bc-badges">
-                <img
-                  src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>"
-                  alt="Yoga Alliance RYS 300 Accredited"
-                  class="prog-logo"
-              >
-              </div>
+            <div class="bc-price" style="font-size: 22px; line-height: 1.2"><?php echo esc_html($training['course_price']); ?></div>
+            <!-- TODO: add RYS300 logo once available -->
+            <div class="bc-badges">
+            <?php if (!$training_seeded && !metadata_exists('post', $training_id, '_accreditation_logos')) : ?><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logos/ya-rys300.png'); ?>" alt="Yoga Alliance RYS 300 Accredited" class="prog-logo" ><?php endif; ?><?php foreach ($training['accreditation_logos'] as $logo) : ?>
+            <img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" class="prog-logo">
+            <?php endforeach; ?>
+            </div>
             </div>
             <div class="booking-card-body">
-              <div class="bc-meta-strip">
-                <div class="bc-meta-item">
-                  <span class="bc-meta-label">Hours</span
-                  ><span class="bc-meta-value">300 hrs</span>
-                </div>
-                <div class="bc-meta-item">
-                  <span class="bc-meta-label">Format</span
-                  ><span
-                    class="bc-meta-value"
-                    style="font-size: 13px; line-height: 1.25"
-                    >In Studio<span
-                      style="
-                        font-family: &quot;Jost&quot;, sans-serif;
-                        font-size: 9px;
-                        font-weight: 400;
-                        letter-spacing: 0.08em;
-                        color: var(--text-light);
-                        display: block;
-                        margin-top: 2px;
-                        text-transform: none;
-                      "
-                      >+ hybrid &amp; livestream options</span
-                    ></span
-                  >
-                </div>
-                <div class="bc-meta-item">
-                  <span class="bc-meta-label">Window</span
-                  ><span class="bc-meta-value">1-5 yrs</span>
-                </div>
-              </div>
-              <hr class="bc-sep" style="margin-bottom: 16px" />
-
-              <span class="bc-dates-label">Mandatory Core Modules</span>
-              <div class="bc-module-list">
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Core 1 · Beyond the Postures</span
-                  ><span class="bc-mod-date">60 hrs</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Core 2 · Embodied Asana</span
-                  ><span class="bc-mod-date">40 hrs</span>
-                </div>
-                <div class="bc-module-row">
-                  <span class="bc-mod-label">Core 3 · Philosophy Club</span
-                  ><span class="bc-mod-date">10 hrs</span>
-                </div>
-                <div class="bc-module-row bc-module-row--grad">
-                  <span class="bc-mod-label">Core total</span
-                  ><span class="bc-mod-date">110 hrs</span>
-                </div>
-              </div>
-
-              <hr class="bc-sep" />
-
-              <span class="bc-dates-label">Optional 190 Hours</span>
-              <p class="bc-info" style="margin-top: 6px">
-                Choose from 20+ specialist modules — 1 to 6 days each, in
-                studio, hybrid or livestreamed. Build a pathway around the
-                topics you're most drawn to.
-              </p>
-              <a
-                href="/yoga-teacher-training-calendar"
-                class="bc-full-schedule"
-                style="margin-top: 8px"
-                >View Course Calendar →</a
-              >
-
-              <a
-                href="https://forms.office.com/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUMlpPNU5NSFg2WkExRDYzNVUwTjlXU0QxNi4u"
-                target="_blank"
-                class="bc-btn bc-btn-primary"
-                style="margin-top: 14px"
-                >Apply →</a
-              >
-              <a
-                href="mailto:teachertraining@theshala.co.uk"
-                class="bc-btn bc-btn-ghost"
-                >Book a Call</a
-              >
-
-              <hr class="bc-sep" />
-
-              <span class="bc-dates-label">Application &amp; Fees</span>
-              <div class="bc-pricing-rows">
-                <div class="bc-pricing-row">
-                  <span class="bc-pr-label">Application fee</span
-                  ><span class="bc-pr-val">£0</span>
-                </div>
-                <div class="bc-pricing-row">
-                  <span class="bc-pr-label">Total fee</span
-                  ><span class="bc-pr-val">upwards from £3,900</span>
-                </div>
-                <div class="bc-pricing-row">
-                  <span class="bc-pr-label">Per module</span
-                  ><span class="bc-pr-val">Varies</span>
-                </div>
-              </div>
-
-              <hr class="bc-sep" />
-
-              <span class="bc-dates-label">Good to Know</span>
-              <ul class="bc-notes">
-                <li>
-                  Each module is paid for individually as you book. Fees vary by
-                  length and format.
-                </li>
-                <li>
-                  The flexible structure means you can start with any module.
-                </li>
-                <li>
-                  We recommend doing Beyond the Postures (Core Module 1) in the
-                  first year if you can.
-                </li>
-                <li>
-                  Modules taken at the Shala School can be retroactively
-                  allocated to your 300-hour pathway, providing they haven't
-                  been registered for CPD hours.
-                </li>
-                <li>
-                  If your 200-hour is accredited by Yoga Alliance (USA), the
-                  300-hour will allow you to register as RYT 500.
-                </li>
-                <li>
-                  Select <strong>bank transfer (BACS)</strong> at checkout — it
-                  helps us keep course fees down.
-                </li>
-                <li>
-                  Bursary available: one 50% bursary place per module is offered
-                  each year. <a href="/bursaries">Learn more →</a>
-                </li>
-              </ul>
+            <div class="bc-meta-strip">
+            <div class="bc-meta-item">
+            <span class="bc-meta-label"><?php echo esc_html($training['hours_label']); ?></span ><span class="bc-meta-value"><?php echo esc_html($training['course_hours']); ?></span>
             </div>
-          </div>
-        </div>
-        <!-- END SIDEBAR -->
-      </div>
-      <!-- END BODY WRAP -->
-
-      <!-- BENEFITS OF 500-RYT -->
-      <div class="lower-wrap">
-        <div class="s-div">
-          <h2>
-            Benefits of becoming
-            <em style="color: var(--pink); font-style: italic">500-RYT</em>
-          </h2>
-        </div>
-        <p class="benefits-intro">
-          After completing a 200-hour teacher training, many students find
-          themselves yearning for further support, community and a deeper
-          understanding of the many layers integral to the practice of yoga. Our
-          300-hour lets you delve deeper into the areas that interest you most,
-          gaining the skills and knowledge to build a meaningful, purposeful
-          vocation as a teacher.
-        </p>
-        <div class="aims-grid">
-          <div class="aim-item">
-            <p class="aim-text">
-              Strengthen your credibility and expand your knowledge as a teacher
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Discover new areas of specialist interest and delve deeper into
-              the topics that interest you the most
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Ignite the areas you feel passionate about teaching — build a
-              bespoke, sustainable, rewarding learning pathway
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Top up and enhance existing knowledge as the yoga world evolves
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Add new strings to your bow and broaden the offering you can bring
-              to your students
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Be part of a wider, supportive community of teachers
-            </p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">Find new inspiration and refuel your purpose</p>
-          </div>
-          <div class="aim-item">
-            <p class="aim-text">
-              Create a portfolio that reflects your unique voice as a teacher
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- YOUR 300-HOUR JOURNEY -->
-      <div class="journey-band" id="section-journey">
-        <div class="journey-inner">
-          <div class="journey-head">
-            <h2 class="journey-h2">Your 300-Hour <em>Journey</em></h2>
-            <p class="journey-sub">
-              A flexible programme you build over time. Mix and match modules to
-              suit your interests, schedule and budget — at your own pace,
-              anywhere up to five years.
-            </p>
-          </div>
-          <div class="journey-grid">
+            <div class="bc-meta-item">
+            <span class="bc-meta-label"><?php echo esc_html($training['format_label']); ?></span ><span class="bc-meta-value" style="font-size: 13px; line-height: 1.25" ><?php echo esc_html($training['course_format']); ?><span style=" font-family: &quot;Jost&quot;, sans-serif; font-size: 9px; font-weight: 400; letter-spacing: 0.08em; color: var(--text-light); display: block; margin-top: 2px; text-transform: none; " ><?php echo esc_html($training['course_format_note']); ?></span ></span >
+            </div>
+            <div class="bc-meta-item">
+            <span class="bc-meta-label"><?php echo esc_html($training['window_label']); ?></span ><span class="bc-meta-value"><?php echo esc_html($training['course_duration']); ?></span>
+            </div>
+            </div>
+            <hr class="bc-sep" style="margin-bottom: 16px" />
+            <span class="bc-dates-label"><?php echo esc_html($training['core_heading']); ?></span>
+            <div class="bc-module-list">
+            <div class="bc-module-row">
+            <span class="bc-mod-label"><?php echo esc_html($training['core_module_1_details']['sidebar_label']); ?></span ><span class="bc-mod-date"><?php echo esc_html($training['core_module_1_details']['hours']); ?> hrs</span>
+            </div>
+            <div class="bc-module-row">
+            <span class="bc-mod-label"><?php echo esc_html($training['core_module_2_details']['sidebar_label']); ?></span ><span class="bc-mod-date"><?php echo esc_html($training['core_module_2_details']['hours']); ?> hrs</span>
+            </div>
+            <div class="bc-module-row">
+            <span class="bc-mod-label"><?php echo esc_html($training['core_module_3_details']['sidebar_label']); ?></span ><span class="bc-mod-date"><?php echo esc_html($training['core_module_3_details']['hours']); ?> hrs</span>
+            </div>
+            <div class="bc-module-row bc-module-row--grad">
+            <span class="bc-mod-label"><?php echo esc_html($training['core_total_label']); ?></span ><span class="bc-mod-date"><?php echo esc_html($training['core_total_hours']); ?> hrs</span>
+            </div>
+            </div>
+            <hr class="bc-sep" />
+            <span class="bc-dates-label"><?php echo esc_html($training['optional_sidebar_heading']); ?></span>
+            <?php $render_copy($training['optional_hours_intro'], 'bc-info', 'margin-top: 6px'); ?>
+            <?php $render_link($training['sidebar_calendar_link'], 'bc-full-schedule', 'margin-top: 8px', false); ?>
+            <?php $render_link(array_merge((array) $training['training_application']['destination'], ['title' => $training['training_application']['sidebar_label']]), 'bc-btn bc-btn-primary', 'margin-top: 14px', false); ?>
+            <?php $render_link(array_merge((array) $training['book_a_call']['destination'], ['title' => $training['book_a_call']['sidebar_label']]), 'bc-btn bc-btn-ghost', '', false); ?>
+            <hr class="bc-sep" />
+            <span class="bc-dates-label"><?php echo esc_html($training['fees_heading']); ?></span>
+            <div class="bc-pricing-rows">
+            <?php foreach ($training['training_fees'] as $fee) : ?>
+            <div class="bc-pricing-row">
+            <span class="bc-pr-label"><?php echo esc_html($fee['fee_label']); ?></span ><span class="bc-pr-val"><?php echo esc_html($fee['fee_value']); ?></span>
+            </div>
+            <?php endforeach; ?>
+            </div>
+            <hr class="bc-sep" />
+            <span class="bc-dates-label"><?php echo esc_html($training['good_to_know_heading']); ?></span>
+            <ul class="bc-notes"><?php foreach ($training['good_to_know'] as $row) : ?>
+            <li><?php echo strtr(esc_html($row['list_item']), [ 'bank transfer (BACS)' => '<strong>bank transfer (BACS)</strong>', 'Learn more →' => '<a href="/bursaries">Learn more →</a>', ]); ?></li>
+            <?php endforeach; ?></ul>
+            </div>
+            </div>
+            </div>
+            <!-- END SIDEBAR -->
+            </div>
+            <!-- END BODY WRAP -->
+            <!-- BENEFITS OF 500-RYT -->
+            <div class="lower-wrap">
+            <div class="s-div">
+            <h2><?php echo $pink_heading($training['outcomes_heading']); ?></h2>
+            </div>
+            <?php $render_copy($training['outcomes_intro'], 'benefits-intro'); ?>
+            <div class="aims-grid">
+            <?php foreach ($training['course_outcomes'] as $row) : ?>
+            <div class="aim-item"><p class="aim-text"><?php echo esc_html($row['outcome_text']); ?></p></div>
+            <?php endforeach; ?>
+            </div>
+            </div>
+            <!-- YOUR 300-HOUR JOURNEY -->
+            <div class="journey-band" id="section-journey">
+            <div class="journey-inner">
+            <div class="journey-head">
+            <h2 class="journey-h2"><?php echo theshala_highlight_text($training['journey_heading']); ?></h2>
+            <?php $render_copy($training['journey_intro'], 'journey-sub'); ?>
+            </div>
+            <div class="journey-grid">
+            <?php foreach ($training['journey_stages'] as $index => $row) : ?>
             <div class="j-step">
-              <div class="j-step-num">1</div>
-              <span class="j-step-eyebrow">Begin</span>
-              <h3 class="j-step-title">Apply &amp; <em>enrol</em></h3>
-              <p class="j-step-text">
-                Submit your 200-hour certificate and a short application. Once
-                accepted, you can begin booking modules in any order.
-              </p>
+            <div class="j-step-num"><?php echo esc_html($index + 1); ?></div><span class="j-step-eyebrow"><?php echo esc_html($row['eyebrow']); ?></span><h3 class="j-step-title"><?php echo theshala_highlight_text($row['title']); ?></h3><?php $render_copy($row['description'], 'j-step-text'); ?>
             </div>
-            <div class="j-step">
-              <div class="j-step-num">2</div>
-              <span class="j-step-eyebrow">Foundations</span>
-              <h3 class="j-step-title">Three <em>core modules</em></h3>
-              <p class="j-step-text">
-                Beyond the Postures, Embodied Asana and Yoga Philosophy Club —
-                110 mandatory hours that anchor your pathway, completed in any
-                order at any time.
-              </p>
+            <?php endforeach; ?>
             </div>
-            <div class="j-step">
-              <div class="j-step-num">3</div>
-              <span class="j-step-eyebrow">Specialise</span>
-              <h3 class="j-step-title">Build your <em>190 hours</em></h3>
-              <p class="j-step-text">
-                Choose from 20+ specialist CPD modules — Yin, Nidra,
-                Trauma-Informed, Mandala Flow, Pranayama, Kids and many more.
-              </p>
+            <div class="journey-cta-row">
+            <?php $render_link($training['journey_calendar_link'], 'j-cta j-cta--pink', '', true); ?>
+            <?php $render_link($training['journey_cpds_link'], 'j-cta', '', true); ?>
             </div>
-            <div class="j-step">
-              <div class="j-step-num">4</div>
-              <span class="j-step-eyebrow">Certify</span>
-              <h3 class="j-step-title"><em>Graduate</em></h3>
-              <p class="j-step-text">
-                On completion, register your 300hr with Yoga Alliance to
-                certify. If your 200 hour is also with Yoga Alliance you can
-                register 200+300 hours to become RYT 500.
-              </p>
             </div>
-          </div>
-          <div class="journey-cta-row">
-            <a href="/yoga-teacher-training-calendar" class="j-cta j-cta--pink"
-              >View Course Calendar <span class="j-cta-arrow">→</span></a
-            >
-            <a href="/cpds" class="j-cta"
-              >Browse Modules &amp; CPDs <span class="j-cta-arrow">→</span></a
-            >
-          </div>
-        </div>
-      </div>
-
-      <!-- CORE MODULES -->
-      <div class="core-modules-band" id="section-core-modules">
-        <div class="core-modules-inner">
-          <div class="s-div">
-            <span class="s-div-eyebrow">110 Mandatory Hours</span>
-            <h2>The three <em>core modules</em></h2>
-            <p
-              style="
-                font-family: &quot;Cormorant Garamond&quot;, serif;
-                font-size: 18px;
-                font-style: italic;
-                color: var(--charcoal-plum);
-                line-height: 1.55;
-                margin: 18px 0 0;
-                max-width: 760px;
-              "
-            >
-              These three components anchor every 300-hour pathway. They can be
-              taken at any point in your training journey, in any order.
-            </p>
+            </div>
+            <!-- CORE MODULES -->
+            <div class="core-modules-band" id="section-core-modules">
+            <div class="core-modules-inner">
+            <div class="s-div">
+            <span class="s-div-eyebrow"><?php echo esc_html($training['core_total_hours']); ?>
+            <?php echo esc_html($training['core_hours_caption']); ?></span>
+            <h2><?php echo theshala_highlight_text($training['core_modules_heading']); ?></h2> <?php $render_copy($training['core_modules_intro'], 'core-modules-intro'); ?>
           </div>
           <div class="core-modules-grid">
+            <?php
+            $module_cards = [
+                [1, $core_module_image_1, 'beyond-the-postures-the-inner-path-of-teaching-yoga-300-hour-core-module-1'],
+                [2, $core_module_image_2, 'embodied-asana-the-art-science-of-physical-practice-core-module-2'],
+                [3, $core_module_image_3, 'yoga-philosophy-club'],
+            ];
+            foreach ($module_cards as [$number, $image, $original_slug]) :
+                $module = $training['core_module_' . $number . '_details'];
+                $destination = !empty($module['destination_course'])
+                    ? get_post((int) $module['destination_course'])
+                    : get_page_by_path($original_slug, OBJECT, 'course');
+                $module_url = $destination && $destination->post_type === 'course'
+                    && $destination->post_status === 'publish' && $destination->post_password === ''
+                    ? get_permalink($destination)
+                    : '';
+                $card_title = theshala_highlight_text($module['title']);
+            ?>
             <div class="cm-card">
               <div class="cm-card-img">
-                <?php if ($core_module_image_1) : ?>
-    <img
-        src="<?php echo esc_url($core_module_image_1['url']); ?>"
-        alt="<?php echo esc_attr($core_module_image_1['alt']); ?>"
-    />
-<?php endif; ?>
+                <?php if (!empty($image['url'])) : ?>
+                  <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" />
+                <?php endif; ?>
               </div>
               <div class="cm-card-body">
-                <span class="cm-card-eyebrow">Core Module 1</span>
-                <h3 class="cm-card-title"><em>Beyond</em> the Postures</h3>
-                <p class="cm-card-subtitle">The Inner Path of Teaching Yoga</p>
-                <span class="cm-card-meta"
-                  >60 hrs · 6 days · In Studio or Livestream</span
-                >
-                <p class="cm-card-text">
-                  A wide-ranging exploration of teaching that goes beyond the
-                  physical — covering aspects relevant to all yoga teachers,
-                  whatever your focus. Four days in studio plus two
-                  livestreamed; runs once a year with a team of senior faculty.
-                </p>
-                <div class="cm-card-next">
-                  Next dates · <strong>25 Sept – 18 Oct 2026</strong>
-                </div>
-                <a href="#section-curriculum" class="cm-card-link"
-                  >Core Module 1 details →</a
-                >
+                <span class="cm-card-eyebrow"><?php echo esc_html($module['eyebrow']); ?></span>
+                <h3 class="cm-card-title"><?php echo $card_title; ?></h3>
+                <p class="cm-card-subtitle"><?php echo esc_html($module['subtitle']); ?></p>
+                <span class="cm-card-meta"><?php echo esc_html($module['card_hours_label'] ?: ($module['hours'] . ' hrs')); ?> · <?php echo esc_html($module['duration_format']); ?></span>
+                <?php $render_copy($module['description'], 'cm-card-text'); ?>
+                <div class="cm-card-next"><?php echo esc_html($training['core_next_dates_label']); ?> <strong><?php get_template_part('template-parts/programme-date', null, ['date' => $module['next_dates']]); ?></strong></div>
+                <?php if ($module_url) : ?>
+                  <a href="<?php echo esc_url($module_url); ?>" class="cm-card-link" aria-label="<?php echo esc_attr(trim($module['details_label'] . ' ' . wp_strip_all_tags(html_entity_decode($card_title, ENT_QUOTES, 'UTF-8')))); ?>">
+                    <?php echo esc_html($module['details_label']); ?>
+                  </a>
+                <?php endif; ?>
               </div>
             </div>
-
-            <div class="cm-card">
-              <div class="cm-card-img">
-                <?php if ($core_module_image_2) : ?>
-    <img
-        src="<?php echo esc_url($core_module_image_2['url']); ?>"
-        alt="<?php echo esc_attr($core_module_image_2['alt']); ?>"
-    />
-<?php endif; ?>
-              </div>
-              <div class="cm-card-body">
-                <span class="cm-card-eyebrow">Core Module 2</span>
-                <h3 class="cm-card-title">Embodied <em>Asana</em></h3>
-                <p class="cm-card-subtitle">
-                  The Art &amp; Science of Physical Practice
-                </p>
-                <span class="cm-card-meta"
-                  >40 hrs · 4 days · In Studio or Livestream</span
-                >
-                <p class="cm-card-text">
-                  Led by Gingi Lee and Melanie Cooper, this asana-focused module
-                  deepens your understanding of postural practice, alignment
-                  principles and the mechanics of teaching asana with
-                  intelligence and care.
-                </p>
-                <div class="cm-card-next">
-                  Next dates · <strong>22 – 25 Jan 2027</strong>
-                </div>
-                <a href="#section-curriculum" class="cm-card-link"
-                  >Core Module 2 details →</a
-                >
-              </div>
-            </div>
-
-            <div class="cm-card">
-              <div class="cm-card-img">
-                <?php if ($core_module_image_3) : ?>
-    <img
-        src="<?php echo esc_url($core_module_image_3['url']); ?>"
-        alt="<?php echo esc_attr($core_module_image_2['alt']); ?>"
-    />
-<?php endif; ?>
-              </div>
-              <div class="cm-card-body">
-                <span class="cm-card-eyebrow">Core Module 3</span>
-                <h3 class="cm-card-title">Yoga Philosophy <em>Club</em></h3>
-                <p class="cm-card-subtitle">
-                  A Practical Exploration of Yoga's Living Philosophy
-                </p>
-                <span class="cm-card-meta"
-                  >10+ hrs · 5+ sessions · Livestream</span
-                >
-                <p class="cm-card-text">
-                  A practical, engaging exploration of yoga philosophy led by
-                  Daniel Simpson. Two-hour livestream sessions every 4–6 weeks
-                  throughout the year — choose the five or more sessions that
-                  interest you most.
-                </p>
-                <div class="cm-card-next">
-                  Next dates · <strong>Ongoing year-round</strong>
-                </div>
-                <a href="#section-curriculum" class="cm-card-link"
-                  >Core Module 3 details →</a
-                >
-              </div>
-            </div>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
@@ -666,65 +399,20 @@ $suggested_courses = get_field('suggested_courses');
         <div class="optional-inner">
           <div class="optional-head">
             <div class="s-div">
-              <span class="s-div-eyebrow">The Remaining 190 Hours</span>
-              <h2>Optional <em>modules</em></h2>
+              <span class="s-div-eyebrow"><?php echo esc_html($training['optional_eyebrow']); ?></span>
+              <h2><?php echo theshala_highlight_text($training['optional_heading']); ?></h2>
             </div>
-            <p class="optional-intro">
-              Choose freely from a diverse range of 1- to 6-day modules to make
-              up the rest of your pathway. Here's a flavour of what we usually
-              offer each year — full availability and dates live on the
-              <a
-                href="/yoga-teacher-training-calendar"
-                style="
-                  color: var(--pink);
-                  text-decoration: underline;
-                  text-underline-offset: 3px;
-                "
-                >Course Calendar</a
-              >.
-            </p>
+            <?php $render_copy($training['optional_intro'], 'optional-intro'); ?>
           </div>
           <div class="optional-pills">
-            <a href="/cpds" class="opt-pill">Adjustments &amp; Assists</a>
-            <a href="/cpds" class="opt-pill">Chair Yoga</a>
-            <a href="/cpds" class="opt-pill">Creative Sequencing</a>
-            <a href="/cpds" class="opt-pill">Elemental Mandala Vinyasa</a>
-            <a href="/cpds" class="opt-pill"
-              >Inversions, Arm Balances &amp; Backbends</a
-            >
-            <a href="/cpds" class="opt-pill">Kids Yoga</a>
-            <a href="/cpds" class="opt-pill">Mindfulness &amp; Meditation</a>
-            <a href="/cpds" class="opt-pill">Post-Natal Yoga</a>
-            <a href="/cpds" class="opt-pill">Pregnancy Yoga</a>
-            <a href="/cpds" class="opt-pill">Pranayama</a>
-            <a href="/cpds" class="opt-pill">Restorative Yoga</a>
-            <a href="/cpds" class="opt-pill">Sacred Sound &amp; Ceremony</a>
-            <a href="/cpds" class="opt-pill">Somatic Yoga</a>
-            <a href="/cpds" class="opt-pill">Theming Classes &amp; Workshops</a>
-            <a href="/cpds" class="opt-pill">Trauma-Informed Yoga</a>
-            <a href="/cpds" class="opt-pill">Menstrual Health</a>
-            <a href="/cpds" class="opt-pill">Yin Yoga</a>
-            <a href="/cpds" class="opt-pill">Yoga Anatomy</a>
-            <a href="/cpds" class="opt-pill">Yoga for Neurodiversity</a>
-            <a href="/cpds" class="opt-pill">Yoga Nidra</a>
+            <?php foreach ($training['optional_modules'] as $module) : ?>
+<?php $render_link($module_link($module), 'opt-pill'); ?>
+<?php endforeach; ?>
           </div>
-          <p class="optional-note">
-            Many of these modules are also YACEP registered and can stand alone
-            as CPD qualifications. Training courses run by our affiliated
-            partner
-            <a href="https://yogatreat.co.uk" target="_blank" rel="noopener"
-              >Yoga Treat</a
-            >
-            (Melanie Cooper &amp; Jennie Wadsten Sharma) may also be included in
-            your 300-hour programme.
-          </p>
+          <?php $render_copy($training['optional_note'], 'optional-note'); ?>
           <div class="optional-cta-row">
-            <a href="/cpds" class="j-cta j-cta--pink"
-              >All Modules &amp; CPDs <span class="j-cta-arrow">→</span></a
-            >
-            <a href="/yoga-teacher-training-calendar" class="j-cta"
-              >Course Calendar <span class="j-cta-arrow">→</span></a
-            >
+            <?php $render_link($training['optional_cpds_link'], 'j-cta j-cta--pink', '', true); ?>
+            <?php $render_link($training['optional_calendar_link'], 'j-cta', '', true); ?>
           </div>
         </div>
       </div>
@@ -734,26 +422,13 @@ $suggested_courses = get_field('suggested_courses');
         <div class="mission-inner">
           <div class="s-div" style="text-align: center; margin-bottom: 32px">
             <span class="s-div-eyebrow" style="color: var(--orange)"
-              >Our Mission</span
+              ><?php echo esc_html($training['mission_eyebrow']); ?></span
             >
-            <h2>A school built on <em>service</em></h2>
+            <h2><?php echo theshala_highlight_text($training['mission_heading']); ?></h2>
           </div>
-          <p class="mission-body-lg">
-            The Shala School of Yoga is built on the conviction that sharing
-            yoga is a profound act of service. For nearly 30 years, the Shala
-            has served its community of yoga practitioners and teachers as a
-            place to practice and explore yoga.
-          </p>
-          <p class="mission-body-lg">
-            Our 300-hour programme is a natural extension of that mission:
-            continued growth at a pace that's sustainable and attainable, taught
-            by senior faculty who care deeply about the art and science of yoga.
-            We believe an advanced training should ignite what you already love
-            about yoga, not just add hours to a certificate.
-          </p>
-          <a href="/about" class="mission-link" style="margin-top: 14px"
-            >Read more about The Shala →</a
-          >
+          <?php $render_copy($training['mission_body'], 'mission-body-lg programme-rich-prose'); ?>
+
+          <?php $render_link($training['mission_read_more_link'], 'mission-link', 'margin-top: 14px', false); ?>
         </div>
       </div>
 
@@ -761,48 +436,24 @@ $suggested_courses = get_field('suggested_courses');
       <?php get_template_part('template-parts/testimonials', null, [
           'variant' => 'training',
           'id' => 'section-testimonials',
-          'heading' => 'What our <em>students</em> say',
-          'featured' => ['quote' => 'Still buzzing and soaking in the magic of my time @theshalalondon. Not only is it a beautiful space physically, it genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation — I always come away feeling fuller, more equipped for life and for teaching my students.', 'author' => 'Course Graduate'],
-          'cards' => [
-              ['quote' => 'The training has enriched my life beyond measure. Thank you from my heart.', 'author' => 'RW · Course Graduate'],
-              ['quote' => 'A really thoughtful 300hr advanced YTT. The diversity of teachers and subjects allowed me to choose things which truly inspired me. I learnt so much and am so pleased I took the plunge.', 'author' => 'Laura · Course Graduate'],
-              ['quote' => 'This is a wonderfully diverse and flexible programme. The trainings are well structured and the tutors a pleasure to work with. I have learned so very much, made amazing connections and joined a nourishing community.', 'author' => 'EH · Course Graduate'],
-              ['quote' => 'Everyone at the Shala has been super supportive, kind but essentially great at giving teachers extra tools to go out and offer more. They literally try to give you as much of their knowledge and experience.', 'author' => 'AG · Course Graduate'],
-              ['quote' => 'I have had the privilege to train with some outstanding tutors. The fellow students I have worked with, and the huge wealth of knowledge, experience and community so readily shared — I feel completely humbled.', 'author' => 'SC · Course Graduate'],
-              ['quote' => 'It has been such a momentous journey and I have relished every second. I could never have foreseen how it has changed me both inside and out.', 'author' => 'KT · Course Graduate'],
-          ],
+          'heading' => theshala_highlight_text($training['reviews_heading']),
+          'featured' => ['quote' => $training['featured_review_quote'], 'author' => $training['featured_review_author']],
+          'cards' => array_map(static function ($row) {
+              return ['quote' => $row['review_quote'], 'author' => $row['review_author']];
+          }, $training['review_cards']),
       ]); ?>
 
-      <?php get_template_part('template-parts/mantra-strip', null, ['phrases' => [
-          '{{Reignite}} inspiration',
-          '{{Choose}} your path',
-          '{{Deepen}} your study',
-          '{{Evolve}} as a teacher',
-          '{{Create}} your portfolio',
-          '{{Certify}} as 500-RYT',
-      ]]); ?>
+      <?php get_template_part('template-parts/mantra-strip', null, [
+          'phrases' => array_column($training['mantra_items'], 'mantra_text'),
+      ]); ?>
 
       <!-- TEACHERS BAND -->
       <div class="teachers-band" id="section-teacher">
         <div class="teachers-band-inner">
           <div class="s-div">
-            <h2>Your <em>teachers</em></h2>
+            <h2><?php echo theshala_highlight_text($training['faculty_heading']); ?></h2>
           </div>
-          <p class="teachers-intro">
-            Our 300-hour faculty brings together a hand-picked team of senior
-            teachers. <em>Gingi Lee</em>, <em>Melanie Cooper</em> and
-            <em>Charli Van Ness</em> lead the programme alongside specialists
-            including Jennie Wadsten Sharma, Norman Blair, Daniel Simpson, Dr
-            Matthew Clark, Alexa Dean, Anne Malone, Ellie Grace, Dina Cohen,
-            Emma Landolt and Kookie Punam Gill, most with 20+ years of teaching
-            experience.
-            <a
-              href="/faculty"
-              class="teachers-intro-link"
-              style="color: var(--orange)"
-              >See the full team →</a
-            >
-          </p>
+          <div class="teachers-intro programme-rich-copy"><?php echo $clean_rich_copy($training['faculty_intro']); ?> <?php $render_link($training['faculty_link'], 'teachers-intro-link', 'color: var(--orange)', false); ?></div>
           <div class="t-carousel-head">
             <div class="t-carousel-arrows">
               <button
@@ -823,7 +474,7 @@ $suggested_courses = get_field('suggested_courses');
           </div>
          <div class="t-carousel" id="teacherCarousel">
           <?php if ($teacher_slider_faculty) : ?>
-              <?php foreach ($teacher_slider_faculty as $teacher) : ?>
+              <?php foreach ($teacher_slider_faculty as $index => $teacher) : ?>
                   <?php
                   $teacher_id = $teacher->ID;
                   $teacher_link = get_permalink($teacher_id);
@@ -837,7 +488,7 @@ $suggested_courses = get_field('suggested_courses');
                   }
                   ?>
 
-                  <a href="<?php echo esc_url($teacher_link); ?>" class="t-card">
+                  <a href="<?php echo esc_url($teacher_link); ?>" class="t-card" aria-labelledby="programme-teacher-<?php echo (int) $index; ?>">
                       <div class="t-card-img">
                           <?php if ($card_image) : ?>
                               <img
@@ -847,7 +498,7 @@ $suggested_courses = get_field('suggested_courses');
                           <?php endif; ?>
                       </div>
 
-                      <span class="t-card-name">
+                      <span class="t-card-name" id="programme-teacher-<?php echo (int) $index; ?>">
                           <?php echo theshala_highlight_text($display_name); ?>
                       </span>
 
@@ -868,7 +519,7 @@ $suggested_courses = get_field('suggested_courses');
       <div class="gallery-band" id="section-gallery">
         <div class="gallery-band-inner">
           <div class="s-div">
-            <h2>Shala <em style="color: var(--pink)">moments</em></h2>
+            <h2><?php echo $pink_heading($training['gallery_heading']); ?></h2>
           </div>
           <div class="gallery-grid">
             <div class="g-cell g-a" onclick="openLightbox(0)">
@@ -913,10 +564,9 @@ $suggested_courses = get_field('suggested_courses');
             </div>
           </div>
           <div style="text-align: center; margin-top: 32px">
-            
-              href="/gallery"
-              style="
-                font-family: &quot;Jost&quot;, sans-serif;
+
+              <?php $render_link($training['gallery_link'], '', '
+                font-family: "Jost", sans-serif;
                 font-size: 11px;
                 font-weight: 400;
                 letter-spacing: 0.2em;
@@ -925,9 +575,7 @@ $suggested_courses = get_field('suggested_courses');
                 text-decoration: none;
                 border-bottom: 1px solid var(--orange);
                 padding-bottom: 3px;
-              "
-              >More Pictures →</a
-            >
+              ', false); ?>
           </div>
         </div>
       </div>
@@ -951,275 +599,62 @@ $suggested_courses = get_field('suggested_courses');
           <div class="curriculum-dates-grid">
             <div class="cd-col cd-curriculum" id="section-curriculum">
               <div class="s-div">
-                <h2>Course <em style="color: var(--pink)">details</em></h2>
+                <h2><?php echo $pink_heading($training['course_details_heading']); ?></h2>
               </div>
               <div class="curriculum">
-                <div class="acc-item">
-                  <button class="acc-trigger open" onclick="toggleAcc(this)">
-                    Programme Structure<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body open">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Three mandatory core modules totalling 110 hours
-                        </li>
-                        <li>
-                          Remaining 190 hours selected from a wide range of
-                          optional CPD modules
-                        </li>
-                        <li>
-                          Modules taken in any order, anywhere up to 5 years
-                          from enrolment
-                        </li>
-                        <li>
-                          Choice of in-studio, hybrid or virtual livestream
-                          formats
-                        </li>
-                        <li>Pay per module — no upfront lump sum</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Core Module 1 — Beyond the Postures<span
-                      class="acc-icon"
-                    ></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          60 hours over 6 days — 4 in studio, 2 livestream
-                          (option to do all 6 days livestream)
-                        </li>
-                        <li>
-                          The Inner Path of Teaching Yoga — exploring the full
-                          range of yoga beyond the postures
-                        </li>
-                        <li>Runs once a year with a team of senior faculty</li>
-                        <li>
-                          Recommended in the first year of your training
-                          journey, though not essential
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Core Module 2 — Embodied Asana<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          40 hours over 4 consecutive days — in studio or
-                          livestream
-                        </li>
-                        <li>
-                          The Art &amp; Science of Physical Practice, led by
-                          Gingi Lee and Melanie Cooper
-                        </li>
-                        <li>Runs once a year</li>
-                        <li>
-                          If you don't teach asana-based classes, email us about
-                          exemption options
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Core Module 3 — Yoga Philosophy Club<span
-                      class="acc-icon"
-                    ></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          10+ hours via 2-hour livestream sessions led by Daniel
-                          Simpson
-                        </li>
-                        <li>Sessions every 4–6 weeks throughout the year</li>
-                        <li>Choose the 5+ sessions that interest you most</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Optional Modules<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Choose from a diverse range of 1- to 6-day specialist
-                          modules
-                        </li>
-                        <li>
-                          Topics include Yin, Pregnancy, Anatomy,
-                          Trauma-Informed, Pranayama, Kids and many more
-                        </li>
-                        <li>
-                          Most modules are also standalone CPD qualifications,
-                          many YACEP registered
-                        </li>
-                        <li>
-                          Selected training courses from our affiliated partner
-                          <a
-                            href="https://yogatreat.co.uk"
-                            target="_blank"
-                            rel="noopener"
-                            style="
-                              color: var(--pink);
-                              text-decoration: underline;
-                              text-underline-offset: 2px;
-                            "
-                            >Yoga Treat</a
-                          >
-                          may also be included
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Yoga Alliance Accreditation<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          We have RYS 300 status (Registered Yoga School — 300
-                          hour) accredited by Yoga Alliance
-                        </li>
-                        <li>
-                          If your 200-hour is YA-registered, combine 200 + 300
-                          to certify as RYT 500
-                        </li>
-                        <li>
-                          Certificate issued once all 300 hours and required
-                          coursework are complete
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Eligibility &amp; Prerequisites<span
-                      class="acc-icon"
-                    ></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          Completion of an accredited 200-hour Yoga Teacher
-                          Training
-                        </li>
-                        <li>An active personal practice</li>
-                        <li>
-                          Commitment to completing all 300 hours within the
-                          5-year window
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="acc-item">
-                  <button class="acc-trigger" onclick="toggleAcc(this)">
-                    Course Aims<span class="acc-icon"></span>
-                  </button>
-                  <div class="acc-body">
-                    <div class="acc-inner">
-                      <ul>
-                        <li>
-                          To support continued growth and evolution at a
-                          sustainable, attainable pace
-                        </li>
-                        <li>
-                          To inspire, refuel, support and challenge teachers
-                          throughout their careers
-                        </li>
-                        <li>
-                          To allow each teacher to specialise in the areas they
-                          feel most called to
-                        </li>
-                        <li>
-                          To meet and exceed Yoga Alliance RYS 300 standards at
-                          every stage
-                        </li>
-                        <li>
-                          To foster a wider community of teachers across the
-                          Shala network
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
+                <?php foreach ($training['course_detail_accordions'] as $index => $panel) : ?>
+    <?php $items = array_filter(array_map('trim', preg_split('/\R/u', (string) $panel['accordion_content']))); ?>
+    <div class="acc-item">
+        <button class="acc-trigger<?php echo $index === 0 ? ' open' : ''; ?>" onclick="toggleAcc(this)">
+            <?php echo esc_html($panel['accordion_title']); ?><span class="acc-icon"></span>
+        </button>
+        <div class="acc-body<?php echo $index === 0 ? ' open' : ''; ?>">
+            <div class="acc-inner">
+                <?php if ($items) : ?>
+                    <ul>
+                        <?php foreach ($items as $item) : ?>
+                            <li><?php echo str_replace(
+                                'Yoga Treat',
+                                '<a href="https://yogatreat.co.uk" target="_blank" rel="noopener" style="color: var(--pink); text-decoration: underline; text-underline-offset: 2px;">Yoga Treat</a>',
+                                esc_html($item)
+                            ); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+<?php endforeach; ?>
               </div>
 
               <div class="useful-info">
-                <ul class="useful-info-list">
-                  <li><a href="/faq">Frequently Asked Questions →</a></li>
-                  <li>
-                    <a href="/terms-and-conditions">Terms &amp; Conditions →</a>
-                  </li>
-                  <li>
-                    <a href="/bursaries">Bursaries &amp; Scholarships →</a>
-                  </li>
-                  <li><a href="/contact">Contact us →</a></li>
-                </ul>
+                <ul class="useful-info-list"><?php foreach ($training['course_detail_links'] as $row) : ?>
+<li><?php $render_link($row['detail_link'], '', '', false); ?></li>
+<?php endforeach; ?></ul>
               </div>
             </div>
 
             <div class="cd-col cd-dates" id="section-video">
               <div class="s-div">
                 <h2>
-                  YA Accreditation &amp; what sets our <em>programme apart</em>
-                </h2>
+                  <?php echo theshala_highlight_text($training['programme_video_heading']); ?></h2>
               </div>
-              <p class="cd-video-intro">
-                Hear from our teacher training manager about how the modular
-                structure works, the Yoga Alliance accreditation process, and
-                what makes the Shala School's 300-hour different from other
-                Level 2 trainings.
-              </p>
+              <?php $render_copy($training['programme_video_intro'], 'cd-video-intro'); ?>
               <div class="cd-video-frame">
                 <!-- TODO: confirm Vimeo ID is correct -->
-                <iframe
-                  src="https://player.vimeo.com/video/866289021?byline=1&title=1&portrait=1"
+                <?php if ($programme_video_url) : ?><iframe
+                  src="<?php echo esc_url($programme_video_url); ?>"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowfullscreen
-                  title="YA Accreditation & What Sets Our Programme Apart"
-                ></iframe>
+                  title="<?php echo esc_attr($training['programme_video_title']); ?>"
+                ></iframe><?php endif; ?>
               </div>
               <span class="cd-video-caption"
-                >Vimeo · with the Shala faculty</span
+                ><?php echo esc_html($training['programme_video_caption']); ?></span
               >
               <div class="future-dates" style="margin-top: 48px">
-                <h3 class="future-dates-heading">
-                  See <em>everything</em> coming up
-                </h3>
-                <p class="future-dates-note">
-                  All upcoming dates, formats and prices for 300-hour core
-                  modules and optional CPDs are kept up to date on the Course
-                  Calendar.
-                </p>
+                <h3 class="future-dates-heading"><?php echo theshala_highlight_text($training['upcoming_dates_heading']); ?></h3>
+                <?php $render_copy($training['upcoming_dates_intro'], 'future-dates-note'); ?>
                 <div
                   style="
                     display: flex;
@@ -1228,15 +663,8 @@ $suggested_courses = get_field('suggested_courses');
                     margin-top: 8px;
                   "
                 >
-                  <a
-                    href="/yoga-teacher-training-calendar"
-                    class="j-cta j-cta--pink"
-                    >Course Calendar <span class="j-cta-arrow">→</span></a
-                  >
-                  <a href="/cpds" class="j-cta"
-                    >All Modules &amp; CPDs
-                    <span class="j-cta-arrow">→</span></a
-                  >
+                  <?php $render_link($training['upcoming_calendar_link'], 'j-cta j-cta--pink', '', true); ?>
+                  <?php $render_link($training['upcoming_cpds_link'], 'j-cta', '', true); ?>
                 </div>
               </div>
             </div>
@@ -1248,41 +676,11 @@ $suggested_courses = get_field('suggested_courses');
       <div class="lower-wrap">
         <div class="openday-block">
           <div class="openday-text">
-            <h2 class="openday-heading">
-              Talk to us about your <em>pathway</em>
-            </h2>
-            <p class="openday-copy">
-              Since the 300-hour is modular and personal, it can be helpful to
-              chat to our teacher training manager to help plan your route.
-              <a
-                href="mailto:teachertraining@theshala.co.uk?subject=300-hour%20pathway%20%E2%80%94%20book%20a%20call"
-                style="
-                  color: white;
-                  text-decoration: underline;
-                  text-underline-offset: 3px;
-                  font-weight: 600;
-                "
-                >Email</a
-              >
-              our team with your number and a few convenient times and we'll set
-              up a call to talk through your aims, the modules that might suit
-              you, and how to build a pathway that works alongside your life.
-            </p>
-            <p class="openday-copy">
-              You're also warmly invited to join us for a Saha Teacher Community
-              gathering —
-              <a
-                href="#"
-                style="
-                  color: white;
-                  text-decoration: underline;
-                  text-underline-offset: 3px;
-                "
-                >find out more here</a
-              >.
-            </p>
+            <h2 class="openday-heading"><?php echo theshala_highlight_text($training['pathway_heading']); ?></h2>
+            <?php $render_copy($training['pathway_body'], 'openday-copy programme-rich-prose'); ?>
+
             <a href="#express-interest" class="openday-cta"
-              >Register Interest →</a
+              ><?php echo esc_html($training['pathway_interest_label']); ?></a
             >
           </div>
         </div>
@@ -1291,54 +689,17 @@ $suggested_courses = get_field('suggested_courses');
       <!-- HOW TO APPLY -->
       <div class="lower-wrap">
         <div class="s-div">
-          <h2>How to <em>apply</em></h2>
+          <h2><?php echo theshala_highlight_text($training['application_heading']); ?></h2>
         </div>
         <div class="apply-steps">
-          <div class="apply-step">
-            <div class="apply-step-num">1</div>
-            <div>
-              <span class="apply-step-title">Submit your application</span>
-              <div class="apply-step-text">
-                Complete the application form and send us a copy of your
-                200-hour certificate at
-                <a href="mailto:teachertraining@theshala.co.uk"
-                  >teachertraining@theshala.co.uk</a
-                >. We aim to respond within 7 days.
-              </div>
-            </div>
-          </div>
-          <div class="apply-step">
-            <div class="apply-step-num">2</div>
-            <div>
-              <span class="apply-step-title">Book your modules as you go</span>
-              <div class="apply-step-text">
-                Once accepted, you book and pay a deposit for each module
-                individually as you choose them. The balance for each module is
-                due 3 weeks before the module starts.
-              </div>
-            </div>
-          </div>
-          <div class="apply-step">
-            <div class="apply-step-num">3</div>
-            <div>
-              <span class="apply-step-title"
-                >Complete your 300 hours within 5 years</span
-              >
-              <div class="apply-step-text">
-                Combine the 3 core modules (110 hrs) with 190 hrs of optional
-                modules at your own pace. On completion we issue your RYS 300
-                certificate. Any questions along the way? Just
-                <a href="mailto:teachertraining@theshala.co.uk">email us</a>.
-              </div>
-            </div>
-          </div>
-        </div>
-        <a
-          href="https://forms.office.com/Pages/ResponsePage.aspx?id=tLLKNRD4mEiDnO8jPFQT1J1Fn_kmT_xOgnbL8OFZO4JUMlpPNU5NSFg2WkExRDYzNVUwTjlXU0QxNi4u"
-          target="_blank"
-          class="apply-btn"
-          >Apply →</a
-        >
+<?php foreach ($training['application_steps'] as $index => $step) : ?>
+<div class="apply-step">
+<div class="apply-step-num"><?php echo esc_html($index + 1); ?></div>
+<div><span class="apply-step-title"><?php echo esc_html($step['step_title']); ?></span>
+<div class="apply-step-text programme-rich-copy"><?php echo $clean_rich_copy($step['step_content']); ?></div></div></div>
+<?php endforeach; ?>
+</div>
+<?php $render_link(array_merge((array) $training['training_application']['destination'], ['title' => $training['training_application']['final_label']]), 'apply-btn', '', false); ?>
       </div>
 
       <!-- RELATED COURSES -->
@@ -1355,10 +716,7 @@ $suggested_courses = get_field('suggested_courses');
                   letter-spacing: 0;
                   text-transform: none;
                 "
-              >
-                You might also
-                <em style="color: var(--pink); font-style: italic">like</em>
-              </h2>
+              ><?php echo $pink_heading($training['suggested_courses_heading']); ?></h2>
             </div>
             <div class="related-arrows">
               <button class="related-arrow" onclick="shiftRelated(-1)">
@@ -1384,7 +742,10 @@ $suggested_courses = get_field('suggested_courses');
 
             $course_link = get_permalink($course_id);
 
-            $course_image = get_field('course_card_image', $course_id);
+            $course_image = get_field('course_landscape_image', $course_id);
+            if (empty($course_image['url'])) {
+                $course_image = get_field('course_card_image', $course_id);
+            }
             $course_format = get_field('course_format', $course_id);
             $course_card_dates = get_field('course_card_dates', $course_id);
 
@@ -1465,15 +826,9 @@ $suggested_courses = get_field('suggested_courses');
       <div class="interest-section" id="express-interest">
         <div class="interest-inner">
           <div class="interest-copy">
-            <h2 class="interest-heading">Interested in the <em>300-hour?</em></h2>
-            <p class="interest-body">
-              Not ready to apply yet – or want to find out more about our modular training programme?
-              Register your interest and we'll be in touch with everything you need to know about the
-              training, upcoming modules and how to get started.
-            </p>
-            <p class="interest-reassure">
-              No commitment required · No spam, ever · Priority notification of upcoming modules
-            </p>
+            <h2 class="interest-heading"><?php echo theshala_highlight_text($training['interest_heading']); ?></h2>
+            <?php $render_copy($training['interest_intro'], 'interest-body'); ?>
+            <p class="interest-reassure"><?php echo esc_html($training['interest_note']); ?></p>
           </div>
           <div class="interest-form">
             <div class="interest-form-card">

@@ -237,6 +237,52 @@ blockquote.inline-quote {
   color: var(--aubergine);
   margin-bottom: 20px;
 }
+.programme-rich-copy > :where(p, ul, ol, blockquote) {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 0.75em;
+}
+.programme-rich-copy > :where(p, ul, ol, blockquote):last-child {
+  margin-bottom: 0;
+}
+.programme-rich-copy > :where(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+.intro-body.programme-rich-prose > p:not(:last-child) {
+  margin-bottom: 20px;
+}
+.mission-body-lg.programme-rich-prose > p:not(:last-child) {
+  margin-bottom: 18px;
+}
+.openday-copy.programme-rich-prose > p:not(:last-child) {
+  margin-bottom: 16px;
+}
+.core-modules-intro {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--charcoal-plum);
+  line-height: 1.55;
+  margin: 18px 0 0;
+  max-width: 760px;
+}
+
+.intro-body a,
+.optional-intro a {
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.openday-copy a {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.openday-copy a[href^="mailto:"] {
+  font-weight: 600;
+}
 .intro-note {
   font-size: 12px;
   line-height: 1.75;
@@ -1549,8 +1595,8 @@ blockquote.inline-quote {
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
-.rc {
-  height: 340px;
+.related-grid > .rc {
+  aspect-ratio: 4 / 3;
   position: relative;
   overflow: hidden;
   border-radius: 2px;
@@ -1571,6 +1617,7 @@ blockquote.inline-quote {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   filter: grayscale(100%) brightness(1) contrast(0.9);
   transition:
     transform 0.6s ease,
@@ -2462,10 +2509,9 @@ blockquote.inline-quote {
   .related-grid::-webkit-scrollbar-thumb {
     background: rgba(59, 19, 46, 0.2);
   }
-  .rc {
+  .related-grid > .rc {
     flex: 0 0 calc(50% - 6px);
     scroll-snap-align: start;
-    height: 300px;
   }
 
   /* Express interest */
@@ -2725,9 +2771,8 @@ blockquote.inline-quote {
     padding: 0 0 8px;
     gap: 10px;
   }
-  .rc {
+  .related-grid > .rc {
     flex: 0 0 100%;
-    height: 280px;
   }
 
   /* Express interest */
@@ -3192,6 +3237,10 @@ blockquote.inline-quote {
 }
 .t-card:hover {
   transform: translateY(-4px);
+}
+.t-card:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
 }
 .t-card-img {
   width: 100%;
@@ -3942,6 +3991,7 @@ blockquote.inline-quote {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  position: relative;
 }
 .cm-card-img {
   aspect-ratio: 4/3;
@@ -3952,6 +4002,7 @@ blockquote.inline-quote {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: none;
 }
 .cm-card-body {
   padding: 28px 28px 32px;
@@ -4024,6 +4075,18 @@ blockquote.inline-quote {
   color: var(--aubergine);
   border-color: var(--aubergine);
 }
+.cm-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cm-card-link:focus-visible::after {
+  box-shadow: inset 0 0 0 3px var(--aubergine);
+}
+.cm-card-text a {
+  position: relative;
+  z-index: 1;
+}
 .cm-card-next {
   font-family: "Jost", sans-serif;
   font-size: 11px;
@@ -4039,6 +4102,24 @@ blockquote.inline-quote {
 .cm-card-next strong {
   color: var(--aubergine);
   font-weight: 500;
+}
+.cm-card-next .programme-date {
+  display: block;
+  margin-top: 5px;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-transform: none;
+}
+.cm-card-next .programme-date > span {
+  display: block;
+}
+.cm-card-next .programme-date-month {
+  margin-bottom: 4px;
+  font-family: "Exquise", serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pink);
 }
 
 @media (max-width: 900px) {
