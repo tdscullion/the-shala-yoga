@@ -143,6 +143,11 @@
 .space-intro-inner > :is(.intro-left, .intro-right) > .intro-body {
   font-family: "Cormorant Garamond", serif;
 }
+@media (width > 900px) {
+  .space-intro-inner > :is(.intro-left, .intro-right) > .intro-body {
+    font-size: 18px;
+  }
+}
 .intro-.intro-right {
   padding-top: 12px;
 }

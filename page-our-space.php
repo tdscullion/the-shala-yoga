@@ -93,7 +93,7 @@ $derek_ireland_image = get_field('derek_ireland_image');
                 <div>
                   <strong
                     ><a
-                      href="https://www.vahni.com"
+                      href="https://www.vahnilondon.com/"
                       target="_blank"
                       rel="noopener"
                       >Vahni</a
