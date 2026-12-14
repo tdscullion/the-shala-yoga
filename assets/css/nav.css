@@ -10,7 +10,7 @@
 
 #announcementBar {
   background: var(--charcoal-plum);
-  padding: 8px 48px;
+  padding: 8px 48px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,7 +20,7 @@
 
 #announcementBar p {
   font-family: "Jost", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.9);
   text-align: center;
@@ -558,7 +558,7 @@ body.nav-open {
 
 @media (max-width: 900px) {
   #announcementBar {
-    padding: 8px 40px 8px 16px;
+    padding: 8px 40px 0 16px;
   }
   #announcementBar p {
     font-size: 10.5px;

@@ -140,6 +140,9 @@
   font-size: clamp(30px, 4vw, 52px);
   margin-bottom: 24px;
 }
+.space-intro-inner > :is(.intro-left, .intro-right) > .intro-body {
+  font-family: "Cormorant Garamond", serif;
+}
 .intro-.intro-right {
   padding-top: 12px;
 }

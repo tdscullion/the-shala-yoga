@@ -75,6 +75,14 @@
   gap: 72px;
   align-items: center;
 }
+.mission-band .mission-body p {
+  font-family: "Cormorant Garamond", serif;
+}
+@media (width > 900px) {
+  .mission-band .mission-body p {
+    font-size: 17px;
+  }
+}
 /* Pull quote uses shared feature-quote system (Cormorant italic, decorative pink quotes) */
 .feature-quote {
   position: relative;
