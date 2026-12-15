@@ -1,34 +1,31 @@
-/* ============================================================
-   THE SHALA — new-student-advice.js
-   Accordion for all sections on the new student info page.
-   Single-open per accordion group.
-   ============================================================ */
 (function () {
   "use strict";
 
-  document.querySelectorAll(".acc-trigger").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var item = btn.closest(".acc-item");
-      var body = item ? item.querySelector(".acc-body") : null;
-      var accordion = btn.closest(".accordion");
+  document.querySelectorAll(".accordion").forEach(function (accordion) {
+    accordion.addEventListener("click", function (event) {
+      var trigger = event.target.closest(".acc-trigger");
+      if (!trigger || trigger.closest(".accordion") !== accordion) return;
 
-      if (!item || !body || !accordion) return;
-
-      var isOpen = item.classList.contains("open");
-
-      accordion.querySelectorAll(".acc-item").forEach(function (i) {
-        i.classList.remove("open");
-
-        var b = i.querySelector(".acc-body");
-        if (b) {
-          b.classList.remove("open");
-        }
+      var opening = trigger.getAttribute("aria-expanded") === "false";
+      accordion.querySelectorAll(".acc-trigger").forEach(function (button) {
+        var open = button === trigger && opening;
+        button.setAttribute("aria-expanded", String(open));
+        button.closest(".acc-item").classList.toggle("open", open);
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
       });
-
-      if (!isOpen) {
-        item.classList.add("open");
-        body.classList.add("open");
-      }
     });
   });
+
+  var navigation = document.querySelector("#main-content > .page-jumpnav");
+  if (!navigation) return;
+
+  function updateOffset() {
+    var height = navigation.offsetHeight;
+    var top = parseFloat(getComputedStyle(navigation).top) || 0;
+    var padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    navigation.parentElement.style.setProperty("--student-jump-offset", Math.max(0, top + height + 12 - padding) + "px");
+  }
+
+  updateOffset();
+  new ResizeObserver(updateOffset).observe(navigation);
 })();

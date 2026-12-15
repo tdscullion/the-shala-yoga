@@ -1,18 +1,17 @@
-/* ══ ANNOUNCEMENT BAR — see snippet-a
-
-/* ══ JUMP NAV — aubergine, constrained to page width ══ */
-.page-jumpnav-wrap {
-  background: var(--aubergine);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  position: sticky;
-  top: 69px; /* nav (66px) + .nav-pink-rule (3px) */
-  z-index: 190;
+/* ══ JUMP NAV ══ */
+.student-orange-rule {
+  height: 3px;
+  background: var(--orange);
 }
 .page-jumpnav {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
-  max-width: 1280px;
-  margin: 0 auto;
+  background: var(--aubergine);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 69px;
+  z-index: 190;
 }
 .page-jumpnav a {
   font-family: "Jost", sans-serif;
@@ -22,14 +21,15 @@
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
-  padding: 14px 16px;
-  flex: 1;
+  padding: 14px 20px;
+  flex: 1 1 auto;
   text-align: center;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   transition:
     color 0.2s,
     background 0.2s;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .page-jumpnav a:last-child {
   border-right: none;
@@ -166,11 +166,11 @@
 .acc-body p:last-child {
   margin-bottom: 0;
 }
-.acc-body ul {
+.acc-body :is(ul, ol) {
   padding-left: 20px;
   margin-bottom: 12px;
 }
-.acc-body ul li {
+.acc-body :is(ul, ol) li {
   font-family: "Jost", sans-serif;
   font-size: 14px;
   line-height: 1.85;
@@ -321,7 +321,7 @@
   color: #fff;
   margin-bottom: 8px;
 }
-.bring-card p {
+.bring-card-body {
   font-size: 13.5px;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.82);
@@ -332,7 +332,7 @@
   background: rgba(255, 255, 255, 0.1);
   border-left: 3px solid var(--pink);
 }
-.bring-note p {
+.bring-note-copy {
   font-family: "Jost", sans-serif;
   font-size: 14px;
   font-weight: 300;
@@ -548,11 +548,6 @@
   .page-wrap {
     padding: 0 32px;
   }
-  .page-jumpnav a {
-    font-size: 8.5px;
-    padding: 12px 10px;
-    letter-spacing: 0.1em;
-  }
 }
 @media (max-width: 900px) {
   .hdr {
@@ -591,16 +586,6 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .page-jumpnav {
-    flex-wrap: wrap;
-  }
-  .page-jumpnav a {
-    flex: 0 0 50%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .page-jumpnav a:nth-child(2n) {
-    border-right: none;
-  }
 }
 @media (max-width: 600px) {
   .page-wrap {
@@ -610,14 +595,8 @@
   .bring-band {
     padding: 48px 0;
   }
-  .page-jumpnav-wrap {
+  .page-jumpnav {
     display: none;
-  }
-  .page-jumpnav a {
-    flex: 0 0 100%;
-    border-right: none;
-    font-size: 10px;
-    padding: 14px 12px;
   }
 }
 
@@ -693,4 +672,57 @@
 .acc-body.open,
 .acc-item.open .acc-body {
   display: block;
+}
+
+@media (max-width: 720px) {
+  .page-jumpnav a {
+    flex: 0 0 50%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+#main-content > section[id] {
+  scroll-margin-top: var(--student-jump-offset, 0px);
+}
+.bring-intro {
+  font-size: 15px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 640px;
+  margin-bottom: 0;
+}
+.student-weekend-quote { margin-top: 40px; }
+.student-travel-intro { margin-bottom: 24px; }
+.student-journey-link {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.student-journey-link a {
+  color: var(--pink);
+  text-decoration: none;
+  font-weight: 500;
+}
+.student-arrival-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+.student-social-instagram { background: var(--orange); }
+.student-social-facebook { background: var(--pink); }
+.student-social-youtube { background: var(--charcoal-plum); }
+.student-social-newsletter { background: var(--aubergine); }
+
+.student-rich > :is(p, ul, ol, blockquote) {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 0.8em;
+}
+.student-rich > :last-child {
+  margin-bottom: 0;
+}
+.student-rich :is(ul, ol) {
+  padding-inline-start: 1.4em;
 }
