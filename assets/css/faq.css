@@ -133,6 +133,7 @@
 }
 .page-jumpnav {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   background: var(--aubergine);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -149,13 +150,14 @@
   color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
   padding: 14px 20px;
-  flex: 1;
+  flex: 1 1 auto;
   text-align: center;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   transition:
     color 0.2s,
     background 0.2s;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .page-jumpnav a:last-child {
   border-right: none;
@@ -370,11 +372,11 @@
 .acc-body p:last-child {
   margin-bottom: 0;
 }
-.acc-body ul {
+.acc-body :is(ul, ol) {
   padding-left: 20px;
   margin-bottom: 12px;
 }
-.acc-body ul li {
+.acc-body :is(ul, ol) li {
   font-family: "Jost", sans-serif;
   font-size: 14px;
   line-height: 1.85;
@@ -394,6 +396,46 @@
 .acc-body strong {
   font-weight: 600;
   color: var(--text-dark);
+}
+
+#main-content > .section-band[id] {
+  scroll-margin-top: var(--faq-jump-offset, 0px);
+}
+
+.faq-rich > :is(p, ul, ol, blockquote) {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 0.8em;
+}
+.faq-rich > :last-child {
+  margin-bottom: 0;
+}
+.faq-rich :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+.faq-cpd-supporting {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  line-height: 1.78;
+  color: var(--charcoal-plum);
+}
+.faq-cpd-supporting > :not(:last-child) {
+  margin-bottom: 24px;
+}
+.faq-cpd-quote {
+  margin-top: 32px;
+}
+.faq-cpd-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 0, 98, 0.3);
+  padding-bottom: 2px;
 }
 
 /* ══ CPD INFO BAND ══ */

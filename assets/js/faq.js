@@ -5,17 +5,32 @@
 (function () {
   "use strict";
 
-  document.querySelectorAll(".acc-trigger").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var item = btn.closest(".acc-item");
-      var accordion = btn.closest(".accordion");
-      var isOpen = item.classList.contains("open");
+  document.querySelectorAll("#main-content .accordion").forEach(function (accordion) {
+    accordion.addEventListener("click", function (event) {
+      var trigger = event.target.closest(".acc-trigger");
+      if (!trigger || trigger.closest(".accordion") !== accordion) return;
 
-      accordion.querySelectorAll(".acc-item").forEach(function (i) {
-        i.classList.remove("open");
+      var opening = trigger.getAttribute("aria-expanded") === "false";
+      accordion.querySelectorAll(".acc-trigger").forEach(function (button) {
+        var open = button === trigger && opening;
+        button.setAttribute("aria-expanded", String(open));
+        button.closest(".acc-item").classList.toggle("open", open);
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
       });
-
-      if (!isOpen) item.classList.add("open");
     });
   });
+
+  var navigation = document.querySelector("#main-content > .page-jumpnav");
+  if (!navigation) return;
+
+  function updateOffset() {
+    var top = parseFloat(getComputedStyle(navigation).top) || 0;
+    var scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var offset = Math.max(0, top + navigation.offsetHeight + 12 - scrollPadding);
+    navigation.parentElement.style.setProperty("--faq-jump-offset", offset + "px");
+  }
+
+  updateOffset();
+  if ("ResizeObserver" in window) new ResizeObserver(updateOffset).observe(navigation);
+  else window.addEventListener("resize", updateOffset);
 })();
