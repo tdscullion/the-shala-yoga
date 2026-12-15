@@ -117,7 +117,7 @@ get_header(); ?>
             <p class="intro-body">
               Nestled in the ancient jungle of Sri Lanka, Ulpotha is a Buddhist
               off-grid eco village unlike anything else. There is no electricity
-              in the guest quarters, no Wi-Fi, no clocks on the wall — only the
+              in the guest quarters, no Wi-Fi, no clocks on the wall – only the
               rhythm of nature, the sound of the lake, and the slow, unhurried
               unfolding of each day.<br /><br />Our retreats here have been
               featured in The Guardian, which called the experience
@@ -131,12 +131,12 @@ get_header(); ?>
               <a
                 href="https://www.theguardian.com/travel/2016/sep/25/ulpotha-yoga-retreat-sri-lanka"
                 target="_blank"
-                >The Guardian — "Yoga in Sri Lanka: From Here to Serenity"</a
+                >The Guardian – "Yoga in Sri Lanka: From Here to Serenity"</a
               >
               <a
                 href="https://www.theguardian.com/travel/2003/mar/15/srilanka.restandrelaxation.guardiansaturdaytravelsection"
                 target="_blank"
-                >The Guardian — "Gently Does It: Sri Lankan Holidays"</a
+                >The Guardian – "Gently Does It: Sri Lankan Holidays"</a
               >
             </div>
           </div>
@@ -165,7 +165,7 @@ get_header(); ?>
         <div class="intro-pullquote">
           <span class="intro-pullquote-mark">&ldquo;</span>
           <p class="intro-pullquote-text">
-            A magical immersion in nature — where time stands still and
+            A magical immersion in nature – where time stands still and
             something essential returns.
           </p>
           <div class="intro-pullquote-attr">
@@ -181,23 +181,23 @@ get_header(); ?>
           <div class="venue-left">
             <span class="section-eyebrow">The Venue</span>
             <h2 class="section-heading">
-              Ulpotha — <em>extraordinary</em> by any measure
+              Ulpotha – <em>extraordinary</em> by any measure
             </h2>
             <p class="venue-desc">
               "This has to be the most extraordinary retreat venue we have ever
-              hosted at, in 20+ years of running retreats."<br />— Gingi Lee,
+              hosted at, in 20+ years of running retreats."<br />– Gingi Lee,
               The Shala
             </p>
             <p class="venue-body">
               Set in the ancient north-west highlands of Sri Lanka, Ulpotha is
               an organic eco village and internationally celebrated yoga
-              retreat. It operates entirely off-grid — no electricity in the
+              retreat. It operates entirely off-grid – no electricity in the
               guest cadjan huts, no Wi-Fi, no artificial noise. Just the sounds
               of the jungle, birdsong and the lake that forms the heart of
-              village life.<br /><br />The yoga sala is open to the surrounding
+              village life.<br /><br />The yoga shala is open to the surrounding
               jungle. Accommodation is in traditional cadjan-thatched huts. All
               food is grown on the Ulpotha farm using organic, biodynamic
-              principles — Sri Lankan cuisine at its most wholesome and
+              principles – Sri Lankan cuisine at its most wholesome and
               delicious. Ayurvedic therapies and massage are available
               throughout the retreat.
             </p>
@@ -208,7 +208,7 @@ get_header(); ?>
               </div>
               <div class="venue-feature">
                 <div class="venue-feature-dot"></div>
-                <p>Open-air yoga sala in the jungle</p>
+                <p>Open-air yoga shala in the jungle</p>
               </div>
               <div class="venue-feature">
                 <div class="venue-feature-dot"></div>
@@ -262,7 +262,7 @@ get_header(); ?>
             <span class="section-eyebrow">A Typical Day</span>
             <h2 class="section-heading">The <em>rhythm</em> of retreat life</h2>
             <p>
-              Days at Ulpotha unfold gently — without schedules to keep or
+              Days at Ulpotha unfold gently – without schedules to keep or
               screens to check. This is how we suggest you imagine your time
               there.
             </p>
@@ -274,8 +274,8 @@ get_header(); ?>
                 <h3 class="rhythm-title">Morning <em>practice</em></h3>
                 <p class="rhythm-body">
                   As the sun rises over the lake and the jungle stirs, we gather
-                  in the open-air yoga sala for morning practice with Gingi.
-                  Each session is grounding, attentive and deeply nourishing — a
+                  in the open-air yoga shala for morning practice with Gingi.
+                  Each session is grounding, attentive and deeply nourishing – a
                   gift to begin the day.
                 </p>
               </div>
@@ -294,8 +294,8 @@ get_header(); ?>
                 <h3 class="rhythm-title">Evening <em>practice</em></h3>
                 <p class="rhythm-body">
                   As the heat softens and the light turns golden, we return to
-                  the sala for an afternoon session. Slower and more meditative,
-                  this practice draws the day inward — pranayama, yin,
+                  the shala for an afternoon session. Slower and more meditative,
+                  this practice draws the day inward – pranayama, yin,
                   restorative or gentle vinyasa.
                 </p>
               </div>
@@ -305,7 +305,7 @@ get_header(); ?>
                 <p class="rhythm-body">
                   Communal meals made from produce grown on the land. Lanterns
                   and starlight instead of electric light. Space for
-                  conversation, silence, laughter — and the rare luxury of
+                  conversation, silence, laughter – and the rare luxury of
                   simply being present with others.
                 </p>
               </div>
@@ -350,11 +350,11 @@ get_header(); ?>
               knowledge of asana, pranayama and yoga philosophy with a genuine
               care for each student's individual journey.<br /><br />Having led
               retreats from the Scottish Highlands to Morocco, India and Sri
-              Lanka, Gingi knows Ulpotha intimately — he has returned there
+              Lanka, Gingi knows Ulpotha intimately – he has returned there
               many times and describes it as unlike anywhere else he has taken
               students. His presence makes this retreat not just a beautiful
               travel experience, but a genuinely transformative one.<br /><br />Gingi's
-              approach to teaching on retreat is intuitive and responsive —
+              approach to teaching on retreat is intuitive and responsive –
               reading the group each morning and evening, offering practices
               that meet people exactly where they are.
             </p>
@@ -368,7 +368,7 @@ get_header(); ?>
           <div class="exp-header">
             <span class="section-eyebrow">The Full Picture</span>
             <h2 class="section-heading">What this retreat <em>offers</em></h2>
-            <p>Beyond yoga — a complete change of state, body and mind.</p>
+            <p>Beyond yoga – a complete change of state, body and mind.</p>
           </div>
           <div class="exp-grid">
             <div class="exp-card">
@@ -377,10 +377,10 @@ get_header(); ?>
                 Morning &amp; afternoon <em>yoga</em>
               </h3>
               <p class="exp-card-body">
-                Two guided sessions daily with Gingi in the open-air sala.
+                Two guided sessions daily with Gingi in the open-air shala.
                 Morning practice tends toward dynamic and energising; evenings
                 lean into stillness, pranayama, yin and restorative work. All
-                levels welcome — the retreat is nourishing for experienced
+                levels welcome – the retreat is nourishing for experienced
                 practitioners and beginners alike.
               </p>
             </div>
@@ -390,7 +390,7 @@ get_header(); ?>
               <p class="exp-card-body">
                 Ulpotha's skilled Ayurvedic practitioners offer a range of
                 treatments and massages throughout your stay. These are bookable
-                directly and are deeply restorative — many guests describe them
+                directly and are deeply restorative – many guests describe them
                 as among the most powerful bodywork they have ever received.
               </p>
             </div>
@@ -399,7 +399,7 @@ get_header(); ?>
               <h3 class="exp-card-title">Nature &amp; <em>community</em></h3>
               <p class="exp-card-body">
                 Swimming in the ancient lake, walking through jungle to the
-                Buddhist temple, cycling to nearby villages — and sharing it all
+                Buddhist temple, cycling to nearby villages – and sharing it all
                 with a small group of like-minded people. Ulpotha creates the
                 conditions for real connection, the kind that often lasts long
                 after the retreat ends.
@@ -411,7 +411,7 @@ get_header(); ?>
               <p class="exp-card-body">
                 All meals are prepared using produce grown on the Ulpotha farm
                 using biodynamic and organic principles. Sri Lankan cooking at
-                its most vibrant, wholesome and delicious — eaten communally, by
+                its most vibrant, wholesome and delicious – eaten communally, by
                 lantern light, at long shared tables.
               </p>
             </div>
@@ -421,7 +421,7 @@ get_header(); ?>
               <p class="exp-card-body">
                 No Wi-Fi in your accommodation. No electricity in the huts. No
                 notifications, no feeds, no noise. Just the lake, the jungle,
-                the stars — and the profound rest that comes when you stop being
+                the stars – and the profound rest that comes when you stop being
                 available to the world and become available to yourself.
               </p>
             </div>
@@ -432,9 +432,9 @@ get_header(); ?>
               </h3>
               <p class="exp-card-body">
                 The Shala has been running international retreats for over two
-                decades — to Morocco, India, Italy, the Scottish Highlands and
-                many places in between. Ulpotha is the venue our teachers return
-                to again and again. It is, quite simply, the best we have found.
+                decades – to Morocco, India, Italy, the Scottish Highlands and
+                many places in between. Ulpotha is the venue Gingi returns to
+                again and again. It is, quite simply, the best we have found.
               </p>
             </div>
           </div>
@@ -561,7 +561,7 @@ get_header(); ?>
                       </div>
                       <p class="acc-body-text" style="margin-top: 14px">
                         Prices are per person and are set and processed by
-                        Ulpotha. Early Bird rates are subject to availability —
+                        Ulpotha. Early Bird rates are subject to availability –
                         please enquire directly.
                       </p>
                     </div>
@@ -642,16 +642,16 @@ get_header(); ?>
                     <div class="acc-panel-inner">
                       <ul class="info-list">
                         <li>
-                          No electricity in guest huts — a full digital detox
+                          No electricity in guest huts – a full digital detox
                         </li>
                         <li>All levels of yoga experience welcome</li>
                         <li>
-                          Maximum group size: intimate — spaces are limited
+                          Maximum group size: intimate – spaces are limited
                         </li>
                         <li>All dietary requirements catered for</li>
                         <li>
                           Malaria prophylaxis &amp; travel vaccinations
-                          advisable — consult your GP
+                          advisable – consult your GP
                         </li>
                       </ul>
                     </div>
@@ -678,7 +678,7 @@ get_header(); ?>
                   <h3 class="booking-h3">Get in touch <em>with Ulpotha</em></h3>
                   <p class="booking-body">
                     If you'd like to know more about what to expect on retreat,
-                    or anything else before booking — Ulpotha would love to hear
+                    or anything else before booking – Ulpotha would love to hear
                     from you.
                   </p>
                 </div>
@@ -719,7 +719,7 @@ get_header(); ?>
           <h2 class="cta-title">Ready to go to <em>Ulpotha?</em></h2>
           <p class="cta-body">
             Places are limited and fill quickly. Book directly with Ulpotha now
-            — or message them if you have questions about the retreat first.
+            – or message them if you have questions about the retreat first.
           </p>
           <div class="cta-btns">
             <a
