@@ -108,33 +108,6 @@
   align-items: center;
   flex-wrap: wrap;
 }
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10.5px;
-  color: var(--charcoal);
-  opacity: 0.7;
-  letter-spacing: 0.06em;
-}
-.legend-dot {
-  width: 9px;
-  height: 9px;
-  flex-shrink: 0;
-}
-.legend-dot.studio {
-  background: var(--pink);
-}
-.legend-dot.live {
-  background: var(--orange);
-}
-.legend-dot.both {
-  background: linear-gradient(90deg, var(--pink) 0 50%, var(--orange) 50% 100%);
-}
-.legend-dot.free {
-  background: var(--greige);
-  border: 1px solid #bbb;
-}
 /* ── ALTERNATING ROW COLOURS ── */
 .cal-table tbody tr:nth-child(even) {
   background: var(--chalk);
@@ -194,6 +167,11 @@
 }
 
 /* Body content */
+.flagship-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 .flagship-card-.flagship-card-eyebrow {
   font-family: "Jost", sans-serif;
   font-size: 9px;
@@ -428,33 +406,16 @@ td.td-format {
   white-space: nowrap;
 }
 .fp-studio {
-  background: var(--pinked);
-  color: var(--pink);
+  background: var(--pinked-linen);
+  color: color-mix(in srgb, var(--pink) 75%, var(--aubergine));
 }
 .fp-live {
   background: #fef3e2;
   color: #9c6400;
 }
-/* Hybrid: split fill — pink + orange, no third colour */
-.fp-both {
-  background: linear-gradient(90deg, var(--pinked) 0 50%, #fef3e2 50% 100%);
-  color: var(--charcoal);
-  padding: 0;
-  border: none;
-}
-.fp-both .fp-half {
-  display: inline-block;
-  padding: 4px 8px;
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1;
-}
-.fp-both .fp-half-l {
-  color: var(--pink);
-}
-.fp-both .fp-half-r {
-  color: #9c6400;
+.fp-hybrid {
+  background: color-mix(in srgb, var(--light-plum) 24%, var(--white));
+  color: var(--aubergine);
 }
 .fp-free {
   background: var(--linen);
@@ -780,9 +741,6 @@ a.philo-main:hover {
   }
   .legend {
     gap: 10px 14px;
-  }
-  .legend-item {
-    font-size: 10px;
   }
 
   .main {

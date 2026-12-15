@@ -11,6 +11,32 @@ $hero_button_1_text = get_field('hero_button_1_text');
 $hero_button_1_link = get_field('hero_button_1_link');
 $hero_button_2_text = get_field('hero_button_2_text');
 $hero_button_2_link = get_field('hero_button_2_link');
+
+$delivery_tokens = static function ($value) {
+    $value = strtolower(trim(html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    $parts = preg_split('~\s*(?:[/+&]|\b(?:or|and)\b)\s*~', $value);
+    $tokens = [];
+    foreach ($parts as $part) {
+        $part = preg_replace('/\s+/u', ' ', trim($part));
+        if ($part === 'hybrid') {
+            return ['studio', 'live'];
+        }
+        $token = match ($part) {
+            'studio', 'in studio' => 'studio',
+            'live', 'livestream', 'virtual livestream', 'online' => 'live',
+            'on demand' => 'ondemand',
+            default => null,
+        };
+        if ($token !== null) {
+            $tokens[$token] = true;
+        }
+    }
+    return array_keys($tokens);
+};
+$resolve_delivery_format = static function ($card_format, $course_format) {
+    $card_format = trim((string) $card_format);
+    return $card_format !== '' ? $card_format : trim((string) $course_format);
+};
 ?>
 
  <main id="main-content">
@@ -83,11 +109,11 @@ $hero_button_2_link = get_field('hero_button_2_link');
    
 
       <!-- FLAGSHIP PROGRAMMES -->
-      <header class="section-label">
+      <header class="section-label" id="flagship-label">
         <h2>Flagship <em>Programmes</em></h2>
       </header>
 
-      <section class="flagship-grid">
+      <section class="flagship-grid" data-filter-results="flagship-label">
         <!-- 200-Hour -->
         <a
           href="<?php echo esc_url(home_url('/200-hour/')); ?>"
@@ -116,7 +142,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
           <div class="fc-title">200-Hour Teacher Training</div>
           <div class="fc-teacher">Gingi Lee &amp; Charli Van Ness</div>
           <div class="fc-desc">
-            Described by graduates as transformational and life-changing — a
+            Described by graduates as transformational and life-changing – a
             deeply immersive journey into teaching, practice and self-enquiry
             rooted in 29 years of Shala lineage. Level 1.
           </div>
@@ -161,7 +187,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
           <div class="fc-title">300-Hour Teacher Training</div>
           <div class="fc-teacher">Full Teaching Faculty</div>
           <div class="fc-desc">
-            Our Level 2 programme — build a specialised portfolio across CPDs
+            Our Level 2 programme – build a specialised portfolio across CPDs
             and core modules at a pace that works for your life. Combine In
             Studio and Livestream.
           </div>
@@ -184,7 +210,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
           <h2>Upcoming <em>Courses</em></h2>
       </header>
 
-      <section class="grid" id="grid-2026">
+      <section class="grid" id="grid-2026" data-filter-results="sec-2026">
 
       <?php
       $today = date('Ymd');
@@ -246,8 +272,10 @@ $hero_button_2_link = get_field('hero_button_2_link');
               $course_delivery_type = get_field('course_card_delivery_type', $course_id);
               $course_instructors = get_field('course_instructors', $course_id);
 
+              $format_label = $resolve_delivery_format($course_delivery_type, $course_format);
+              $filter_tags = $delivery_tokens($format_label);
               // On Demand courses are displayed in their own section below.
-              if ($course_delivery_type === 'On Demand') {
+              if ($filter_tags === ['ondemand']) {
                   continue;
               }
 
@@ -265,26 +293,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                   $teacher_names = implode(', ', $names);
               }
 
-              $format_label = $course_delivery_type ?: $course_format;
-
-              /* Filter tags */
-              $filter_tags = ['all'];
-
-              $format_string = strtolower($format_label);
-
-              if (strpos($format_string, 'studio') !== false) {
-                  $filter_tags[] = 'studio';
-              }
-
-              if (
-                  strpos($format_string, 'live') !== false ||
-                  strpos($format_string, 'livestream') !== false ||
-                  strpos($format_string, 'online') !== false
-              ) {
-                  $filter_tags[] = 'live';
-              }
-
-              $filter_tags = implode(' ', array_unique($filter_tags));
+              $filter_tags = implode(' ', $filter_tags);
 
               $is_image_card = $card_index % 2 !== 0;
 
@@ -417,8 +426,9 @@ $hero_button_2_link = get_field('hero_button_2_link');
       </section>
 
 
+      <div class="cpd-results-end">
       <!-- ON DEMAND -->
-      <section class="od-section" id="od-section">
+      <section class="od-section" id="od-section" data-filter-results>
         <div class="od-inner">
           <header class="section-label" style="margin: 0 0 24px 0; padding: 0">
             <h2>On Demand <em>Courses</em></h2>
@@ -442,10 +452,16 @@ $hero_button_2_link = get_field('hero_button_2_link');
                     'title'      => 'ASC',
                 ],
                 'meta_query'     => [
+                    'relation' => 'OR',
                     [
                         'key'     => 'course_card_delivery_type',
-                        'value'   => 'On Demand',
-                        'compare' => '=',
+                        'value'   => '^[[:space:]]*on[[:space:]]+demand[[:space:]]*$',
+                        'compare' => 'REGEXP',
+                    ],
+                    [
+                        'key'     => 'course_format',
+                        'value'   => '^[[:space:]]*on[[:space:]]+demand[[:space:]]*$',
+                        'compare' => 'REGEXP',
                     ],
                 ],
             ]);
@@ -455,6 +471,13 @@ $hero_button_2_link = get_field('hero_button_2_link');
                     $on_demand_courses->the_post();
 
                     $course_id = get_the_ID();
+                    $format_label = $resolve_delivery_format(
+                        get_field('course_card_delivery_type', $course_id),
+                        get_field('course_format', $course_id)
+                    );
+                    if ($delivery_tokens($format_label) !== ['ondemand']) {
+                        continue;
+                    }
                     $course_link = theshala_get_course_listing_url($course_id);
                     $course_title = get_field('short_title', $course_id) ?: get_the_title($course_id);
                     $course_image = get_field('course_card_image', $course_id);
@@ -474,7 +497,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
                     $card_tint = $on_demand_tints[$on_demand_courses->current_post % count($on_demand_tints)];
                     ?>
 
-                    <article class="od-card" style="--tint: <?php echo esc_attr($card_tint); ?>">
+                    <article class="od-card" data-tags="ondemand" style="--tint: <?php echo esc_attr($card_tint); ?>">
                       <a
                         href="<?php echo esc_url($course_link); ?>"
                         class="card-full-link"
@@ -495,7 +518,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
 
                       <div class="od-content">
                         <div class="od-tag-row">
-                          <span class="od-tag">On Demand</span>
+                          <span class="od-tag"><?php echo esc_html($format_label); ?></span>
                         </div>
 
                         <div class="od-card-title"><?php echo esc_html($course_title); ?></div>
@@ -529,7 +552,8 @@ $hero_button_2_link = get_field('hero_button_2_link');
       </section>
 
       <div id="empty-state">
-        <p>No courses match that filter — try a different combination.</p>
+        <p>No courses match that filter – try a different combination.</p>
+      </div>
       </div>
 
       <!-- PINK CTA BANNER -->
@@ -537,7 +561,7 @@ $hero_button_2_link = get_field('hero_button_2_link');
         <h3>Stay up to <em>date</em></h3>
         <p>
           Join our newsletter for first access to new modules, retreats and
-          teacher trainings — or book a call to talk through your path.
+          teacher trainings – or book a call to talk through your path.
         </p>
         <div class="pink-cta-btns">
           <a

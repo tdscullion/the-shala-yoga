@@ -857,10 +857,14 @@
 }
 
 /* ══ ON DEMAND ══ */
+.cpd-results-end {
+  background: var(--chalk);
+  padding-bottom: 60px;
+}
 .od-section {
   background: var(--chalk);
   margin-top: 0;
-  padding: 60px 48px;
+  padding: 60px 48px 0;
 }
 .od-inner {
   max-width: 1240px;
@@ -1168,8 +1172,11 @@
     padding-left: 20px;
     padding-right: 20px;
   }
+  .cpd-results-end {
+    padding-bottom: 48px;
+  }
   .od-section {
-    padding: 48px 20px;
+    padding: 48px 20px 0;
   }
   .pink-cta {
     padding-top: 56px;

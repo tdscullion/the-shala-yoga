@@ -40,15 +40,9 @@ $flagship_cards = get_field('course_flagship_cards');
         <div class="legend-row-inner">
           <span class="legend-label">Format:</span>
           <div class="legend">
-            <div class="legend-item">
-              <span class="legend-dot studio"></span> In Studio
-            </div>
-            <div class="legend-item">
-              <span class="legend-dot live"></span> Livestream
-            </div>
-            <div class="legend-item">
-              <span class="legend-dot both"></span> Studio &amp; Livestream
-            </div>
+            <span class="format-pill fp-studio">In Studio</span>
+            <span class="format-pill fp-live">Livestream</span>
+            <span class="format-pill fp-hybrid">Studio &amp; Livestream</span>
           </div>
         </div>
       </div>
@@ -70,6 +64,9 @@ $flagship_cards = get_field('course_flagship_cards');
                 $card_price = $card['card_price'];
                 $card_price_sub = $card['card_price_sub'];
                 $card_button = $card['card_button'];
+                $card_button_label = in_array($card_style, ['flagship-200', 'flagship-300'], true)
+                    ? 'Find Out More'
+                    : ($card_button['title'] ?? '');
                 $card_button_orange = $card['card_button_orange'];
                 ?>
 
@@ -126,7 +123,7 @@ $flagship_cards = get_field('course_flagship_cards');
                                 class="flagship-card-cta <?php echo $card_button_orange ? 'is-orange' : ''; ?>"
                                 target="<?php echo esc_attr($card_button['target']); ?>"
                             >
-                                <?php echo esc_html($card_button['title']); ?>
+                                <?php echo esc_html($card_button_label); ?>
                             </a>
                         <?php endif; ?>
                     </div>
@@ -199,14 +196,13 @@ $flagship_cards = get_field('course_flagship_cards');
                         $format_label = $course_format;
                     }
 
-                    $format_class = 'fp-live';
-
-                    if (stripos($format_label, 'studio') !== false) {
-                        $format_class = 'fp-studio';
-                    } elseif (stripos($format_label, 'online') !== false || stripos($format_label, 'livestream') !== false) {
-                        $format_class = 'fp-live';
-                    } elseif (stripos($format_label, 'hybrid') !== false) {
+                    $has_studio = stripos((string) $format_label, 'studio') !== false;
+                    $has_livestream = stripos((string) $format_label, 'livestream') !== false
+                        || stripos((string) $format_label, 'online') !== false;
+                    if (stripos((string) $format_label, 'hybrid') !== false || ($has_studio && $has_livestream)) {
                         $format_class = 'fp-hybrid';
+                    } else {
+                        $format_class = $has_studio ? 'fp-studio' : 'fp-live';
                     }
 
                     $teacher_names = '';
