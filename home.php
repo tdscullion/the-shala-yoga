@@ -12,7 +12,7 @@ $hero_subtitle = get_field('hero_subtitle', $blog_page_id);
       <section class="hero-standard bg-pinked-linen text-on-light">
         <div class="hero-standard-inner">
           <img
-            class="hero-standard-spiral"
+            class="hero-standard-spiral spiral-rotate"
             src="<?php echo esc_url(get_template_directory_uri() . '/assets/spirals/spiral-3-cropped.png'); ?>"
             alt=""
             aria-hidden="true"
@@ -185,15 +185,6 @@ $hero_subtitle = get_field('hero_subtitle', $blog_page_id);
       <?php endif; ?>
 
       <!-- POSTS GRID -->
-       <?php
-        $paged = get_query_var('paged') ? get_query_var('paged') : 1;
-
-        query_posts(array(
-            'post_type'      => 'post',
-            'posts_per_page' => 9,
-            'paged'          => $paged,
-        ));
-        ?>
       <section class="posts-section">
         <div class="posts-inner">
           <div class="posts-header">
@@ -202,11 +193,11 @@ $hero_subtitle = get_field('hero_subtitle', $blog_page_id);
             <?php
             global $wp_query;
 
-            $posts_per_page = (int) $wp_query->query_vars['posts_per_page'];
-            $current_page   = max(1, get_query_var('paged'));
+            $posts_per_page = (int) $wp_query->get('posts_per_page');
+            $current_page   = max(1, (int) $wp_query->get('paged'));
 
             $start = (($current_page - 1) * $posts_per_page) + 1;
-            $end   = min($start + $posts_per_page - 1, $wp_query->found_posts);
+            $end   = min($start + $wp_query->post_count - 1, $wp_query->found_posts);
             ?>
 
             <?php if ($wp_query->found_posts > 0) : ?>
@@ -463,7 +454,7 @@ $hero_subtitle = get_field('hero_subtitle', $blog_page_id);
 
                             <div class="post-card-foot">
                                 <span class="post-card-date">
-                                    <?php echo esc_html(get_the_date('M Y')); ?>
+                                    <?php echo esc_html(get_the_date('Y-m') === '2021-12' ? 'Archive' : get_the_date('M Y')); ?>
                                 </span>
 
                                 <span class="post-card-read">Read more →</span>

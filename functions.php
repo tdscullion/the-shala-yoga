@@ -179,6 +179,13 @@ function theshala_faculty_archive_posts($query) {
 }
 add_action('pre_get_posts', 'theshala_faculty_archive_posts');
 
+function theshala_blog_posts_per_page($query) {
+    if (!is_admin() && $query->is_main_query() && $query->is_home() && !$query->is_feed()) {
+        $query->set('posts_per_page', 9);
+    }
+}
+add_action('pre_get_posts', 'theshala_blog_posts_per_page');
+
 function theshala_enqueue_assets() {
     wp_enqueue_style(
         'theshala-style',
