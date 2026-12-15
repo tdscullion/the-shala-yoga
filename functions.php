@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 require_once __DIR__ . '/template-parts/300-hour-editor-prefill.php';
 require_once __DIR__ . '/template-parts/new-student-editor-prefill.php';
 require_once __DIR__ . '/template-parts/faq-editor-prefill.php';
+require_once __DIR__ . '/template-parts/terms-editor-prefill.php';
 // For highlighted text and line breaks
 function theshala_highlight_text($text) {
     if (!$text) {

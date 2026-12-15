@@ -3,43 +3,107 @@
 /* ══ HEADER — aubergine with faded spiral ══ */
 
 /* ══ JUMP NAV ══ */
-.page-jumpnav-wrap {
+.terms-page > .orange-rule {
+  height: 3px;
+  background: var(--orange);
+  width: 100%;
+}
+.terms-page > .page-jumpnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   background: var(--aubergine);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: sticky;
   top: 69px; /* nav (66px) + .nav-pink-rule (3px) */
   z-index: 190;
 }
-.page-jumpnav {
-  display: flex;
-  align-items: stretch;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-.page-jumpnav a {
+.terms-page > .page-jumpnav a {
   font-family: "Jost", sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
-  padding: 13px 16px;
-  flex: 1;
+  padding: 14px 20px;
+  flex: 1 1 auto;
   text-align: center;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
   transition:
     color 0.2s,
     background 0.2s;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.page-jumpnav a:last-child {
+.terms-page > .page-jumpnav a:last-child {
   border-right: none;
 }
-.page-jumpnav a:hover {
+.terms-page > .page-jumpnav a:hover,
+.terms-page > .page-jumpnav a.active {
   color: var(--orange);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.terms-page > .section-band[id] {
+  scroll-margin-top: var(--terms-jump-offset, 0px);
+}
+
+.terms-page .terms-intro-copy {
+  margin-top: 18px;
+}
+
+.terms-page :is(.terms-intro-copy, .terms-cta-copy) > :is(p, ul, ol) {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 0.8em;
+}
+
+.terms-page :is(.terms-intro-copy, .terms-cta-copy) > :last-child {
+  margin-bottom: 0;
+}
+
+.terms-page .terms-intro-copy a {
+  color: var(--pink);
+  border-bottom: 1px solid rgba(212, 0, 98, 0.25);
+}
+
+.terms-page .terms-cta-inner {
+  max-width: 900px;
+}
+
+.terms-page .acc-body-inner {
+  min-height: 0;
+}
+
+.terms-page :is(.acc-body, .terms-intro-copy, .terms-cta-copy) ol,
+.terms-page :is(.terms-intro-copy, .terms-cta-copy) ul {
+  padding-inline-start: 20px;
+}
+
+.terms-page .acc-body ol {
+  margin-bottom: 12px;
+}
+
+.terms-page .acc-body ol > li {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--charcoal-plum);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 720px) {
+  .terms-page > .page-jumpnav a {
+    flex: 0 0 50%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 600px) {
+  .terms-page > .page-jumpnav {
+    display: none;
+  }
 }
 
 /* ══ PAGE UTILS ══ */
@@ -306,16 +370,6 @@
   .page-wrap {
     padding: 0 32px;
   }
-  .page-jumpnav {
-    flex-wrap: wrap;
-  }
-  .page-jumpnav a {
-    flex: 0 0 50%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .page-jumpnav a:nth-child(2n) {
-    border-right: none;
-  }
   .section-band {
     padding: 48px 0;
   }
@@ -323,15 +377,6 @@
 @media (max-width: 600px) {
   .page-wrap {
     padding: 0 22px;
-  }
-  .page-jumpnav-wrap {
-    display: none;
-  }
-  .page-jumpnav a {
-    flex: 0 0 100%;
-    border-right: none;
-    font-size: 10px;
-    padding: 14px 12px;
   }
   .acc-trigger {
     padding: 18px 0;
