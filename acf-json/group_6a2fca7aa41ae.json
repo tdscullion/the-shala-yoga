@@ -3025,24 +3025,6 @@
             ]
         },
         {
-            "key": "field_shala200_course_form_tab",
-            "label": "Course Form Code",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0,
-            "selected": 0
-        },
-        {
             "key": "field_shala200_momence_form_code",
             "label": "Momence Form Code",
             "name": "momence_form_code",
@@ -3086,5 +3068,5 @@
     "enable_acf_abilities": true,
     "ai_description": "",
     "allow_ai_access": false,
-    "modified": 1797431337
+    "modified": 1797433709
 }
