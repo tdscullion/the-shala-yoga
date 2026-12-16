@@ -17,11 +17,11 @@ $gallery_retreats_images = get_field('gallery_retreats_images');
       <section class="gallery-section">
         <div class="gallery-inner">
           <div class="gallery-head">
-            <div class="gallery-eyebrow">— life at the shala —</div>
+            <div class="gallery-eyebrow">– life at the shala –</div>
             <h2 class="gallery-h2">A space <em>of practice</em></h2>
             <div class="gallery-rule"></div>
             <p class="gallery-sub">
-              Twenty-nine years of teaching, training and gathering — moments of
+              Twenty-nine years of teaching, training and gathering – moments of
               stillness, connection and quiet effort.
             </p>
           </div>

@@ -65,7 +65,7 @@ $hero_subtitle = get_field('hero_subtitle');
           </blockquote>
           <div class="mission-body">
             <p>
-              We know that teacher training is a significant investment —
+              We know that teacher training is a significant investment –
               financially and energetically. This Shala bursary covers 50% of
               the training fee and is open to applicants for our 200-hour, CPD
               &amp; 300 hour modules.
@@ -160,7 +160,7 @@ $hero_subtitle = get_field('hero_subtitle');
 
           <div class="elig-note">
             <p>
-              If you're unsure, you're welcome to apply — but we encourage you
+              If you're unsure, you're welcome to apply – but we encourage you
               to self-assess <em>honestly and respectfully</em> before doing so.
               We have one bursary per course and want the bursary to reach those
               who genuinely need it most and who are most likely to contribute
@@ -224,7 +224,7 @@ $hero_subtitle = get_field('hero_subtitle');
                     <span class="apply-step-title">Notification</span>
                     <div class="apply-step-text">
                       Successful applicants are notified 3–6 weeks before the
-                      course begins. A place is held for 7 days — your deposit
+                      course begins. A place is held for 7 days – your deposit
                       will be required to confirm it.
                     </div>
                   </div>
@@ -327,7 +327,7 @@ $hero_subtitle = get_field('hero_subtitle');
                 all our upcoming courses and CPDs.
               </p>
               <a
-                href="#"
+                href="/yoga-teacher-training-calendar/"
                 style="
                   display: inline-block;
                   margin-top: 16px;
@@ -355,12 +355,12 @@ $hero_subtitle = get_field('hero_subtitle');
           'heading' => 'Bursary <em>stories</em>',
           'featured' => ['quote' => 'The bursary provided me with this wonderful opportunity at the Shala which is such an awesome place to learn and practice. Everybody I met there was super kind and inspiring.', 'author' => 'A.F. · Yin Yoga with Melanie Cooper'],
           'cards' => [
-              ['quote' => 'Receiving the bursary for the training has hugely impacted me and my students and the area we are based in. Without this help from the Shala I would really struggle to be able to afford the trainings — teaching in a low income and diverse area means I keep fees very low and even free for those who need it.', 'author' => 'Stephanie R.', 'detail' => 'Creative Sequencing'],
+              ['quote' => 'Receiving the bursary for the training has hugely impacted me and my students and the area we are based in. Without this help from the Shala I would really struggle to be able to afford the trainings – teaching in a low income and diverse area means I keep fees very low and even free for those who need it.', 'author' => 'Stephanie R.', 'detail' => 'Creative Sequencing'],
               ['quote' => 'I am a strong believer of encouraging diversity within the studio space. I believe in the value of having a diverse mix of teachers within the yoga space, and one of the reasons why I wanted to be a yoga teacher is to encourage this. I am now teaching Yin Yoga in a few studios and gyms in London.', 'author' => 'Liz M.', 'detail' => 'Yin Yoga with Norman Blair'],
               ['quote' => 'I am writing to express my heartfelt gratitude for being selected as a recipient of a bursary for the Yoga Nidra course. Your belief in my potential and commitment to supporting my journey means more than words can convey.', 'author' => 'Sheraleigh S.', 'detail' => 'Yoga Nidra'],
               ['quote' => 'One of my most favourite spaces to learn and make meaningful connections with other yoga teachers. It genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation.', 'author' => 'S.P.', 'detail' => 'Creative Sequencing 2025'],
-              ['quote' => 'The 30hr Yin Yoga teacher training with Melanie Cooper provided the fire I needed to get going with my teaching. Generosity is definitely a word I would associate with my time on this course — the space, fellow students, staff and the generosity of knowledge being shared were all fantastic.', 'author' => 'Lisa Y.', 'detail' => 'Yin Yoga with Melanie Cooper'],
-              ['quote' => 'My 3 days with Anne and the other course attendees was wonderful. Anne teaches from the heart and she is so inspirational. There\'s so much more to this course than the practicals — learning about holding space, ceremonies, and not being afraid to show our true personalities.', 'author' => 'Pam S.', 'detail' => 'Sacred Sound &amp; Ceremony with Anne Malone'],
+              ['quote' => 'The 30hr Yin Yoga teacher training with Melanie Cooper provided the fire I needed to get going with my teaching. Generosity is definitely a word I would associate with my time on this course – the space, fellow students, staff and the generosity of knowledge being shared were all fantastic.', 'author' => 'Lisa Y.', 'detail' => 'Yin Yoga with Melanie Cooper'],
+              ['quote' => 'My 3 days with Anne and the other course attendees was wonderful. Anne teaches from the heart and she is so inspirational. There\'s so much more to this course than the practicals – learning about holding space, ceremonies, and not being afraid to show our true personalities.', 'author' => 'Pam S.', 'detail' => 'Sacred Sound &amp; Ceremony with Anne Malone'],
           ],
       ]); ?>
 
@@ -379,7 +379,7 @@ $hero_subtitle = get_field('hero_subtitle');
               class="btn-white"
               >Apply →</a
             >
-            <a href="#" class="btn-outline-white">View All Courses</a>
+            <a href="/yoga-teacher-training-calendar/" class="btn-outline-white">View All Courses</a>
           </div>
         </div>
       </section>

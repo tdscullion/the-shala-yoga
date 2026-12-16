@@ -19,17 +19,17 @@ return array (
       array (
         0 =>
         array (
-          'heading' => 'Transfers — more than 30 days before',
+          'heading' => 'Transfers – more than 30 days before',
           'body' => '<p>A £25 admin fee (plus any difference in course fees) applies to transfer to another course with the same teacher. This needs to be attended within a 13-month period.</p>',
         ),
         1 =>
         array (
-          'heading' => 'Transfers — less than 30 days before',
+          'heading' => 'Transfers – less than 30 days before',
           'body' => '<p>No transfers will be provided unless the course is fully booked and your place can be filled from a waiting list, or you are sick, injured, or have pregnancy-related health issues and can provide a doctor&apos;s note. In these cases, a £25 admin fee (plus any difference in course fees) applies. This needs to be attended within a 13-month period.</p>',
         ),
         2 =>
         array (
-          'heading' => 'Transfers — after the course has started',
+          'heading' => 'Transfers – after the course has started',
           'body' => '<p>No refunds will be provided under any circumstances.</p>',
         ),
         3 =>
@@ -39,17 +39,17 @@ return array (
         ),
         4 =>
         array (
-          'heading' => 'Cancellations — more than 30 days before',
+          'heading' => 'Cancellations – more than 30 days before',
           'body' => '<p>A refund will be provided minus a 10% + VAT admin fee (calculated on the full course fee).</p>',
         ),
         5 =>
         array (
-          'heading' => 'Cancellations — less than 30 days before',
+          'heading' => 'Cancellations – less than 30 days before',
           'body' => '<p>No refunds or transfers will be provided unless the course is fully booked and your place can be filled from a waiting list, or you are sick, injured, or pregnant and can provide a doctor&apos;s note. In these cases, a refund will be provided minus a 10% + VAT admin fee, or a transfer to the next available course at the discretion of the Shala team.</p>',
         ),
         6 =>
         array (
-          'heading' => 'Cancellations — after the course has started',
+          'heading' => 'Cancellations – after the course has started',
           'body' => '<p>No refunds will be provided under any circumstances.</p>',
         ),
         7 =>
@@ -70,32 +70,32 @@ return array (
       array (
         0 =>
         array (
-          'heading' => 'Transfers — more than 60 days before',
+          'heading' => 'Transfers – more than 60 days before',
           'body' => '<p>A £60 admin fee (plus any difference in course fees) applies to transfer to the next available course.</p>',
         ),
         1 =>
         array (
-          'heading' => 'Transfers — less than 60 days before',
+          'heading' => 'Transfers – less than 60 days before',
           'body' => '<p>No transfers will be provided unless the course is fully booked and your place can be filled from a waiting list, or you are sick, injured, or pregnant and can provide a doctor&apos;s note. In these cases, a £60 admin fee (plus any difference in course fees) applies.</p>',
         ),
         2 =>
         array (
-          'heading' => 'Transfers — after the course has started',
+          'heading' => 'Transfers – after the course has started',
           'body' => '<p>No transfers will be provided under any circumstances.</p>',
         ),
         3 =>
         array (
-          'heading' => 'Cancellations — more than 60 days before',
+          'heading' => 'Cancellations – more than 60 days before',
           'body' => '<p>A refund will be provided minus a 10% + VAT admin fee (calculated on the full course fee).</p>',
         ),
         4 =>
         array (
-          'heading' => 'Cancellations — less than 60 days before',
+          'heading' => 'Cancellations – less than 60 days before',
           'body' => '<p>No refunds or transfers will be provided unless the course is fully booked and your place can be filled from a waiting list, or you are sick, injured, or pregnant and can provide a doctor&apos;s note. In these cases, a refund will be provided minus a 10% + VAT admin fee.</p>',
         ),
         5 =>
         array (
-          'heading' => 'Cancellations — after the course has started',
+          'heading' => 'Cancellations – after the course has started',
           'body' => '<p>No refunds will be provided under any circumstances.</p>',
         ),
         6 =>
@@ -121,12 +121,12 @@ return array (
         ),
         1 =>
         array (
-          'heading' => 'Cancellations & refunds — more than 24 hours before',
+          'heading' => 'Cancellations & refunds – more than 24 hours before',
           'body' => '<p>A refund may be provided minus a <strong>£5 admin fee</strong>.</p>',
         ),
         2 =>
         array (
-          'heading' => 'Cancellations & refunds — within 24 hours',
+          'heading' => 'Cancellations & refunds – within 24 hours',
           'body' => '<p>No refunds or transfers will be provided unless you are unable to attend due to illness, injury, or pregnancy and can provide a doctor&apos;s note, or the session is fully booked and your place can be filled from a waiting list. In these cases, a refund will be provided minus a £5 admin fee.</p><p>After a session has started, <strong>no refunds or transfers</strong> will be issued under any circumstances.</p>',
         ),
         3 =>
@@ -163,7 +163,7 @@ return array (
         3 =>
         array (
           'heading' => 'Attendance policy',
-          'body' => '<p>Our courses are designed to be attended live — either in person or via livestream. Recordings of live sessions, where available, are intended for recap purposes only and should not be used as a substitute for live attendance.</p><p>In exceptional circumstances, on-demand catch-up may be permitted in place of live attendance; however, this is the exception rather than the rule. To qualify for certification, students must attend a minimum of <strong>90% of all scheduled live hours</strong>, with any missed sessions made up as agreed in advance with the Teacher Training Coordinator. Make-up sessions may incur an admin or hourly fee.</p><p>This policy ensures that our trainings meet Yoga Alliance standards for synchronous (live) contact hours.</p>',
+          'body' => '<p>Our courses are designed to be attended live – either in person or via livestream. Recordings of live sessions, where available, are intended for recap purposes only and should not be used as a substitute for live attendance.</p><p>In exceptional circumstances, on-demand catch-up may be permitted in place of live attendance; however, this is the exception rather than the rule. To qualify for certification, students must attend a minimum of <strong>90% of all scheduled live hours</strong>, with any missed sessions made up as agreed in advance with the Teacher Training Coordinator. Make-up sessions may incur an admin or hourly fee.</p><p>This policy ensures that our trainings meet Yoga Alliance standards for synchronous (live) contact hours.</p>',
         ),
         4 =>
         array (
@@ -229,7 +229,7 @@ return array (
         0 =>
         array (
           'heading' => 'Approach to learning & assessment',
-          'body' => '<p>Most modules include a teaching practicum. There is usually no written or practical &quot;test&quot; and you don&apos;t have to &quot;prove&quot; anything — rather, we are interested in seeing that you have gained an understanding and knowledge that you can apply to individual students depending on their needs. You are not expected to perform, but to learn and to spark your interest in evolving as a yoga teacher.</p>',
+          'body' => '<p>Most modules include a teaching practicum. There is usually no written or practical &quot;test&quot; and you don&apos;t have to &quot;prove&quot; anything – rather, we are interested in seeing that you have gained an understanding and knowledge that you can apply to individual students depending on their needs. You are not expected to perform, but to learn and to spark your interest in evolving as a yoga teacher.</p>',
         ),
         1 =>
         array (
@@ -250,12 +250,12 @@ return array (
         0 =>
         array (
           'heading' => 'Are courses accredited?',
-          'body' => '<p>Most of our courses are accredited by Yoga Alliance (USA), which differs from Yoga Alliance Professionals (UK). A 200-hour yoga teacher training is usually a prerequisite for taking our courses, but some courses are open to students without this qualification — please check with us.</p>',
+          'body' => '<p>Most of our courses are accredited by Yoga Alliance (USA), which differs from Yoga Alliance Professionals (UK). A 200-hour yoga teacher training is usually a prerequisite for taking our courses, but some courses are open to students without this qualification – please check with us.</p>',
         ),
         1 =>
         array (
           'heading' => 'What are my certification options?',
-          'body' => '<p>For most modules you have two options: (1) allocate the hours towards a 300-hour programme, or (2) register the hours as YACEP CPD hours under the teacher running the course — if the teacher themselves is YACEP registered. Each course page indicates the accreditation options available.</p>',
+          'body' => '<p>For most modules you have two options: (1) allocate the hours towards a 300-hour programme, or (2) register the hours as YACEP CPD hours under the teacher running the course – if the teacher themselves is YACEP registered. Each course page indicates the accreditation options available.</p>',
         ),
         2 =>
         array (
@@ -286,12 +286,12 @@ return array (
         0 =>
         array (
           'heading' => 'Our commitment to inclusion',
-          'body' => '<p>Our community is founded on respect, compassion and curiosity — values that extend to how we teach, learn, and connect. We recognise that every individual brings unique experiences, identities and ways of learning and we aim to celebrate this diversity.</p><p>We continually strive to make our trainings and events accessible and supportive for all, regardless of race, ethnicity, gender identity, sexual orientation, age, ability, body type, neurodivergence, or background. We acknowledge we may not always get it right, so we place great value on your constructive feedback.</p>',
+          'body' => '<p>Our community is founded on respect, compassion and curiosity – values that extend to how we teach, learn, and connect. We recognise that every individual brings unique experiences, identities and ways of learning and we aim to celebrate this diversity.</p><p>We continually strive to make our trainings and events accessible and supportive for all, regardless of race, ethnicity, gender identity, sexual orientation, age, ability, body type, neurodivergence, or background. We acknowledge we may not always get it right, so we place great value on your constructive feedback.</p>',
         ),
         1 =>
         array (
           'heading' => 'Reasonable adjustments',
-          'body' => '<p>We will make reasonable adjustments wherever possible to support participation in our trainings, courses, and assessments. This may include:</p><ul><li>Adapting communication styles or teaching delivery</li><li>Allowing flexibility with assessments, coursework or deadlines</li><li>Making space for regular breaks or physical needs</li><li>Adjusting the physical environment or online setup for accessibility</li><li>Occasionally connecting students with other peers for informal mentoring</li></ul><p>If you have any specific access needs, please <a href="mailto:teachertraining@theshala.co.uk">email us</a> in confidence before or during your training. You don&apos;t need a formal diagnosis to ask for adjustments — we&apos;ll liaise with the tutor and do our best to accommodate your needs.</p>',
+          'body' => '<p>We will make reasonable adjustments wherever possible to support participation in our trainings, courses, and assessments. This may include:</p><ul><li>Adapting communication styles or teaching delivery</li><li>Allowing flexibility with assessments, coursework or deadlines</li><li>Making space for regular breaks or physical needs</li><li>Adjusting the physical environment or online setup for accessibility</li><li>Occasionally connecting students with other peers for informal mentoring</li></ul><p>If you have any specific access needs, please <a href="mailto:teachertraining@theshala.co.uk">email us</a> in confidence before or during your training. You don&apos;t need a formal diagnosis to ask for adjustments – we&apos;ll liaise with the tutor and do our best to accommodate your needs.</p>',
         ),
       ),
     ),
@@ -373,7 +373,7 @@ return array (
         'link' =>
         array (
           'title' => 'Course FAQs',
-          'url' => '#',
+          'url' => '/faq/',
           'target' => '',
         ),
         'style' => 'outline',

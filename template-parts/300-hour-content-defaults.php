@@ -52,8 +52,8 @@ return [
     ],
     'overview_heading' => "Create your own {{advanced training}}",
     'instructor_quote' => "\"A 200-hour Level 1 training is just the beginning. Our 300-hour Level 2 programme is devised to ensure continued growth at a pace that is sustainable and attainable.\"",
-    'instructor_quote_attribution' => "— The Shala School of Yoga",
-    'overview_testimonial_quote' => "\"I honestly haven't seen such a rich mix of integrity, care & expertise from any other yoga collective — such unique courses, supportive, relevant & responsive to the times we're living in.\"",
+    'instructor_quote_attribution' => "– The Shala School of Yoga",
+    'overview_testimonial_quote' => "\"I honestly haven't seen such a rich mix of integrity, care & expertise from any other yoga collective – such unique courses, supportive, relevant & responsive to the times we're living in.\"",
     'overview_testimonial_attribution' => "LN · Course Graduate",
     'course_overview_content' => '<p>Our unique, modular 300-hour Yoga Teacher Training (Level 2) lets you create a personalised, advanced teacher training pathway, furthering your studies with a team of inspiring teachers as and when you have the time, funds and energy. On completion, students whose 200-hour is registered with Yoga Alliance can certify as RYT 500.</p> <p>There are just three mandatory core modules totalling a third of the course. The remaining two thirds of the hours are gathered from a broad selection of 1- to 6-day modules. These can be taken in any order, in studio, hybrid or livestreamed, and at any point within a five-year window. Most modules are also available as standalone CPDs and many are YACEP registered.</p> <p>This collaborative training is delivered by a hand-picked team of senior teachers, most with 20+ years of teaching experience.</p> <p>Apply below, or book a call with our teacher training manager by <a href="mailto:teachertraining@theshala.co.uk">emailing us</a> with a few suitable time windows.</p>',
     'suitability_heading' => "{{Who}} is this course for?",
@@ -92,7 +92,7 @@ return [
             'list_item' => "Up to 5 years to complete",
         ],
         [
-            'list_item' => "Pay per module — spread the cost",
+            'list_item' => "Pay per module – spread the cost",
         ],
         [
             'list_item' => "Modules also count as standalone CPD (many YACEP registered)",
@@ -116,7 +116,7 @@ return [
     'fees_heading' => "Application & Fees",
     'good_to_know_heading' => "Good to Know",
     'core_total_hours' => 110,
-    'optional_hours_intro' => 'Choose from 20+ specialist modules — 1 to 6 days each, in studio, hybrid or livestreamed. Build a pathway around the topics you\'re most drawn to.',
+    'optional_hours_intro' => 'Choose from 20+ specialist modules – 1 to 6 days each, in studio, hybrid or livestreamed. Build a pathway around the topics you\'re most drawn to.',
     'sidebar_calendar_link' => [
         'url' => "/yoga-teacher-training-calendar",
         'title' => "View Course Calendar →",
@@ -153,7 +153,7 @@ return [
             'list_item' => "If your 200-hour is accredited by Yoga Alliance (USA), the 300-hour will allow you to register as RYT 500.",
         ],
         [
-            'list_item' => 'Select bank transfer (BACS) at checkout — it helps us keep course fees down.',
+            'list_item' => 'Select bank transfer (BACS) at checkout – it helps us keep course fees down.',
         ],
         [
             'list_item' => 'Bursary available: one 50% bursary place per module is offered each year. Learn more →',
@@ -169,7 +169,7 @@ return [
             'outcome_text' => "Discover new areas of specialist interest and delve deeper into the topics that interest you the most",
         ],
         [
-            'outcome_text' => "Ignite the areas you feel passionate about teaching — build a bespoke, sustainable, rewarding learning pathway",
+            'outcome_text' => "Ignite the areas you feel passionate about teaching – build a bespoke, sustainable, rewarding learning pathway",
         ],
         [
             'outcome_text' => "Top up and enhance existing knowledge as the yoga world evolves",
@@ -188,7 +188,7 @@ return [
         ],
     ],
     'journey_heading' => "Your 300-Hour {{Journey}}",
-    'journey_intro' => 'A flexible programme you build over time. Mix and match modules to suit your interests, schedule and budget — at your own pace, anywhere up to five years.',
+    'journey_intro' => 'A flexible programme you build over time. Mix and match modules to suit your interests, schedule and budget – at your own pace, anywhere up to five years.',
     'journey_stages' => [
         [
             'eyebrow' => "Begin",
@@ -198,12 +198,12 @@ return [
         [
             'eyebrow' => "Foundations",
             'title' => "Three {{core modules}}",
-            'description' => 'Beyond the Postures, Embodied Asana and Yoga Philosophy Club — 110 mandatory hours that anchor your pathway, completed in any order at any time.',
+            'description' => 'Beyond the Postures, Embodied Asana and Yoga Philosophy Club – 110 mandatory hours that anchor your pathway, completed in any order at any time.',
         ],
         [
             'eyebrow' => "Specialise",
             'title' => "Build your {{190 hours}}",
-            'description' => 'Choose from 20+ specialist CPD modules — Yin, Nidra, Trauma-Informed, Mandala Flow, Pranayama, Kids and many more.',
+            'description' => 'Choose from 20+ specialist CPD modules – Yin, Nidra, Trauma-Informed, Mandala Flow, Pranayama, Kids and many more.',
         ],
         [
             'eyebrow' => "Certify",
@@ -231,7 +231,7 @@ return [
         'eyebrow' => "Core Module 1",
         'title' => "{{Beyond}} the Postures",
         'subtitle' => "The Inner Path of Teaching Yoga",
-        'description' => 'A wide-ranging exploration of teaching that goes beyond the physical — covering aspects relevant to all yoga teachers, whatever your focus. Four days in studio plus two livestreamed; runs once a year with a team of senior faculty.',
+        'description' => 'A wide-ranging exploration of teaching that goes beyond the physical – covering aspects relevant to all yoga teachers, whatever your focus. Four days in studio plus two livestreamed; runs once a year with a team of senior faculty.',
         'details_label' => "Core Module 1 details →",
         'card_hours_label' => "",
         'duration_format' => "6 days · In Studio or Livestream",
@@ -255,7 +255,7 @@ return [
         'eyebrow' => "Core Module 3",
         'title' => "Yoga Philosophy {{Club}}",
         'subtitle' => "A Practical Exploration of Yoga's Living Philosophy",
-        'description' => 'A practical, engaging exploration of yoga philosophy led by Daniel Simpson. Two-hour livestream sessions every 4–6 weeks throughout the year — choose the five or more sessions that interest you most.',
+        'description' => 'A practical, engaging exploration of yoga philosophy led by Daniel Simpson. Two-hour livestream sessions every 4–6 weeks throughout the year – choose the five or more sessions that interest you most.',
         'details_label' => "Core Module 3 details →",
         'card_hours_label' => "10+ hrs",
         'duration_format' => "5+ sessions · Livestream",
@@ -263,7 +263,7 @@ return [
     ],
     'optional_eyebrow' => "The Remaining 190 Hours",
     'optional_heading' => "Optional {{modules}}",
-    'optional_intro' => 'Choose freely from a diverse range of 1- to 6-day modules to make up the rest of your pathway. Here\'s a flavour of what we usually offer each year — full availability and dates live on the <a href="/yoga-teacher-training-calendar">Course Calendar</a>.',
+    'optional_intro' => 'Choose freely from a diverse range of 1- to 6-day modules to make up the rest of your pathway. Here\'s a flavour of what we usually offer each year – full availability and dates live on the <a href="/yoga-teacher-training-calendar">Course Calendar</a>.',
     'optional_note' => 'Many of these modules are also YACEP registered and can stand alone as CPD qualifications. Training courses run by our affiliated partner <a href="https://yogatreat.co.uk" target="_blank" rel="noopener">Yoga Treat</a> (Melanie Cooper &amp; Jennie Wadsten Sharma) may also be included in your 300-hour programme.',
     'optional_modules' => [
         [
@@ -466,7 +466,7 @@ return [
         'target' => "",
     ],
     'reviews_heading' => "What our {{students}} say",
-    'featured_review_quote' => "Still buzzing and soaking in the magic of my time @theshalalondon. Not only is it a beautiful space physically, it genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation — I always come away feeling fuller, more equipped for life and for teaching my students.",
+    'featured_review_quote' => "Still buzzing and soaking in the magic of my time @theshalalondon. Not only is it a beautiful space physically, it genuinely radiates warmth, intention, and high vibrations. Every part of the centre feels like a safe space for embracing growth and deep transformation – I always come away feeling fuller, more equipped for life and for teaching my students.",
     'featured_review_author' => "Course Graduate",
     'review_cards' => [
         [
@@ -486,7 +486,7 @@ return [
             'review_author' => "AG · Course Graduate",
         ],
         [
-            'review_quote' => "I have had the privilege to train with some outstanding tutors. The fellow students I have worked with, and the huge wealth of knowledge, experience and community so readily shared — I feel completely humbled.",
+            'review_quote' => "I have had the privilege to train with some outstanding tutors. The fellow students I have worked with, and the huge wealth of knowledge, experience and community so readily shared – I feel completely humbled.",
             'review_author' => "SC · Course Graduate",
         ],
         [
@@ -531,21 +531,21 @@ return [
     'course_detail_accordions' => [
         [
             'accordion_title' => "Programme Structure",
-            'accordion_content' => "Three mandatory core modules totalling 110 hours\nRemaining 190 hours selected from a wide range of optional CPD modules\nModules taken in any order, anywhere up to 5 years from enrolment\nChoice of in-studio, hybrid or virtual livestream formats\nPay per module — no upfront lump sum",
+            'accordion_content' => "Three mandatory core modules totalling 110 hours\nRemaining 190 hours selected from a wide range of optional CPD modules\nModules taken in any order, anywhere up to 5 years from enrolment\nChoice of in-studio, hybrid or virtual livestream formats\nPay per module – no upfront lump sum",
         ],
         [
-            'accordion_title' => "Core Module 1 — Beyond the Postures",
-            'accordion_content' => "60 hours over 6 days — 4 in studio, 2 livestream (option to do all 6 days livestream)\nThe Inner Path of Teaching Yoga — exploring the full range of yoga beyond the postures\nRuns once a year with a team of senior faculty\nRecommended in the first year of your training journey, though not essential",
+            'accordion_title' => "Core Module 1 – Beyond the Postures",
+            'accordion_content' => "60 hours over 6 days – 4 in studio, 2 livestream (option to do all 6 days livestream)\nThe Inner Path of Teaching Yoga – exploring the full range of yoga beyond the postures\nRuns once a year with a team of senior faculty\nRecommended in the first year of your training journey, though not essential",
         ],
         [
-            'accordion_title' => "Core Module 2 — Embodied Asana",
-            'accordion_content' => '40 hours over 4 consecutive days — in studio or livestream
+            'accordion_title' => "Core Module 2 – Embodied Asana",
+            'accordion_content' => '40 hours over 4 consecutive days – in studio or livestream
 The Art & Science of Physical Practice, led by Gingi Lee and Melanie Cooper
 Runs once a year
 If you don\'t teach asana-based classes, email us about exemption options',
         ],
         [
-            'accordion_title' => "Core Module 3 — Yoga Philosophy Club",
+            'accordion_title' => "Core Module 3 – Yoga Philosophy Club",
             'accordion_content' => "10+ hours via 2-hour livestream sessions led by Daniel Simpson\nSessions every 4–6 weeks throughout the year\nChoose the 5+ sessions that interest you most",
         ],
         [
@@ -557,7 +557,7 @@ Selected training courses from our affiliated partner Yoga Treat may also be inc
         ],
         [
             'accordion_title' => "Yoga Alliance Accreditation",
-            'accordion_content' => "We have RYS 300 status (Registered Yoga School — 300 hour) accredited by Yoga Alliance\nIf your 200-hour is YA-registered, combine 200 + 300 to certify as RYT 500\nCertificate issued once all 300 hours and required coursework are complete",
+            'accordion_content' => "We have RYS 300 status (Registered Yoga School – 300 hour) accredited by Yoga Alliance\nIf your 200-hour is YA-registered, combine 200 + 300 to certify as RYT 500\nCertificate issued once all 300 hours and required coursework are complete",
         ],
         [
             'accordion_title' => "Eligibility & Prerequisites",
@@ -616,7 +616,7 @@ Selected training courses from our affiliated partner Yoga Treat may also be inc
         'target' => "",
     ],
     'pathway_heading' => "Talk to us about your {{pathway}}",
-    'pathway_body' => '<p>Since the 300-hour is modular and personal, it can be helpful to chat to our teacher training manager to help plan your route. <a href="mailto:teachertraining@theshala.co.uk?subject=300-hour%20pathway%20%E2%80%94%20book%20a%20call">Email</a> our team with your number and a few convenient times and we\'ll set up a call to talk through your aims, the modules that might suit you, and how to build a pathway that works alongside your life.</p> <p>You\'re also warmly invited to join us for a Saha Teacher Community gathering — <a href="#">find out more here</a>.</p>',
+    'pathway_body' => '<p>Since the 300-hour is modular and personal, it can be helpful to chat to our teacher training manager to help plan your route. <a href="mailto:teachertraining@theshala.co.uk?subject=300-hour%20pathway%20%E2%80%94%20book%20a%20call">Email</a> our team with your number and a few convenient times and we\'ll set up a call to talk through your aims, the modules that might suit you, and how to build a pathway that works alongside your life.</p> <p>You\'re also warmly invited to join us for a Saha Teacher Community gathering – <a href="https://theshalalondon.com/courses/yoga-teachers-circle/">find out more here</a>.</p>',
     'pathway_interest_label' => "Register Interest →",
     'application_heading' => "How to {{apply}}",
     'application_steps' => [

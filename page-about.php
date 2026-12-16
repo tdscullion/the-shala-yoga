@@ -121,7 +121,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                   when yoga practice becomes a way of living.
                 </p>
                 <p>
-                  We advocate yoga as something far beyond physical fitness — a
+                  We advocate yoga as something far beyond physical fitness – a
                   discipline that speaks to the whole person: body, mind, heart,
                   and spirit. Our approach honours yoga's ancient roots while
                   embracing contemporary understanding, creating trainings that
@@ -129,7 +129,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                 </p>
                 <p>
                   Since our founding, around two thousand students have moved
-                  through our programs — some becoming certified teachers,
+                  through our programs – some becoming certified teachers,
                   others deepening their teaching, many coming along for the
                   deep personal journey these trainings facilitate.
                 </p>
@@ -149,7 +149,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                   Gingi founded The Shala in 1997 and The Shala School of Yoga
                   in 2016. With nearly three decades of practice and teaching
                   behind him, Gingi has guided generations of teachers and
-                  practitioners — anchoring the school's ethos of authenticity,
+                  practitioners – anchoring the school's ethos of authenticity,
                   humility and depth. He continues to lead both 200-hour and
                   300-hour trainings, teaching from the heart with compassion,
                   love and humour.
@@ -157,7 +157,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                 <blockquote class="founder-quote">
                   <p class="founder-quote-text">
                     The greatest blessings over the years of running the Shala
-                    have been the students — inspiring extraordinary people, of
+                    have been the students – inspiring extraordinary people, of
                     all ages and from all walks of life, each with their own
                     life struggles and victories. From each I take away
                     something and learn something new.
@@ -172,7 +172,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
       <!-- INTRO QUOTE BAND -->
       <?php get_template_part('template-parts/testimonials', null, [
           'variant' => 'about-band',
-          'featured' => ['quote' => '"The inclusivity and warmth from teachers and students is like nowhere else. The training modules are delivered with such authenticity, you feel held and supported — it\'s an extraordinary experience. I never want the courses to end!"', 'author' => '— Shala Student'],
+          'featured' => ['quote' => '"The inclusivity and warmth from teachers and students is like nowhere else. The training modules are delivered with such authenticity, you feel held and supported – it\'s an extraordinary experience. I never want the courses to end!"', 'author' => '– Shala Student'],
       ]); ?>
 
       <!-- WHAT HAPPENS HERE -->
@@ -192,7 +192,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
               </p>
               <p>
                 There's a quality of openness that emerges when like-minded,
-                open-hearted people gather and commit to this kind of learning —
+                open-hearted people gather and commit to this kind of learning –
                 a willingness to be vulnerable, to question, to grow beyond the
                 limits of what once felt comfortable.
               </p>
@@ -205,13 +205,13 @@ $about_faculty_grid = get_field('about_faculty_grid');
               </div>
               <p>
                 Our teachers show up as real humans who never stop learning, not
-                as gurus who have all the answers. They bring their expertise —
-                decades of it — but also their humanity, their ongoing
+                as gurus who have all the answers. They bring their expertise –
+                decades of it – but also their humanity, their ongoing
                 questions, their continued evolution. And they learn equally
                 from the students they are training.
               </p>
               <p>
-                Transformation happens in the exchange — in honest conversation,
+                Transformation happens in the exchange – in honest conversation,
                 in bodies moving together, in the alchemy of co-regulation, in
                 the quiet moments of shared practice. In the laughter and the
                 tears and everything else in between.
@@ -233,7 +233,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
               <p class="lineage-card-body">
                 We honour the eight-limbed path, the ancient texts, the wisdom
                 passed down through generations. The spiritual and philosophical
-                dimensions of yoga as a way of life — we strive to keep these
+                dimensions of yoga as a way of life – we strive to keep these
                 alive even as practice has become increasingly mainstream.
               </p>
             </div>
@@ -241,7 +241,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
               <h3 class="lineage-card-title">Embracing Evolution</h3>
               <p class="lineage-card-body">
                 Yoga is a living, breathing, ever-evolving tradition that must
-                speak to the lives people are actually living — in contemporary
+                speak to the lives people are actually living – in contemporary
                 bodies, facing present-day challenges, seeking meaning in a
                 complex world. Modern research enriches ancient practice.
               </p>
@@ -249,7 +249,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
             <div class="lineage-card">
               <h3 class="lineage-card-title">Attunement to Self</h3>
               <p class="lineage-card-body">
-                Teaching students to tune into their own needs — to challenge
+                Teaching students to tune into their own needs – to challenge
                 themselves in ways detached from striving, competitiveness and
                 goals. We encourage practice attuned to self-nourishment,
                 physically, emotionally and spiritually, honouring ahimsa
@@ -296,7 +296,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                 </div>
                 <div class="tl-body">
                   <strong>West Norwood</strong>The Shala settles into its
-                  beautiful Victorian warehouse in West Norwood — a home that
+                  beautiful Victorian warehouse in West Norwood – a home that
                   reflects the warmth and character of the community it serves.
                 </div>
               </div>
@@ -306,7 +306,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                 </div>
                 <div class="tl-body">
                   <strong>The School is founded</strong>The Shala School of Yoga
-                  is born as a sister organisation — providing a platform for
+                  is born as a sister organisation – providing a platform for
                   some of the UK's most experienced teachers to pass on their
                   knowledge through in-depth courses and trainings.
                 </div>
@@ -319,7 +319,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                   <strong
                     >The Shala Yoga Centre passes to new directorship</strong
                   >The Shala yoga centre transitions to new directorship under
-                  Daniela Vanasco. Same place. Same team. Same ethos. New name —
+                  Daniela Vanasco. Same place. Same team. Same ethos. New name –
                   Vahni.
                 </div>
               </div>
@@ -330,7 +330,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                 <div class="tl-body">
                   <strong>A new era for the Shala School of Yoga</strong>The
                   school steps into a new focused chapter under the continued
-                  directorship of Gingi Lee and Ella Milroy — carrying forward
+                  directorship of Gingi Lee and Ella Milroy – carrying forward
                   the ethos that has shaped it across three decades.
                 </div>
               </div>
@@ -367,7 +367,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
               Senior faculty with <em>exceptional depth</em>
             </h2>
             <p class="faculty-intro">
-              Practitioners who've dedicated years — often decades — to both
+              Practitioners who've dedicated years – often decades – to both
               personal practice and the art of teaching. What unites them is
               something beyond credentials: heartfelt authenticity. No
               performance required. Ego left at the door. Just exceptionally
@@ -376,7 +376,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
           </div>
           <?php get_template_part('template-parts/testimonials', null, [
               'variant' => 'about-faculty',
-              'featured' => ['quote' => 'The awareness, humility, humour, patience and generosity of teachers was consistent — teaching us the essence, ethics, magic, nuance and grace of yoga in a subtle, authentic way.', 'author' => '— LS, 200-Hour Graduate'],
+              'featured' => ['quote' => 'The awareness, humility, humour, patience and generosity of teachers was consistent – teaching us the essence, ethics, magic, nuance and grace of yoga in a subtle, authentic way.', 'author' => '– LS, 200-Hour Graduate'],
           ]); ?>
 
           <!-- <div class="faculty-unified-grid">
@@ -561,7 +561,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                 want to integrate yoga's tools into their existing work.
               </p>
               <p class="students-body">
-                What matters isn't your background or current skill level — it's
+                What matters isn't your background or current skill level – it's
                 your willingness to engage deeply, honestly, and with an open
                 heart. Our smaller group sizes (usually 15–22 students) ensure
                 personalised attention and meaningful connection.
@@ -597,7 +597,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
           </h2>
           <p class="prog-intro">
             We offer RYS 200 and RYS 300 accredited programmes alongside a full
-            calendar of CPD courses — designed for both personal development and
+            calendar of CPD courses – designed for both personal development and
             professional teaching excellence.
           </p>
           <div class="prog-grid">
@@ -616,7 +616,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                   journey or deepening personal practice. The full foundation
                   programme.
               </p>
-              <a href="/200-hour-yoga-teacher-training/" class="prog-card-link">Explore 200-Hour →</a>
+              <a href="/200-hour/" class="prog-card-link">Explore 200-Hour →</a>
             </div>
             <div class="prog-card">
                  <img
@@ -643,7 +643,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
               <span class="prog-hours">CPD</span>
               <h3 class="prog-card-title">CPD &amp; Modules</h3>
               <p class="prog-card-desc">
-                  Ongoing professional development in specialised areas — from
+                  Ongoing professional development in specialised areas – from
                   one-day workshops to week-long intensives. Craft your own unique
                   learning path.
               </p>
@@ -661,7 +661,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
               <h2 class="commit-h2">A school <em>open to all</em></h2>
               <div class="commit-body">
                 <p>
-                  We are committed to inclusivity and accessibility — values we
+                  We are committed to inclusivity and accessibility – values we
                   keep front and centre as we change and evolve. Our
                   trauma-informed teaching methods honour all bodies and
                   backgrounds.
@@ -672,11 +672,11 @@ $about_faculty_grid = get_field('about_faculty_grid');
                   regardless of financial circumstances.
                 </p>
                 <p>
-                  There's no single "right way" to practice or teach yoga —
+                  There's no single "right way" to practice or teach yoga –
                   there are many authentic paths, and we honour that plurality.
                   Our beautiful, purpose-built studio provides an ideal setting
                   for this work, but more important is the atmosphere we
-                  cultivate — one of safety, support, curiosity, and genuine
+                  cultivate – one of safety, support, curiosity, and genuine
                   care.
                 </p>
               </div>
@@ -698,7 +698,7 @@ $about_faculty_grid = get_field('about_faculty_grid');
                   <p class="pillar-title">Bursary &amp; Scholarship Pathways</p>
                   <p class="pillar-desc">
                     Financial support is available to ensure that genuine
-                    calling — not financial circumstances — determines access.
+                    calling – not financial circumstances – determines access.
                   </p>
                 </div>
               </div>

@@ -49,7 +49,7 @@ return array (
               by graduates as life-changing, transformational, and mind-blowing.
               Crafted from more than 50 combined years of teaching experience,
               the course intertwines traditional methods with a contemporary
-              approach — a non-dogmatic immersion into the vast subject of yoga.
+              approach – a non-dogmatic immersion into the vast subject of yoga.
             </p>
 <p>
               Many people join for personal growth and exploration rather than
@@ -195,7 +195,7 @@ return array (
     ),
     1 => 
     array (
-      'list_item' => 'Select bank transfer (BACS) at checkout — it helps us keep course fees down.',
+      'list_item' => 'Select bank transfer (BACS) at checkout – it helps us keep course fees down.',
     ),
     2 => 
     array (
@@ -212,7 +212,7 @@ return array (
     'heading' => 'Join us at an {{Open Day}}',
     'body' => '<p>
               Before you apply, we warmly invite you to come and spend time with
-              us at one of our twice-yearly Open Days — held every March and
+              us at one of our twice-yearly Open Days – held every March and
               June at our West Norwood studio. You\'ll meet Gingi, Charli and the
               wider faculty, hear more about the course in person, experience a
               short practice, and have all your questions answered by current
@@ -220,7 +220,7 @@ return array (
             </p>
 <p>
               Open Days are also open to anyone simply curious about deepening
-              their practice — no commitment to apply required.
+              their practice – no commitment to apply required.
             </p>',
     'booking_link' => 
     array (
@@ -252,7 +252,7 @@ return array (
   array (
     0 => 
     array (
-      'outcome_text' => 'A deeper personal practice — and the confidence to take yoga beyond the mat into everyday life',
+      'outcome_text' => 'A deeper personal practice – and the confidence to take yoga beyond the mat into everyday life',
     ),
     1 => 
     array (
@@ -284,8 +284,8 @@ return array (
     ),
   ),
   'reviews_heading' => 'What our {{students}} say',
-  'testimonial_video_intro' => 'Two of our graduates share what the 200-hour journey gave them — and how it shaped the teachers and practitioners they\'ve become.',
-  'featured_review_quote' => '"I came into this expecting to be taught how to teach yoga. What I learned was how to find myself as a teacher — my own voice, my own way. That gift of self-belief is priceless."',
+  'testimonial_video_intro' => 'Two of our graduates share what the 200-hour journey gave them – and how it shaped the teachers and practitioners they\'ve become.',
+  'featured_review_quote' => '"I came into this expecting to be taught how to teach yoga. What I learned was how to find myself as a teacher – my own voice, my own way. That gift of self-belief is priceless."',
   'featured_review_author' => 'Course Graduate',
   'mantra_items' => 
   array (
@@ -317,7 +317,7 @@ return array (
   'faculty_eyebrow' => 'Meet the Teachers',
   'faculty_heading' => 'Your {{teachers}}',
   'supporting_faculty_heading' => 'Joined by {{leading voices}} in their fields',
-  'faculty_intro' => 'Anatomy, philosophy and the lineage of practice — taught by some
+  'faculty_intro' => 'Anatomy, philosophy and the lineage of practice – taught by some
               of the UK\'s most respected senior teachers.',
   'supporting_faculty_eyebrow' => 'Specialist Faculty',
   'faculty_editorial_overrides' => 
@@ -328,10 +328,10 @@ return array (
       'role_label' => 'Lead Faculty · Co-founder',
       'credentials' => 'E-RYT 500 · Teaching 30+ years',
       'biography' => '<p>
-                Gingi Lee teaches from the heart — with compassion, love and
+                Gingi Lee teaches from the heart – with compassion, love and
                 humour. Founder of the Shala Yoga Centre, which he ran for 25+
                 years until 2026, he is co-founder and lead teacher of The Shala
-                School of Yoga — a school built on the conviction that sharing
+                School of Yoga – a school built on the conviction that sharing
                 yoga is a profound act of service.
               </p>
               <p>
@@ -415,7 +415,7 @@ return array (
     'eyebrow' => 'Guest Teachers',
     'credentials' => 'Rotating senior teachers',
     'body' => 'Each year we welcome one or two guest teachers to enrich the
-                  training — senior practitioners from across the UK and
+                  training – senior practitioners from across the UK and
                   international yoga community, bringing fresh perspectives and
                   lineage depth.',
     'image' => 0,
@@ -435,7 +435,7 @@ return array (
     0 => 
     array (
       'accordion_title' => 'Techniques, Training & Practice',
-      'accordion_content' => 'Asana — Ashtanga primary series as a framework, with Vinyasa and flow sequencing
+      'accordion_content' => 'Asana – Ashtanga primary series as a framework, with Vinyasa and flow sequencing
 Hands-on adjustments and detailed alignment principles
 Pranayama, meditation and chanting
 Kriya and advanced breathwork techniques
@@ -446,7 +446,7 @@ Sacred sound and ceremony',
     1 => 
     array (
       'accordion_title' => 'Anatomy & Physiology',
-      'accordion_content' => 'Functional anatomy applied to yoga — the major systems of the body, movement patterns and healthy joint principles
+      'accordion_content' => 'Functional anatomy applied to yoga – the major systems of the body, movement patterns and healthy joint principles
 Benefits and contraindications for key postures, breathwork and meditation practices
 Trauma-informed awareness in teaching',
     ),
@@ -456,12 +456,12 @@ Trauma-informed awareness in teaching',
       'accordion_content' => 'History and philosophical roots of yoga
 Yamas, Niyamas and the ethics of teaching
 Yogic precepts and how they translate into contemporary practice
-Living the practice — what it means to be a student and a teacher of yoga today',
+Living the practice – what it means to be a student and a teacher of yoga today',
     ),
     3 => 
     array (
       'accordion_title' => 'Teaching Methodology',
-      'accordion_content' => 'Class design and sequencing — led, all-levels Vinyasa and other styles
+      'accordion_content' => 'Class design and sequencing – led, all-levels Vinyasa and other styles
 Voice, presence and finding your authentic teaching style
 Teaching environments, cueing language and observation
 Ethics, boundaries and the teacher-student relationship',
@@ -570,7 +570,7 @@ Certificates issued once all coursework has been completed',
       'schedule_label' => 'Livestream 1',
       'schedule_time' => '8.30 – 11.30am',
       'delivery_type' => 'Livestream',
-      'schedule_description' => 'Anatomy & physiology — session one',
+      'schedule_description' => 'Anatomy & physiology – session one',
     ),
     3 => 
     array (
@@ -610,7 +610,7 @@ Certificates issued once all coursework has been completed',
       'schedule_label' => 'Livestream 2',
       'schedule_time' => '8.30 – 11.30am',
       'delivery_type' => 'Livestream',
-      'schedule_description' => 'Anatomy & physiology — session two',
+      'schedule_description' => 'Anatomy & physiology – session two',
     ),
     8 => 
     array (
@@ -647,7 +647,7 @@ Certificates issued once all coursework has been completed',
       'step_title' => 'Submit your application',
       'step_content' => 'Complete the full application form and pay the £25
                 non-refundable application fee. We aim to respond within 7 days.
-                Early applications are strongly recommended — the course is
+                Early applications are strongly recommended – the course is
                 usually oversubscribed.',
     ),
     2 => 
@@ -672,7 +672,7 @@ Certificates issued once all coursework has been completed',
   'interest_form_copy' => 
   array (
     'heading' => 'Interested in the {{200-hour?}}',
-    'intro' => 'Not ready to apply yet — or want to hear about future cohorts?
+    'intro' => 'Not ready to apply yet – or want to hear about future cohorts?
                       Register your interest and we\'ll be in touch with everything you
                       need to know, including Open Day dates and when the next intake
                       opens.',
@@ -682,9 +682,9 @@ Certificates issued once all coursework has been completed',
   'course_card_dates' => 'Sep 2026 – May 2027',
   'sticky_teacher_label' => 'Gingi Lee & Charli Van Ness',
   'instructor_quote' => '"Yoga is the journey of the self, through the self, to the self."',
-  'instructor_quote_attribution' => '— Bhagavad Gita',
+  'instructor_quote_attribution' => '– Bhagavad Gita',
   'overview_testimonial_quote' => '"I came into this expecting to be taught how to teach yoga. What I
-              learned was how to find myself as a teacher — my own voice, my own
+              learned was how to find myself as a teacher – my own voice, my own
               way. That gift of self-belief is priceless."',
   'overview_testimonial_attribution' => 'Course Graduate',
   'overview_practical_note' => 'The course is designed to be manageable alongside full-time work.

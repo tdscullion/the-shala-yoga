@@ -46,7 +46,7 @@ $interview_video_url = get_field('interview_video_url');
 
       <!-- FEATURED STORIES -->
       <div class="section-head">
-        <h2>Featured Stories <em>— in their own words</em></h2>
+        <h2>Featured Stories <em>– in their own words</em></h2>
       </div>
 
       <section class="featured-body">

@@ -131,7 +131,7 @@ $featured_faculty_grid = get_field('featured_faculty_grid', $faculty_page_id);
           </h2>
           <p class="cta-band-faculty-sub">
             Our 200-hour and 300-hour programmes are led by this extraordinary
-            team — intimate cohorts, deep learning, and a community that lasts a
+            team – intimate cohorts, deep learning, and a community that lasts a
             lifetime.
           </p>
           <div class="cta-band-faculty-btns">

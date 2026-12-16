@@ -49,7 +49,7 @@
 
                 <a href="<?php echo esc_url(home_url('/courses/yoga-philosophy-club/')); ?>">Yoga Philosophy Club</a>
 
-                <a href="<?php echo esc_url(home_url('/courses/yoga-teachers-circle-saha-gatherings-the-yoga-teacher-community/')); ?>">Saha Gatherings</a>
+                <a href="https://theshalalondon.com/courses/yoga-teachers-circle/">Saha Gatherings</a>
             </div>
 
             <div class="footer-col">

@@ -145,17 +145,17 @@ $hero_subtitle = get_field('hero_subtitle');
                 </h3>
                 <ul class="meet-list">
                   <li>
-                    <strong>Book a Call</strong> — speak with our teacher
+                    <strong>Book a Call</strong> – speak with our teacher
                     training manager.
                   </li>
                   <li>
-                    <strong>Open Day</strong> — our free 200-hour Open Day runs
+                    <strong>Open Day</strong> – our free 200-hour Open Day runs
                     twice a year. The ideal way for anyone starting out to
                     experience the school, meet the faculty and ask questions in
                     person.
                   </li>
                   <li>
-                    <strong>Saha Gatherings</strong> — every 6–8 weeks, a hub
+                    <strong>Saha Gatherings</strong> – every 6–8 weeks, a hub
                     for those who have done a 200-hour to meet members of our
                     faculty and our friendly supportive community. £20.
                   </li>
@@ -167,13 +167,13 @@ $hero_subtitle = get_field('hero_subtitle');
                     >Book a Call</a
                   >
                   <a
-                    href="https://www.theshalalondon.com/yogateachertraining/200-hour-yoga-teacher-training-open-day/"
+                    href="<?php echo esc_url(home_url('/courses/200-hour-yoga-teacher-training-open-day/')); ?>"
                     target="_blank"
                     class="meet-btn meet-btn-ghost"
                     >Book Open Day</a
                   >
                   <a
-                    href="https://www.theshalalondon.com/yogateachertraining/saha-gatherings-the-yoga-teacher-community/"
+                    href="https://theshalalondon.com/courses/yoga-teachers-circle/"
                     target="_blank"
                     class="meet-btn meet-btn-ghost"
                     >Book Saha</a
@@ -202,7 +202,7 @@ $hero_subtitle = get_field('hero_subtitle');
               </div>
               <h4>Teacher Training Enquiries</h4>
               <p>
-                Questions about the 200-Hour or 300-Hour programmes — content,
+                Questions about the 200-Hour or 300-Hour programmes – content,
                 dates, costs, entry requirements or bursaries.
               </p>
               <a href="mailto:teachertraining@theshala.co.uk"
@@ -255,7 +255,7 @@ $hero_subtitle = get_field('hero_subtitle');
             <div>
               <h3 class="section-h2">Getting <em>here</em></h3>
               <p class="section-intro" style="margin-bottom: 24px">
-                The Shala is in West Norwood, South London — well connected by
+                The Shala is in West Norwood, South London – well connected by
                 rail, bus and cycle routes.
               </p>
 
@@ -275,9 +275,9 @@ $hero_subtitle = get_field('hero_subtitle');
                 <div class="ruled-list-item">
                   <span class="ruled-item-label">Train</span>
                   <span class="ruled-item-text"
-                    >West Norwood station — 5 min walk (Southern Rail with
+                    >West Norwood station – 5 min walk (Southern Rail with
                     direct links from London Bridge &amp; Victoria)<br />Tulse
-                    Hill station — 10 min walk (Thameslink, with direct links
+                    Hill station – 10 min walk (Thameslink, with direct links
                     from Blackfriars, Farringdon, St Pancras International /
                     Kings Cross)</span
                   >
@@ -285,7 +285,7 @@ $hero_subtitle = get_field('hero_subtitle');
                 <div class="ruled-list-item">
                   <span class="ruled-item-label">Bus</span>
                   <span class="ruled-item-text"
-                    >Routes 2, 68, 196, 322, 468 — stop on Norwood Road</span
+                    >Routes 2, 68, 196, 322, 468 – stop on Norwood Road</span
                   >
                 </div>
                 <div class="ruled-list-item">
@@ -305,8 +305,8 @@ $hero_subtitle = get_field('hero_subtitle');
                   <span class="ruled-item-label">Accessibility</span>
                   <span class="ruled-item-text"
                     >The Shala is on the third floor and our building has no
-                    lift. If you have any access requirements — physical,
-                    sensory or otherwise — please reach out before booking so we
+                    lift. If you have any access requirements – physical,
+                    sensory or otherwise – please reach out before booking so we
                     can discuss.</span
                   >
                 </div>
@@ -351,7 +351,7 @@ $hero_subtitle = get_field('hero_subtitle');
         <div class="page-wrap reveal">
           <h2 class="section-h2">Follow us <em>online</em></h2>
           <p class="section-intro">
-            Updates, inspiration and a window into life at the Shala — follow
+            Updates, inspiration and a window into life at the Shala – follow
             along on social and subscribe to our newsletter for the latest news.
           </p>
           <div class="social-strip">
@@ -443,7 +443,7 @@ $hero_subtitle = get_field('hero_subtitle');
           <h2 class="cta-h2">Ready to take the <em>next step?</em></h2>
           <p class="cta-sub">
             Join us for a free Open Day, browse our upcoming courses, or simply
-            send us a message — we're always glad to hear from you.
+            send us a message – we're always glad to hear from you.
           </p>
           <div class="cta-buttons">
             <a

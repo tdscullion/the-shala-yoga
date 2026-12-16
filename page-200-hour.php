@@ -818,7 +818,7 @@ $format_video_heading = static function ($heading) {
               Interested in the <em>200-hour?</em>
             </h2>
             <p class="interest-body">
-              Not ready to apply yet — or want to hear about future cohorts?
+              Not ready to apply yet – or want to hear about future cohorts?
               Register your interest and we'll be in touch with everything you
               need to know, including Open Day dates and when the next intake
               opens.
@@ -858,7 +858,7 @@ $format_video_heading = static function ($heading) {
                 <textarea
                   class="int-input int-textarea"
                   id="int-background"
-                  placeholder="E.g. yoga teacher, school teacher — helps us tailor our reply"
+                  placeholder="E.g. yoga teacher, school teacher – helps us tailor our reply"
                 ></textarea>
               </div>
               <button class="int-submit" onclick="handleInterestSubmit(this)">
