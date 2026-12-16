@@ -16,9 +16,15 @@
                 <?php the_title(); ?>
             </h1>
 
-            <?php if (get_the_excerpt()) : ?>
+            <?php
+            $hero_excerpt = get_the_excerpt();
+            if (!has_excerpt()) {
+                $hero_excerpt = preg_replace('/\s*\[(?:\.\.\.|…|&hellip;|&#8230;|&#x2026;)\]\s*$/u', '', $hero_excerpt);
+            }
+            ?>
+            <?php if ($hero_excerpt) : ?>
                 <p class="hero-utility-sub">
-                    <?php echo esc_html(get_the_excerpt()); ?>
+                    <?php echo esc_html($hero_excerpt); ?>
                 </p>
             <?php endif; ?>
         </div>
