@@ -294,6 +294,9 @@
 }
 
 /* ── TABLE ── */
+.calendar-table-scroll {
+  overflow-x: auto;
+}
 .cal-table {
   width: 100%;
   border-collapse: collapse;
@@ -406,16 +409,27 @@ td.td-format {
   white-space: nowrap;
 }
 .fp-studio {
-  background: var(--pinked-linen);
-  color: color-mix(in srgb, var(--pink) 75%, var(--aubergine));
+  background: #D40062;
+  color: #FFFFFF;
 }
 .fp-live {
-  background: #fef3e2;
-  color: #9c6400;
+  background: #F39900;
+  color: #333333;
 }
 .fp-hybrid {
-  background: color-mix(in srgb, var(--light-plum) 24%, var(--white));
-  color: var(--aubergine);
+  display: inline-grid;
+  width: max-content;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.fp-hybrid > span {
+  display: grid;
+  place-items: center;
+  padding: 4px 10px;
+  text-align: center;
 }
 .fp-free {
   background: var(--linen);

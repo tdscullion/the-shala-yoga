@@ -8,6 +8,21 @@ get_header();
 $hero_title = get_field('hero_title');
 $hero_subtitle = get_field('hero_subtitle');
 $flagship_cards = get_field('course_flagship_cards');
+
+$render_format_badge = static function ($label, $format_class) {
+    if ($format_class !== 'fp-hybrid') {
+        printf('<span class="format-pill %s">%s</span>', esc_attr($format_class), esc_html($label));
+        return;
+    }
+
+    $halves = preg_split('/\s*(?=\b(?:livestream|online)\b)/i', $label, 2);
+    printf(
+        '<span class="format-pill fp-hybrid" role="img" aria-label="%1$s"><span class="fp-studio" aria-hidden="true">%2$s</span> <span class="fp-live" aria-hidden="true">%3$s</span></span>',
+        esc_attr($label),
+        esc_html($halves[0]),
+        esc_html($halves[1] ?? '')
+    );
+};
 ?>
 
  <main id="main-content">
@@ -42,7 +57,7 @@ $flagship_cards = get_field('course_flagship_cards');
           <div class="legend">
             <span class="format-pill fp-studio">In Studio</span>
             <span class="format-pill fp-live">Livestream</span>
-            <span class="format-pill fp-hybrid">Studio &amp; Livestream</span>
+            <?php $render_format_badge('Studio & Livestream', 'fp-hybrid'); ?>
           </div>
         </div>
       </div>
@@ -139,6 +154,7 @@ $flagship_cards = get_field('course_flagship_cards');
             <div">
                 <h2 class="h3-sub">Upcoming Teacher Training <em>Courses</em></h2>
             </div>
+            <div class="calendar-table-scroll" tabindex="0" role="region" aria-label="Upcoming teacher training courses">
             <table class="cal-table">
             <thead>
                 <tr>
@@ -245,9 +261,7 @@ $flagship_cards = get_field('course_flagship_cards');
 
                         <td class="td-format">
                             <?php if ($format_label) : ?>
-                                <span class="format-pill <?php echo esc_attr($format_class); ?>">
-                                    <?php echo esc_html($format_label); ?>
-                                </span>
+                                <?php $render_format_badge($format_label, $format_class); ?>
                             <?php endif; ?>
                         </td>
 
@@ -279,6 +293,7 @@ $flagship_cards = get_field('course_flagship_cards');
 
             <?php endif; ?>
             </table>
+            </div>
         </div>
         <!-- END -->
       </div>
