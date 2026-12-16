@@ -180,7 +180,7 @@ function theshala_faculty_archive_posts($query) {
 add_action('pre_get_posts', 'theshala_faculty_archive_posts');
 
 function theshala_blog_posts_per_page($query) {
-    if (!is_admin() && $query->is_main_query() && $query->is_home() && !$query->is_feed()) {
+    if (!is_admin() && $query->is_main_query() && ($query->is_home() || $query->is_category()) && !$query->is_feed()) {
         $query->set('posts_per_page', 9);
     }
 }
@@ -577,14 +577,16 @@ function theshala_enqueue_assets() {
         );
     }
 
-    if (is_home()) {
+    if (is_home() || is_category()) {
         wp_enqueue_style(
             'theshala-blog',
             get_template_directory_uri() . '/assets/css/blog.css',
             ['theshala-main', 'theshala-nav', 'theshala-footer', 'theshala-heroes'],
             filemtime(get_template_directory() . '/assets/css/blog.css')
         );
+    }
 
+    if (is_home()) {
         wp_enqueue_script(
             'theshala-blog-index',
             get_template_directory_uri() . '/assets/js/blog-index.js',

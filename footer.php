@@ -146,6 +146,9 @@
                 Trainings are independently run by teachers. Payments processed by
                 The Shala School of Yoga Ltd.
             </p>
+            <p class="footer-credit">
+                Website design by The Shala Yoga | Built by <a href="https://tomscullion.dev/">Tom Scullion</a>
+            </p>
         </div>
     </div>
 </footer>
