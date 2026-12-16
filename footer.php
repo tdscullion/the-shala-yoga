@@ -147,7 +147,7 @@
                 The Shala School of Yoga Ltd.
             </p>
             <p class="footer-credit">
-                Website design by The Shala Yoga | Built by <a href="https://tomscullion.dev/">Tom Scullion</a>
+                Website design by The Shala Yoga | Built by <a href="https://tomscullion.dev/" rel="nofollow">Tom Scullion</a>
             </p>
         </div>
     </div>
