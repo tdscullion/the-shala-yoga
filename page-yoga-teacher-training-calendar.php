@@ -10,14 +10,14 @@ $hero_subtitle = get_field('hero_subtitle');
 $flagship_cards = get_field('course_flagship_cards');
 
 $render_format_badge = static function ($label, $format_class) {
-    if ($format_class !== 'fp-hybrid') {
+    if ($format_class !== 'fp-combined') {
         printf('<span class="format-pill %s">%s</span>', esc_attr($format_class), esc_html($label));
         return;
     }
 
     $halves = preg_split('/\s*(?=\b(?:livestream|online)\b)/i', $label, 2);
     printf(
-        '<span class="format-pill fp-hybrid" role="img" aria-label="%1$s"><span class="fp-studio" aria-hidden="true">%2$s</span> <span class="fp-live" aria-hidden="true">%3$s</span></span>',
+        '<span class="format-pill fp-combined" role="img" aria-label="%1$s"><span class="fp-studio" aria-hidden="true">%2$s</span> <span class="fp-live" aria-hidden="true">%3$s</span></span>',
         esc_attr($label),
         esc_html($halves[0]),
         esc_html($halves[1] ?? '')
@@ -57,7 +57,8 @@ $render_format_badge = static function ($label, $format_class) {
           <div class="legend">
             <span class="format-pill fp-studio">In Studio</span>
             <span class="format-pill fp-live">Livestream</span>
-            <?php $render_format_badge('Studio & Livestream', 'fp-hybrid'); ?>
+            <?php $render_format_badge('Studio & Livestream', 'fp-combined'); ?>
+            <?php $render_format_badge('Hybrid', 'fp-hybrid'); ?>
           </div>
         </div>
       </div>
@@ -215,8 +216,10 @@ $render_format_badge = static function ($label, $format_class) {
                     $has_studio = stripos((string) $format_label, 'studio') !== false;
                     $has_livestream = stripos((string) $format_label, 'livestream') !== false
                         || stripos((string) $format_label, 'online') !== false;
-                    if (stripos((string) $format_label, 'hybrid') !== false || ($has_studio && $has_livestream)) {
+                    if (strcasecmp(trim((string) $format_label), 'Hybrid') === 0) {
                         $format_class = 'fp-hybrid';
+                    } elseif ($has_studio && $has_livestream) {
+                        $format_class = 'fp-combined';
                     } else {
                         $format_class = $has_studio ? 'fp-studio' : 'fp-live';
                     }

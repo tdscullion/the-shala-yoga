@@ -417,6 +417,14 @@ td.td-format {
   color: #333333;
 }
 .fp-hybrid {
+  justify-content: center;
+  background: #E6C6CF;
+  color: #333333;
+  box-sizing: border-box;
+  border: 1px solid #D40062;
+  padding: 3px 9px;
+}
+.fp-combined {
   display: inline-grid;
   width: max-content;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -425,7 +433,7 @@ td.td-format {
   overflow: hidden;
   white-space: nowrap;
 }
-.fp-hybrid > span {
+.fp-combined > span {
   display: grid;
   place-items: center;
   padding: 4px 10px;
