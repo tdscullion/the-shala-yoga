@@ -3023,6 +3023,45 @@
                     }
                 }
             ]
+        },
+        {
+            "key": "field_shala200_course_form_tab",
+            "label": "Course Form Code",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_shala200_momence_form_code",
+            "label": "Momence Form Code",
+            "name": "momence_form_code",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "<div id=\"momence-plugin-lead-form\"></div>\n<script async type=\"module\" id=\"momence-plugin-lead-form-src\" host_id=\"9055\" fields=\"firstName,lastName,email,phoneNumber\" token=\"Ra7GErbXD5\" country_code=\"gb\" source_id=\"659\" data-field-def='{\"firstName\":{\"type\":\"text\",\"label\":\"First name\",\"required\":true},\"lastName\":{\"type\":\"text\",\"label\":\"Last name\",\"required\":true},\"email\":{\"type\":\"email\",\"label\":\"Email\",\"required\":true},\"phoneNumber\":{\"type\":\"phone-number\",\"label\":\"Phone number\",\"required\":false,\"hidden\":false}}' src=\"https://momence.com/plugin/lead-form/lead-form.js\" ></script>",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -3047,5 +3086,5 @@
     "enable_acf_abilities": true,
     "ai_description": "",
     "allow_ai_access": false,
-    "modified": 1797029974
+    "modified": 1797431337
 }

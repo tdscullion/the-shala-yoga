@@ -842,19 +842,9 @@ $suggested_courses = get_field('suggested_courses');
           </div>
           <div class="interest-form">
             <div class="interest-form-card">
-              <div id="momence-plugin-lead-form"></div>
-              <script
-                async
-                type="module"
-                id="momence-plugin-lead-form-src"
-                host_id="9055"
-                fields="firstName,lastName,email,phoneNumber"
-                token="Ra7GErbXD5"
-                country_code="gb"
-                source_id="657"
-                data-field-def='{"firstName":{"type":"text","label":"First name","required":true},"lastName":{"type":"text","label":"Last name","required":true},"email":{"type":"email","label":"Email","required":true},"phoneNumber":{"type":"phone-number","label":"Phone number","required":false,"hidden":false}}'
-                src="https://momence.com/plugin/lead-form/lead-form.js"
-              ></script>
+              <?php get_template_part('template-parts/programme-momence-form', null, [
+                  'field_key' => 'field_shala300_momence_form_code',
+              ]); ?>
             </div>
           </div>
         </div>

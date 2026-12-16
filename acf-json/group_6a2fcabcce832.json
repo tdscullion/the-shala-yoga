@@ -3228,6 +3228,45 @@
                 "class": "",
                 "id": ""
             }
+        },
+        {
+            "key": "field_shala300_course_form_tab",
+            "label": "Course Form Code",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_shala300_momence_form_code",
+            "label": "Momence Form Code",
+            "name": "momence_form_code",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "<div id=\"momence-plugin-lead-form\"></div>\n<script\n  async\n  type=\"module\"\n  id=\"momence-plugin-lead-form-src\"\n  host_id=\"9055\"\n  fields=\"firstName,lastName,email,phoneNumber\"\n  token=\"Ra7GErbXD5\"\n  country_code=\"gb\"\n  source_id=\"657\"\n  data-field-def='{\"firstName\":{\"type\":\"text\",\"label\":\"First name\",\"required\":true},\"lastName\":{\"type\":\"text\",\"label\":\"Last name\",\"required\":true},\"email\":{\"type\":\"email\",\"label\":\"Email\",\"required\":true},\"phoneNumber\":{\"type\":\"phone-number\",\"label\":\"Phone number\",\"required\":false,\"hidden\":false}}'\n  src=\"https://momence.com/plugin/lead-form/lead-form.js\"\n></script>",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -3252,5 +3291,5 @@
     "enable_acf_abilities": true,
     "ai_description": "",
     "allow_ai_access": false,
-    "modified": 1797179783
+    "modified": 1797431338
 }
