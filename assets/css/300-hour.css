@@ -2810,6 +2810,7 @@ blockquote.inline-quote {
   }
   .apply-step-text {
     font-size: 15.5px;
+    overflow-wrap: anywhere;
   }
   .apply-btn {
     margin-top: 24px;
