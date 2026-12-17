@@ -541,6 +541,18 @@ body.nav-open {
   .nav-inner {
     padding: 0 20px;
   }
+  .nav-logo-link {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .nav-logo-link picture {
+    min-width: 0;
+  }
+  .nav-logo-img {
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
   .nav-links {
     display: none;
   }
